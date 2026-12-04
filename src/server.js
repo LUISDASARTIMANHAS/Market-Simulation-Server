@@ -120,7 +120,7 @@ async function startServerWithRetry() {
   logger.info('server.initial_configuration', initialConfiguration);
 
   let attempt = 0;
-  const retryIntervalMs = Number(process.env.MARKET_START_RETRY_INTERVAL_MS || 5000);
+  const retryIntervalMs = 15000;
   while (true) {
     attempt += 1;
     try {

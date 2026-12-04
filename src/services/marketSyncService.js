@@ -5,7 +5,7 @@ import { MAX_HTTP_TRANSFER_BYTES } from '../utils/httpLimits.js';
 import { sanitizeNodeId } from './clusterRegistry.js';
 
 const DEFAULT_SYNC_TIMEOUT_MS = Number(process.env.MARKET_SYNC_TIMEOUT_MS || 30000);
-const DEFAULT_RETRY_INTERVAL_MS = Number(process.env.MARKET_SYNC_RETRY_INTERVAL_MS || 5000);
+const DEFAULT_RETRY_INTERVAL_MS = 60000;
 const DEFAULT_INITIAL_RETRIES = Number(process.env.MARKET_SYNC_INITIAL_RETRIES || 0);
 const require = createRequire(import.meta.url);
 const packageInfo = require('../../package.json');
