@@ -66,6 +66,10 @@ Para manter a consistência financeira sem bloqueios distribuídos complexos (co
 5. O Master detecta divergência (`10 !== 11`). Ele **rejeita** a alteração do Node B com status `HTTP 409 Conflict` e informa a revisão atual `11`.
 6. O Node B reconhece o conflito, descarta a operação rejeitada, realiza rollback e executa um **PULL** do snapshot mais recente da revisão `11` do Master.
 
+### Redução do tráfego de snapshots
+
+As respostas `GET /api/sync/snapshot` são enviadas com gzip quando o cliente anuncia suporte a `Accept-Encoding: gzip`. Os envios `PUT /api/sync/snapshot` dos nodes também usam gzip. O limite de 10 MB continua aplicado ao JSON descomprimido, preservando a validação de payload e reduzindo o tráfego na rede.
+
 ---
 
 ## 4. Heartbeat e Registro de Nós (*Cluster Registry*)

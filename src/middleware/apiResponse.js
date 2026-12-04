@@ -1,6 +1,7 @@
 import { createRequire } from 'node:module';
 import { hostname } from 'node:os';
 import { logger } from '../utils/logger.js';
+import { getRequestIpDetails } from '../utils/requestIp.js';
 import { MAX_HTTP_TRANSFER_BYTES } from '../utils/httpLimits.js';
 import { http404NotFound, httpError } from '../utils/httpErrors.js';
 
@@ -21,20 +22,23 @@ export function createApiResponseMiddleware({
         ? { ...body, meta: { ...body.meta, server } }
         : { data: body, meta: { server } };
       const responseBytes = Buffer.byteLength(JSON.stringify(response), 'utf8');
+      res.locals.responseJsonBytes = responseBytes;
       if (responseBytes > MAX_HTTP_TRANSFER_BYTES) {
         logger.warn('api.response_too_large', {
           method: req.method,
           path: req.path,
-          ip: req.ip,
+          ...getRequestIpDetails(req),
           responseBytes,
           maxBytes: MAX_HTTP_TRANSFER_BYTES,
         });
         res.status(413).removeHeader('Content-Disposition');
-        return sendJson({
+        const errorResponse = {
           success: false,
           message: 'A resposta excede o limite máximo de 10 MB.',
           meta: { server },
-        });
+        };
+        res.locals.responseJsonBytes = Buffer.byteLength(JSON.stringify(errorResponse), 'utf8');
+        return sendJson(errorResponse);
       }
       return sendJson(response);
     };

@@ -1,4 +1,5 @@
 import { logger } from '../utils/logger.js';
+import { getRequestIpDetails } from '../utils/requestIp.js';
 
 function getContentLength(value) {
   if (value === null || value === undefined || value === '') return null;
@@ -15,10 +16,14 @@ export function createHttpRequestLogger() {
       const details = {
         method: req.method,
         path: req.path,
-        ip: req.ip,
+        ...getRequestIpDetails(req),
         requestBytes: getContentLength(req.get('content-length')),
         requestContentType: req.get('content-type') || null,
-        responseBytes: getContentLength(res.getHeader('content-length')),
+        requestEncoding: req.get('content-encoding') || null,
+        responseBytes: res.locals?.compressedResponseBytes
+          ?? getContentLength(res.getHeader('content-length')),
+        responseJsonBytes: res.locals?.responseJsonBytes ?? null,
+        responseEncoding: res.getHeader('content-encoding') || null,
         responseContentType: res.getHeader('content-type') || null,
         statusCode: res.statusCode,
         durationMs,

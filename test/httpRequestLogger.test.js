@@ -23,6 +23,7 @@ test('todos os erros e todas as requisições sync aparecem no terminal e no arq
       method: 'PUT',
       path: '/api/accounts',
       ip: '192.0.2.10',
+      socket: { remoteAddress: '::ffff:127.0.0.1' },
       get: (name) => name === 'content-type' ? 'application/json' : '123',
     };
     const res = new EventEmitter();
@@ -68,6 +69,9 @@ test('todos os erros e todas as requisições sync aparecem no terminal e no arq
     assert.ok(terminalErrors[0].endsWith('\n'));
     assert.match(terminalErrors[0], /method\s+\|\s+PUT/);
     assert.match(terminalErrors[0], /path\s+\|\s+\/api\/accounts/);
+    assert.match(terminalErrors[0], /ip\s+\|\s+192\.0\.2\.10/);
+    assert.match(terminalErrors[0], /socketIp\s+\|\s+127\.0\.0\.1/);
+    assert.match(terminalErrors[0], /ipSource\s+\|\s+trusted-proxy/);
     assert.equal(terminalInfo.length, 1);
     assert.match(terminalInfo[0], /^\[INFO\] http\.request/);
     assert.match(terminalInfo[0], /path\s+\|\s+\/api\/sync\/status/);

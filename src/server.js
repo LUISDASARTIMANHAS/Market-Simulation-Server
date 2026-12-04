@@ -9,6 +9,7 @@ import { MarketSyncService } from './services/marketSyncService.js';
 import { logger } from './utils/logger.js';
 import { MAX_HTTP_TRANSFER_BYTES } from './utils/httpLimits.js';
 import { rejectOversizedJsonRequest } from './middleware/requestSizeLimit.js';
+import { compressSyncSnapshot } from './middleware/syncSnapshotCompression.js';
 import { createHttpRequestLogger } from './middleware/httpRequestLogger.js';
 import { registerSyncService } from './services/clusterRegistry.js';
 import { apiErrorHandler, apiNotFound, createApiResponseMiddleware } from './middleware/apiResponse.js';
@@ -25,6 +26,7 @@ app.use(createHttpRequestLogger());
 app.use(cors());
 app.use('/api', createApiResponseMiddleware({ getRole: () => syncService.role }));
 app.use('/api', rejectOversizedJsonRequest);
+app.use(compressSyncSnapshot);
 app.use(express.json({ limit: MAX_HTTP_TRANSFER_BYTES }));
 app.use('/api', marketRoutes);
 app.use('/api', apiNotFound);
@@ -74,7 +76,7 @@ function getInitialConfiguration() {
     stateFile: process.env.MARKET_STATE_FILE || 'data/market-state.json',
     dataDirectory: process.env.MARKET_DATA_DIR || 'data',
     logDirectory: process.env.MARKET_LOG_DIRECTORY || 'data/logs',
-    trustProxyEnabled: Boolean(process.env.TRUST_PROXY),
+    trustProxy: process.env.TRUST_PROXY || 'desabilitado',
   };
 }
 

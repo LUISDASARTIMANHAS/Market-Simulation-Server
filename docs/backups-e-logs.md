@@ -13,7 +13,7 @@ O servidor utiliza um mecanismo de log nativo e resiliente implementado em `src/
 - **Nomenclatura**: `market-AAAA-MM-DD.log` (um arquivo novo para cada dia).
 - **Formato**: JSON estruturado por linha (*JSON Lines / NDJSON*), facilitando a ingestão por plataformas como Datadog, Grafana Loki, ELK Stack ou AWS CloudWatch.
 - **Saídas**: Todos os níveis são gravados no arquivo diário. Todos os erros (`ERROR`), respostas HTTP 4xx/5xx e requisições abortadas são exibidos no terminal. As chamadas HTTP de sincronização (`/api/sync/**`), de entrada e saída, também são exibidas no terminal; `INFO`/`WARN` sem relação com sincronização ficam apenas no arquivo.
-- **Visualização no terminal**: Erros e sincronizações são formatados em linhas de chave/valor alinhadas, com uma linha em branco entre mensagens; `responseBytes` aparece em MB. No arquivo JSON Lines, os tamanhos permanecem em bytes.
+- **Visualização no terminal**: Erros e sincronizações são formatados em linhas de chave/valor alinhadas, com uma linha em branco entre mensagens; tamanhos grandes aparecem em MB e menores em bytes. Nas respostas gzip, `responseBytes` representa o tráfego comprimido e `responseJsonBytes` o JSON antes da compressão. No arquivo JSON Lines, os tamanhos permanecem em bytes.
 
 #### Exemplo de Entrada de Log:
 ```json
@@ -34,7 +34,7 @@ Para garantir estrita conformidade com boas práticas de segurança:
 - **Parâmetros de Query**: Parâmetros sensíveis não são logados.
 - **Cabeçalhos de Autenticação**: O conteúdo de `Authorization` e `X-Market-Sync-Token` é expressamente omitido.
 - **Chaves de API**: Apenas identificadores públicos (`accountId` e `username`) aparecem em registros de auditoria. As chaves em texto puro e seus respectivos hashes nunca são impressos em log.
-- **IP e transferência**: O IP do cliente e metadados de tamanho/tipo são registrados para identificar tráfego e downloads; o conteúdo enviado/recebido não é persistido nos logs.
+- **IP e transferência**: O IP resolvido pelo Express (`ip`) e o IP do socket (`socketIp`) são registrados, junto com a origem (`connection` ou `trusted-proxy`) e metadados de tamanho/encoding. Em rede com proxy, configure `TRUST_PROXY` somente com proxy(s) confiável(is); `::1` indica conexão local/loopback. O conteúdo enviado/recebido não é persistido nos logs.
 
 ---
 

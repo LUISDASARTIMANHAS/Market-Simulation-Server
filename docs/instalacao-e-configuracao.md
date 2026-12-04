@@ -112,7 +112,7 @@ Crie um arquivo `.env` na raiz do projeto (use `env.example` como modelo) para p
 | `MARKET_DATA_DIR` | Caminho | `data` | Diretório raiz onde residem as 8 coleções de dados persistidas. |
 | `MARKET_LOG_DIRECTORY` | Caminho | `data/logs` | Diretório onde os arquivos de logs estruturados em JSON são gravados. |
 | `MARKET_ADMIN_TOKEN` | String | *(Gerado dinamicamente)* | Token estático para a conta de administração do sistema. Se omitido, uma chave única é gerada e exibida no console a cada inicialização. |
-| `TRUST_PROXY` | String | *(Desabilitado)* | Configuração do cabeçalho `trust proxy` do Express (ex: `loopback`, `127.0.0.1`, `linklocal` ou sub-redes confiáveis). |
+| `TRUST_PROXY` | String | *(Desabilitado)* | Proxies/sub-redes confiáveis para resolver o IP real via `X-Forwarded-For` (ex: `loopback`, `127.0.0.1` ou CIDR do proxy). |
 | `MARKET_EVENT_MIN_INTERVAL_MS` | Inteiro | `60000` (60s) | Intervalo mínimo aleatório entre eventos macroeconômicos simulados (em milissegundos). |
 | `MARKET_EVENT_MAX_INTERVAL_MS` | Inteiro | `120000` (120s) | Intervalo máximo aleatório entre eventos macroeconômicos simulados (em milissegundos). |
 | `MARKET_SERVER_NAME` | String | *(Hostname)* | Nome de exibição da instância incluído em `meta.server.name` e nas mensagens de erro. |
@@ -138,6 +138,7 @@ Se o servidor estiver hospedado atrás de um proxy reverso (Nginx, Traefik, Cadd
    ```env
    TRUST_PROXY=loopback
    ```
+   Se os logs mostrarem `::1`, a conexão chegou pelo loopback IPv6; isso não é o IP público do cliente. Para obter o endereço original atrás de um proxy, configure `TRUST_PROXY` com o endereço ou a sub-rede exata do proxy e certifique-se de que ele encaminha `X-Forwarded-For`.
    > [!WARNING]
    > Nunca use `TRUST_PROXY=true` indiscriminadamente em redes abertas, pois isso permite que clientes forjem o cabeçalho `X-Forwarded-For`.
 

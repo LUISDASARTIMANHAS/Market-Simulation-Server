@@ -1,5 +1,7 @@
 import { hostname } from 'node:os';
 import { createRequire } from 'node:module';
+import { gzip } from 'node:zlib';
+import { promisify } from 'node:util';
 import { logger } from '../utils/logger.js';
 import { MAX_HTTP_TRANSFER_BYTES } from '../utils/httpLimits.js';
 import { sanitizeNodeId } from './clusterRegistry.js';
@@ -7,6 +9,7 @@ import { sanitizeNodeId } from './clusterRegistry.js';
 const DEFAULT_SYNC_TIMEOUT_MS = Number(process.env.MARKET_SYNC_TIMEOUT_MS || 30000);
 const DEFAULT_RETRY_INTERVAL_MS = 60000;
 const DEFAULT_INITIAL_RETRIES = Number(process.env.MARKET_SYNC_INITIAL_RETRIES || 0);
+const gzipAsync = promisify(gzip);
 const require = createRequire(import.meta.url);
 const packageInfo = require('../../package.json');
 
@@ -250,6 +253,9 @@ export class MarketSyncService {
       endpoint: `${url.origin}${url.pathname}`,
       transferDirection,
       requestBytes,
+      requestEncoding: options.headers?.['Content-Encoding']
+        || options.headers?.['content-encoding']
+        || null,
       localRevision: this.localRevision,
       timeoutMs: this.timeoutMs,
     }, { terminal: true });
@@ -271,13 +277,17 @@ export class MarketSyncService {
         },
       });
       const { body, responseBytes } = await readJsonResponse(response);
+      const wireResponseBytes = getContentLength(response.headers.get('content-length'));
       logger.info('market_sync.request_completed', {
         nodeId: this.nodeId,
         method,
         endpoint: `${url.origin}${url.pathname}`,
         transferDirection,
         requestBytes,
-        responseBytes,
+        requestEncoding: options.headers?.['Content-Encoding'] || null,
+        responseBytes: wireResponseBytes ?? responseBytes,
+        responseJsonBytes: responseBytes,
+        responseEncoding: response.headers.get('content-encoding'),
         responseContentType: response.headers.get('content-type'),
         statusCode: response.status,
         durationMs: Date.now() - startedAt,
@@ -395,9 +405,12 @@ export class MarketSyncService {
     const snapshot = await this.simulator.getBackupSnapshot();
     this.dirty = true;
     logger.info('market_sync.snapshot_push_ready', { nodeId: this.nodeId, baseRevision });
+    const jsonBody = JSON.stringify({ baseRevision, snapshot });
+    const compressedBody = await gzipAsync(Buffer.from(jsonBody));
     const { response, body } = await this.request('/api/sync/snapshot', {
       method: 'PUT',
-      body: JSON.stringify({ baseRevision, snapshot }),
+      body: compressedBody,
+      headers: { 'Content-Encoding': 'gzip' },
     });
 
     if (response.status === 409) {

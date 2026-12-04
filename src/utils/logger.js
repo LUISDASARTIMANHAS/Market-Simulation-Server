@@ -18,8 +18,11 @@ function formatConsoleEntry(entry) {
     .filter(([key]) => key !== 'level' && key !== 'event');
   const keyWidth = Math.max(...fields.map(([key]) => key.length));
   const rows = fields.map(([key, value]) => {
-    const formattedValue = key === 'responseBytes' && Number.isFinite(value)
-      ? `${(value / (1024 * 1024)).toFixed(2)} MB`
+    const formattedValue = ['requestBytes', 'requestJsonBytes', 'responseBytes', 'responseJsonBytes', 'wireResponseBytes']
+      .includes(key) && Number.isFinite(value)
+      ? value >= 1024 * 1024
+        ? `${(value / (1024 * 1024)).toFixed(2)} MB`
+        : `${value} B`
       : typeof value === 'string'
         ? value.replace(/[\r\n]/g, '\\n')
         : JSON.stringify(value);
