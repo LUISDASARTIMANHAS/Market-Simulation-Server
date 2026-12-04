@@ -31,9 +31,76 @@
         <div>
           <p class="eyebrow">ÁREA RESTRITA</p>
           <h1>Administração</h1>
-          <p class="intro-copy">Gerencie os usuários e as cópias completas do estado do mercado.</p>
+          <p class="intro-copy">Acompanhe o servidor, gerencie usuários e restaure cópias do estado do mercado.</p>
         </div>
-        <a class="button button-secondary" href="/dashboard">Voltar ao dashboard</a>
+        <div class="intro-actions">
+          <a class="button button-secondary" href="#server-analytics">Analytics</a>
+          <a class="button button-secondary" href="/dashboard">Voltar ao dashboard</a>
+        </div>
+      </section>
+
+      <section class="panel analytics-panel" id="server-analytics" aria-labelledby="analytics-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">OBSERVABILIDADE</p><h2 id="analytics-title">Analytics do servidor</h2></div>
+          <button class="button button-secondary" id="refresh-analytics" type="button">Atualizar</button>
+        </div>
+        <p class="muted analytics-description">Resumo dos últimos sete arquivos diários disponíveis e registros recentes do servidor.</p>
+        <p class="notice analytics-feedback" id="analytics-feedback" role="status" aria-live="polite" hidden></p>
+
+        <div class="analytics-metrics" id="analytics-metrics" aria-live="polite">
+          <article class="analytics-metric"><h3>Requisições</h3><p id="metric-requests">Carregando…</p></article>
+          <article class="analytics-metric"><h3>Erros</h3><p id="metric-errors">Carregando…</p></article>
+          <article class="analytics-metric"><h3>Recebido</h3><p id="metric-received">Carregando…</p></article>
+          <article class="analytics-metric"><h3>Enviado</h3><p id="metric-sent">Carregando…</p></article>
+          <article class="analytics-metric"><h3>Duração média</h3><p id="metric-duration">Carregando…</p></article>
+        </div>
+
+        <div class="analytics-breakdown">
+          <section aria-labelledby="daily-analytics-title">
+            <h3 id="daily-analytics-title">Atividade diária</h3>
+            <div class="table-scroll analytics-table-scroll">
+              <table>
+                <thead><tr><th>Data</th><th>Requisições</th><th>Erros</th><th>Recebido</th><th>Enviado</th></tr></thead>
+                <tbody id="analytics-daily-body"><tr><td colspan="5" class="empty-cell">Carregando métricas…</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+          <section aria-labelledby="top-routes-title">
+            <h3 id="top-routes-title">Rotas mais acessadas</h3>
+            <div class="table-scroll analytics-table-scroll">
+              <table>
+                <thead><tr><th>Rota</th><th>Requisições</th></tr></thead>
+                <tbody id="analytics-routes-body"><tr><td colspan="2" class="empty-cell">Carregando métricas…</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <section class="analytics-logs" aria-labelledby="analytics-logs-title">
+          <div class="panel-heading">
+            <div><h3 id="analytics-logs-title">Logs do servidor</h3><p class="muted analytics-log-summary" id="analytics-log-summary">Carregando logs…</p></div>
+          </div>
+          <form id="analytics-log-filters" class="analytics-filters">
+            <label>Data<select id="analytics-log-date" name="date"></select></label>
+            <label>Nível
+              <select id="analytics-log-level" name="level">
+                <option value="">Todos</option>
+                <option value="ERROR">Erro</option>
+                <option value="WARN">Aviso</option>
+                <option value="INFO">Informação</option>
+              </select>
+            </label>
+            <label class="analytics-search-label">Buscar<input id="analytics-log-search" name="search" type="search" maxlength="100" autocomplete="off"></label>
+            <button class="button button-primary" type="submit">Filtrar</button>
+          </form>
+          <p class="notice analytics-feedback" id="analytics-logs-feedback" role="status" aria-live="polite" hidden></p>
+          <div class="table-scroll analytics-logs-scroll">
+            <table>
+              <thead><tr><th>Horário</th><th>Nível</th><th>Evento</th><th>Método</th><th>Rota / endpoint</th><th>IP</th><th>Status</th><th>Recebido</th><th>Enviado</th><th>Duração</th><th>Detalhes</th></tr></thead>
+              <tbody id="analytics-logs-body"><tr><td colspan="11" class="empty-cell">Carregando logs…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
       </section>
 
       <section class="panel admin-users-panel" aria-label="Gerenciamento de usuários">

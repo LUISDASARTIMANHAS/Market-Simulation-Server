@@ -36,6 +36,13 @@ Para garantir estrita conformidade com boas práticas de segurança:
 - **Chaves de API**: Apenas identificadores públicos (`accountId` e `username`) aparecem em registros de auditoria. As chaves em texto puro e seus respectivos hashes nunca são impressos em log.
 - **IP e transferência**: O IP resolvido pelo Express (`ip`) e o IP do socket (`socketIp`) são registrados, junto com a origem (`connection` ou `trusted-proxy`) e metadados de tamanho/encoding. Em rede com proxy, configure `TRUST_PROXY` somente com proxy(s) confiável(is); `::1` indica conexão local/loopback. O conteúdo enviado/recebido não é persistido nos logs.
 
+### 1.4 Painel Administrativo de Analytics
+- O painel em `/admin` consulta métricas e registros por meio das rotas administrativas `/api/admin/analytics` e `/api/admin/analytics/logs`.
+- As métricas agregam até os sete arquivos diários mais recentes disponíveis. Requisições HTTP recebidas e sincronizações de saída concluídas ou com falha são contabilizadas; volumes permanecem em bytes na API.
+- A consulta de logs permite escolher data, nível e texto de busca, com no máximo 100 registros por resposta. A lista de datas oferece até 90 arquivos.
+- Para limitar uso de memória e tamanho da resposta, cada arquivo é lido somente até os 2 MB finais e cada linha JSON é limitada a 16 KB. O painel indica quando os dados foram truncados ou quando uma linha inválida foi ignorada.
+- O acesso exige autenticação administrativa. Campos com nomes de credenciais são redigidos antes da resposta e o painel exibe os registros usando texto, sem interpretar HTML vindo dos logs.
+
 ---
 
 ## 2. Snapshots de Backup

@@ -2,6 +2,7 @@
 // POR EXEMPLO router.use("/api/ENDPOINT",arquivoDeCrudDeRotas);
 import { Router } from 'express';
 import adminRoutes from './admin.routes.js';
+import adminAnalyticsRoutes from './adminAnalytics.routes.js';
 import authRoutes from './auth.routes.js';
 import accountsRoutes from './accounts.routes.js';
 import backupRoutes from './backups.routes.js';
@@ -18,6 +19,7 @@ router.use('/market', marketRoutes);
 router.use('/backup', backupRoutes);
 router.use('/accounts', accountsRoutes);
 router.use('/admin/accounts', adminRoutes);
+router.use('/admin/analytics', adminAnalyticsRoutes);
 router.use('/admin/cluster', clusterRoutes);
 router.use('/account', userRoutes);
 router.use('/account', authRoutes);

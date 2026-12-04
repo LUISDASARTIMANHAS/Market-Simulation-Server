@@ -727,6 +727,46 @@ Exclui a conta especificada e suas respectivas negociações e ordens.
 
 ---
 
+### 7.6 Analytics e Logs do Servidor
+Disponibiliza métricas de tráfego e consulta dos logs diários na área administrativa. Ambas as rotas exigem uma chave de API de administrador.
+
+#### Métricas
+- **Método**: `GET`
+- **Rota**: `/api/admin/analytics`
+- **Autenticação**: `Bearer <ADMIN_API_KEY>`
+
+A resposta agrega até os sete arquivos diários mais recentes disponíveis. O tráfego de entrada e saída é informado em bytes; `requests` inclui requisições HTTP recebidas e chamadas de sincronização concluídas ou com falha.
+
+#### Consultar Logs
+- **Método**: `GET`
+- **Rota**: `/api/admin/analytics/logs`
+- **Autenticação**: `Bearer <ADMIN_API_KEY>`
+- **Parâmetros opcionais**: `date` (`AAAA-MM-DD`), `level` (`INFO`, `WARN` ou `ERROR`), `search` (até 100 caracteres) e `limit` (inteiro de 1 a 100, padrão 50).
+
+A consulta usa o arquivo da data selecionada, ou o arquivo mais recente quando `date` não for informado. Cada arquivo tem leitura limitada aos 2 MB finais; a interface informa quando essa amostra foi truncada. Os arquivos são selecionados pelo nome esperado e os campos de credenciais são redigidos na resposta.
+
+#### Exemplo de Resposta de Métricas
+```json
+{
+  "success": true,
+  "data": {
+    "sampledDays": 7,
+    "truncatedFiles": 0,
+    "summary": {
+      "requests": 245,
+      "errors": 3,
+      "bytesReceived": 184320,
+      "bytesSent": 1048576,
+      "averageDurationMs": 12.4
+    },
+    "daily": [],
+    "topRoutes": []
+  }
+}
+```
+
+---
+
 ## 8. Backup e Restauração
 
 ### 8.1 Exportar Snapshot de Backup

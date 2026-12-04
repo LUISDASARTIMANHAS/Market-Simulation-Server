@@ -1,4 +1,4 @@
-import { money, formatTime, request, setConnectionState, saveApiKey } from '/src/js/common.js';
+import { money, number, formatTime, request, setConnectionState, saveApiKey } from '/src/js/common.js';
 
 const content = document.querySelector('#admin-content');
 const feedback = document.querySelector('#backup-feedback');
@@ -15,6 +15,11 @@ const keyDisplayInput = document.querySelector('#key-display-input');
 const btnCopyKey = document.querySelector('#btn-copy-key');
 const btnCloseKeyBox = document.querySelector('#btn-close-key-box');
 const createUserForm = document.querySelector('#create-user-form');
+const analyticsFeedback = document.querySelector('#analytics-feedback');
+const analyticsLogsFeedback = document.querySelector('#analytics-logs-feedback');
+const analyticsLogDate = document.querySelector('#analytics-log-date');
+const analyticsLogFilters = document.querySelector('#analytics-log-filters');
+const analyticsRefreshButton = document.querySelector('#refresh-analytics');
 
 let currentAdminAccountId = null;
 
@@ -109,6 +114,175 @@ async function loadAccounts() {
   renderAccounts(data.accounts || []);
 }
 
+function formatCount(value) {
+  return new Intl.NumberFormat('pt-BR').format(value || 0);
+}
+
+function formatMegabytes(value) {
+  return `${((Number(value) || 0) / (1024 * 1024)).toFixed(2)} MB`;
+}
+
+function formatDuration(value) {
+  return Number.isFinite(value) ? `${number(value, 2)} ms` : 'Sem dados';
+}
+
+function setAnalyticsFeedback(node, message, isError = false) {
+  node.textContent = message;
+  node.classList.toggle('error', isError);
+  node.hidden = !message;
+}
+
+function appendCell(row, value, className = '') {
+  const cell = document.createElement('td');
+  cell.textContent = value === null || value === undefined || value === '' ? 'Não informado' : String(value);
+  if (className) cell.className = className;
+  row.append(cell);
+  return cell;
+}
+
+function appendEmptyRow(body, columns, message) {
+  const row = document.createElement('tr');
+  const cell = document.createElement('td');
+  cell.colSpan = columns;
+  cell.className = 'empty-cell';
+  cell.textContent = message;
+  row.append(cell);
+  body.replaceChildren(row);
+}
+
+function renderAnalytics(data) {
+  const summary = data.summary || {};
+  document.querySelector('#metric-requests').textContent = formatCount(summary.requests);
+  document.querySelector('#metric-errors').textContent = formatCount(summary.errors);
+  document.querySelector('#metric-received').textContent = formatMegabytes(summary.bytesReceived);
+  document.querySelector('#metric-sent').textContent = formatMegabytes(summary.bytesSent);
+  document.querySelector('#metric-duration').textContent = formatDuration(summary.averageDurationMs);
+
+  const dailyBody = document.querySelector('#analytics-daily-body');
+  if (!data.daily?.length) {
+    appendEmptyRow(dailyBody, 5, 'Ainda não há métricas de tráfego nos logs.');
+  } else {
+    dailyBody.replaceChildren(...data.daily.map((day) => {
+      const row = document.createElement('tr');
+      appendCell(row, day.date);
+      appendCell(row, formatCount(day.requests));
+      appendCell(row, formatCount(day.errors));
+      appendCell(row, formatMegabytes(day.bytesReceived));
+      appendCell(row, formatMegabytes(day.bytesSent));
+      return row;
+    }));
+  }
+
+  const routesBody = document.querySelector('#analytics-routes-body');
+  if (!data.topRoutes?.length) {
+    appendEmptyRow(routesBody, 2, 'Ainda não há rotas registradas.');
+  } else {
+    routesBody.replaceChildren(...data.topRoutes.map((route) => {
+      const row = document.createElement('tr');
+      appendCell(row, route.route);
+      appendCell(row, formatCount(route.requests));
+      return row;
+    }));
+  }
+
+  const dates = data.availableDates || [];
+  const selectedDate = analyticsLogDate.value;
+  const options = dates.map((date) => {
+    const option = document.createElement('option');
+    option.value = date;
+    option.textContent = date;
+    return option;
+  });
+  if (!options.length) {
+    const option = document.createElement('option');
+    option.value = new Date().toISOString().slice(0, 10);
+    option.textContent = `${option.value} (sem arquivo)`;
+    options.push(option);
+  }
+  analyticsLogDate.replaceChildren(...options);
+  if (dates.includes(selectedDate)) analyticsLogDate.value = selectedDate;
+}
+
+function renderAnalyticsLogs(data) {
+  const body = document.querySelector('#analytics-logs-body');
+  if (!data.entries?.length) {
+    appendEmptyRow(body, 11, 'Nenhum registro corresponde aos filtros selecionados.');
+  } else {
+    body.replaceChildren(...data.entries.map((entry) => {
+      const row = document.createElement('tr');
+      appendCell(row, entry.timestamp && Number.isFinite(Date.parse(entry.timestamp))
+        ? formatTime(entry.timestamp)
+        : 'Data inválida');
+      const levelCell = appendCell(row, entry.level);
+      levelCell.classList.add(`log-level-${String(entry.level || '').toLowerCase()}`);
+      appendCell(row, entry.event);
+      appendCell(row, entry.method);
+      appendCell(row, entry.path || entry.endpoint, 'log-path');
+      appendCell(row, entry.ip);
+      appendCell(row, entry.statusCode);
+      appendCell(row, Number.isFinite(entry.requestBytes) ? formatMegabytes(entry.requestBytes) : null);
+      appendCell(row, Number.isFinite(entry.responseBytes) ? formatMegabytes(entry.responseBytes) : null);
+      appendCell(row, formatDuration(entry.durationMs));
+
+      const detailsCell = document.createElement('td');
+      detailsCell.className = 'log-details';
+      const details = document.createElement('details');
+      const summary = document.createElement('summary');
+      summary.textContent = 'Ver detalhes';
+      const pre = document.createElement('pre');
+      pre.textContent = JSON.stringify(entry, null, 2);
+      details.append(summary, pre);
+      detailsCell.append(details);
+      row.append(detailsCell);
+      return row;
+    }));
+  }
+
+  const notes = [`${formatCount(data.entries?.length)} de ${formatCount(data.total)} registros`];
+  if (data.hasMore) notes.push('limite de exibição atingido');
+  if (data.truncated) notes.push('arquivo limitado aos 2 MB mais recentes');
+  if (data.invalidLines) notes.push(`${formatCount(data.invalidLines)} linha(s) ignorada(s)`);
+  document.querySelector('#analytics-log-summary').textContent = notes.join(' | ');
+}
+
+async function loadAnalyticsLogs() {
+  const params = new URLSearchParams({
+    date: analyticsLogDate.value,
+    level: document.querySelector('#analytics-log-level').value,
+    search: document.querySelector('#analytics-log-search').value.trim(),
+    limit: '100',
+  });
+  setAnalyticsFeedback(analyticsLogsFeedback, '');
+  appendEmptyRow(document.querySelector('#analytics-logs-body'), 11, 'Carregando logs…');
+  try {
+    const data = await request(`/admin/analytics/logs?${params}`);
+    renderAnalyticsLogs(data);
+  } catch (error) {
+    appendEmptyRow(document.querySelector('#analytics-logs-body'), 11, 'Não foi possível carregar os logs.');
+    setAnalyticsFeedback(analyticsLogsFeedback, error.message, true);
+  }
+}
+
+async function loadAnalytics() {
+  analyticsRefreshButton.disabled = true;
+  setAnalyticsFeedback(analyticsFeedback, '');
+  try {
+    const data = await request('/admin/analytics');
+    renderAnalytics(data);
+    await loadAnalyticsLogs();
+    if (data.truncatedFiles) {
+      setAnalyticsFeedback(
+        analyticsFeedback,
+        `${formatCount(data.truncatedFiles)} arquivo(s) de log foram limitados aos 2 MB mais recentes.`,
+      );
+    }
+  } catch (error) {
+    setAnalyticsFeedback(analyticsFeedback, error.message, true);
+  } finally {
+    analyticsRefreshButton.disabled = false;
+  }
+}
+
 function showFeedback(message, isError = false) {
   feedback.textContent = message;
   feedback.classList.toggle('error', isError);
@@ -123,10 +297,18 @@ async function requireAdmin() {
     content.hidden = false;
     setConnectionState(true, 'Administrador conectado');
     await loadAccounts();
+    await loadAnalytics();
   } catch {
     window.location.replace('/wallet');
   }
 }
+
+analyticsLogFilters.addEventListener('submit', (event) => {
+  event.preventDefault();
+  loadAnalyticsLogs();
+});
+
+analyticsRefreshButton.addEventListener('click', loadAnalytics);
 
 createUserForm.addEventListener('submit', async (event) => {
   event.preventDefault();
