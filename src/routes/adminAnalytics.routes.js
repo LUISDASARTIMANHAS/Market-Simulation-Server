@@ -22,6 +22,7 @@ router.get('/logs', requireAdministrator, async (req, res) => {
     const logs = await serverAnalyticsService.getLogs({
       date: req.query.date,
       level: req.query.level,
+      type: req.query.type,
       search: req.query.search || '',
       limit,
     });

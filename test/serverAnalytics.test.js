@@ -5,7 +5,7 @@ import path from 'node:path';
 import { tmpdir } from 'node:os';
 import express from 'express';
 import { ServerAnalyticsService } from '../src/services/serverAnalyticsService.js';
-import adminAnalyticsRoutes from '../src/routes/adminAnalytics.routes.js';
+import marketRoutes from '../src/routes/marketRoutes.js';
 import { logger } from '../src/utils/logger.js';
 
 test('analytics agrega tráfego, identifica falhas de sync e redige campos sensíveis', async () => {
@@ -85,6 +85,11 @@ test('analytics agrega tráfego, identifica falhas de sync e redige campos sens�
     assert.equal(logs.entries[0].keyHash, '[REDACTED]');
     assert.equal(logs.entries[0].token, '[REDACTED]');
     assert.equal(logs.entries[0].message, 'Authorization: Bearer [REDACTED]');
+
+    const syncLogs = await service.getLogs({ date: '2026-02-02', type: 'sync' });
+    assert.equal(syncLogs.total, 2);
+    const httpLogs = await service.getLogs({ date: '2026-02-01', type: 'http' });
+    assert.equal(httpLogs.total, 2);
   } finally {
     await rm(logDirectory, { recursive: true, force: true });
   }
@@ -110,6 +115,7 @@ test('analytics rejeita parâmetros inválidos e limita resultados', async () =>
 
     await assert.rejects(service.getLogs({ date: '../../secrets' }), { statusCode: 400 });
     await assert.rejects(service.getLogs({ level: ['ERROR'] }), { statusCode: 400 });
+    await assert.rejects(service.getLogs({ type: 'unknown' }), { statusCode: 400 });
     await assert.rejects(service.getLogs({ limit: 101 }), { statusCode: 400 });
   } finally {
     await rm(logDirectory, { recursive: true, force: true });
@@ -142,7 +148,7 @@ test('analytics lê somente a parte final de arquivos grandes e suporta diretór
 
 test('rotas de analytics exigem autenticação administrativa', async () => {
   const app = express();
-  app.use('/api/admin/analytics', adminAnalyticsRoutes);
+  app.use('/api', marketRoutes);
   const server = app.listen(0);
   const originalWarn = logger.warn;
   logger.warn = () => {};

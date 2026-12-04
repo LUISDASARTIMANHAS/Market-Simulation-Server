@@ -741,7 +741,7 @@ A resposta agrega até os sete arquivos diários mais recentes disponíveis. O t
 - **Método**: `GET`
 - **Rota**: `/api/admin/analytics/logs`
 - **Autenticação**: `Bearer <ADMIN_API_KEY>`
-- **Parâmetros opcionais**: `date` (`AAAA-MM-DD`), `level` (`INFO`, `WARN` ou `ERROR`), `search` (até 100 caracteres) e `limit` (inteiro de 1 a 100, padrão 50).
+- **Parâmetros opcionais**: `date` (`AAAA-MM-DD`), `level` (`INFO`, `WARN` ou `ERROR`), `type` (`http`, `sync` ou `operations`), `search` (até 100 caracteres) e `limit` (inteiro de 1 a 100, padrão 50).
 
 A consulta usa o arquivo da data selecionada, ou o arquivo mais recente quando `date` não for informado. Cada arquivo tem leitura limitada aos 2 MB finais; a interface informa quando essa amostra foi truncada. Os arquivos são selecionados pelo nome esperado e os campos de credenciais são redigidos na resposta.
 

@@ -12,6 +12,14 @@ const MAX_LOG_ENTRY_CHARS = 16 * 1024;
 const MAX_DASHBOARD_DAYS = 7;
 const MAX_AVAILABLE_DATES = 90;
 const SENSITIVE_FIELD = /authorization|api.?key|key.?hash|password|secret|token|credential/i;
+const LOG_TYPES = new Set(['http', 'sync', 'operations']);
+
+function getLogType(event) {
+  if (typeof event !== 'string') return 'operations';
+  if (event.startsWith('http.') || event.startsWith('api.')) return 'http';
+  if (event.startsWith('market_sync.') || event.startsWith('cluster.')) return 'sync';
+  return 'operations';
+}
 
 function isValidDate(value) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -204,7 +212,7 @@ export class ServerAnalyticsService {
     };
   }
 
-  async getLogs({ date, level, search = '', limit = 50 } = {}) {
+  async getLogs({ date, level, type, search = '', limit = 50 } = {}) {
     const availableDates = await this.listLogDates();
     const selectedDate = date || availableDates[0] || new Date().toISOString().slice(0, 10);
     if (!isValidDate(selectedDate)) {
@@ -214,6 +222,10 @@ export class ServerAnalyticsService {
     const normalizedLevel = level ? (typeof level === 'string' ? level.toUpperCase() : 'INVALID') : '';
     if (normalizedLevel && !['INFO', 'WARN', 'ERROR'].includes(normalizedLevel)) {
       throw Object.assign(new Error('Nível inválido. Use INFO, WARN ou ERROR.'), { statusCode: 400 });
+    }
+    const normalizedType = type ? (typeof type === 'string' ? type : 'invalid') : '';
+    if (normalizedType && !LOG_TYPES.has(normalizedType)) {
+      throw Object.assign(new Error('Tipo inválido. Use http, sync ou operations.'), { statusCode: 400 });
     }
     if (typeof search !== 'string' || search.length > 100) {
       throw Object.assign(new Error('Busca inválida: use no máximo 100 caracteres.'), { statusCode: 400 });
@@ -228,6 +240,7 @@ export class ServerAnalyticsService {
     const normalizedSearch = search.trim().toLocaleLowerCase('pt-BR');
     const matching = file.entries.filter((entry) => {
       if (normalizedLevel && (typeof entry.level !== 'string' || entry.level.toUpperCase() !== normalizedLevel)) return false;
+      if (normalizedType && getLogType(entry.event) !== normalizedType) return false;
       return !normalizedSearch || JSON.stringify(entry).toLocaleLowerCase('pt-BR').includes(normalizedSearch);
     }).sort((left, right) => String(right.timestamp || '').localeCompare(String(left.timestamp || '')));
 

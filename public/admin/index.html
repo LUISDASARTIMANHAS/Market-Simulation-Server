@@ -90,14 +90,22 @@
                 <option value="INFO">Informação</option>
               </select>
             </label>
+            <label>Tipo
+              <select id="analytics-log-type" name="type">
+                <option value="">Todos</option>
+                <option value="http">HTTP / API</option>
+                <option value="sync">Sincronização</option>
+                <option value="operations">Operações do servidor</option>
+              </select>
+            </label>
             <label class="analytics-search-label">Buscar<input id="analytics-log-search" name="search" type="search" maxlength="100" autocomplete="off"></label>
             <button class="button button-primary" type="submit">Filtrar</button>
           </form>
           <p class="notice analytics-feedback" id="analytics-logs-feedback" role="status" aria-live="polite" hidden></p>
           <div class="table-scroll analytics-logs-scroll">
             <table>
-              <thead><tr><th>Horário</th><th>Nível</th><th>Evento</th><th>Método</th><th>Rota / endpoint</th><th>IP</th><th>Status</th><th>Recebido</th><th>Enviado</th><th>Duração</th><th>Detalhes</th></tr></thead>
-              <tbody id="analytics-logs-body"><tr><td colspan="11" class="empty-cell">Carregando logs…</td></tr></tbody>
+              <thead><tr><th>Horário</th><th>Nível</th><th>Tipo</th><th>Evento</th><th>Resumo</th><th>Campos registrados</th></tr></thead>
+              <tbody id="analytics-logs-body"><tr><td colspan="6" class="empty-cell">Carregando logs…</td></tr></tbody>
             </table>
           </div>
         </section>

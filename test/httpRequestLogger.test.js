@@ -5,7 +5,7 @@ import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
 
-test('todos os erros e todas as requisições sync aparecem no terminal e no arquivo', async () => {
+test('erros aparecem no terminal e todos os eventos continuam no arquivo', async () => {
   const logDirectory = await mkdtemp(path.join(tmpdir(), 'market-http-logger-'));
   const previousLogDirectory = process.env.MARKET_LOG_DIRECTORY;
   process.env.MARKET_LOG_DIRECTORY = logDirectory;
@@ -72,10 +72,7 @@ test('todos os erros e todas as requisições sync aparecem no terminal e no arq
     assert.match(terminalErrors[0], /ip\s+\|\s+192\.0\.2\.10/);
     assert.match(terminalErrors[0], /socketIp\s+\|\s+127\.0\.0\.1/);
     assert.match(terminalErrors[0], /ipSource\s+\|\s+trusted-proxy/);
-    assert.equal(terminalInfo.length, 1);
-    assert.match(terminalInfo[0], /^\[INFO\] http\.request/);
-    assert.match(terminalInfo[0], /path\s+\|\s+\/api\/sync\/status/);
-    assert.match(terminalInfo[0], /responseBytes\s+\|\s+4\.19 MB/);
+    assert.equal(terminalInfo.length, 0);
     assert.equal(entries.length, 3);
     assert.equal(entries[0].event, 'http.request_failed');
     assert.equal(entries[0].path, '/api/accounts');

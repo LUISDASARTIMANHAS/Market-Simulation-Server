@@ -12,8 +12,8 @@ O servidor utiliza um mecanismo de log nativo e resiliente implementado em `src/
 - **Diretório Padrão**: `data/logs/` (configurável através da variável `MARKET_LOG_DIRECTORY`).
 - **Nomenclatura**: `market-AAAA-MM-DD.log` (um arquivo novo para cada dia).
 - **Formato**: JSON estruturado por linha (*JSON Lines / NDJSON*), facilitando a ingestão por plataformas como Datadog, Grafana Loki, ELK Stack ou AWS CloudWatch.
-- **Saídas**: Todos os níveis são gravados no arquivo diário. Todos os erros (`ERROR`), respostas HTTP 4xx/5xx e requisições abortadas são exibidos no terminal. As chamadas HTTP de sincronização (`/api/sync/**`), de entrada e saída, também são exibidas no terminal; `INFO`/`WARN` sem relação com sincronização ficam apenas no arquivo.
-- **Visualização no terminal**: Erros e sincronizações são formatados em linhas de chave/valor alinhadas, com uma linha em branco entre mensagens; tamanhos grandes aparecem em MB e menores em bytes. Nas respostas gzip, `responseBytes` representa o tráfego comprimido e `responseJsonBytes` o JSON antes da compressão. No arquivo JSON Lines, os tamanhos permanecem em bytes.
+- **Saídas**: Todos os níveis são gravados no arquivo diário. Somente erros (`ERROR`), incluindo respostas HTTP 4xx/5xx e requisições abortadas, são exibidos no terminal. Logs `INFO` e `WARN`, inclusive os eventos de sincronização bem-sucedidos, ficam somente no arquivo.
+- **Visualização no terminal**: Erros são formatados em linhas de chave/valor alinhadas, com uma linha em branco entre mensagens; tamanhos grandes aparecem em MB e menores em bytes. Nas respostas gzip, `responseBytes` representa o tráfego comprimido e `responseJsonBytes` o JSON antes da compressão. No arquivo JSON Lines, os tamanhos permanecem em bytes.
 
 #### Exemplo de Entrada de Log:
 ```json
@@ -39,7 +39,8 @@ Para garantir estrita conformidade com boas práticas de segurança:
 ### 1.4 Painel Administrativo de Analytics
 - O painel em `/admin` consulta métricas e registros por meio das rotas administrativas `/api/admin/analytics` e `/api/admin/analytics/logs`.
 - As métricas agregam até os sete arquivos diários mais recentes disponíveis. Requisições HTTP recebidas e sincronizações de saída concluídas ou com falha são contabilizadas; volumes permanecem em bytes na API.
-- A consulta de logs permite escolher data, nível e texto de busca, com no máximo 100 registros por resposta. A lista de datas oferece até 90 arquivos.
+- A consulta de logs permite escolher data, nível, tipo de evento (HTTP/API, sincronização ou operações) e texto de busca, com no máximo 100 registros por resposta. Os campos são apresentados conforme o tipo de evento, sem preencher colunas incompatíveis com `Não informado`. A lista de datas oferece até 90 arquivos.
+- Os logs continuam em arquivos JSON Lines diários únicos. A separação por tipo é feita no painel, preservando compatibilidade com os arquivos existentes e evitando gravação duplicada.
 - Para limitar uso de memória e tamanho da resposta, cada arquivo é lido somente até os 2 MB finais e cada linha JSON é limitada a 16 KB. O painel indica quando os dados foram truncados ou quando uma linha inválida foi ignorada.
 - O acesso exige autenticação administrativa. Campos com nomes de credenciais são redigidos antes da resposta e o painel exibe os registros usando texto, sem interpretar HTML vindo dos logs.
 

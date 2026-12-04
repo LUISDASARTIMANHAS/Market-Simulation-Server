@@ -15,16 +15,18 @@
 .analytics-breakdown section:last-child table { min-width: 280px; }
 .analytics-logs { margin-top: 30px; }
 .analytics-log-summary { margin: 6px 0 0; font-size: .78rem; }
-.analytics-filters { display: grid; grid-template-columns: minmax(150px, .7fr) minmax(130px, .6fr) minmax(190px, 1fr) auto; gap: 10px; align-items: end; margin: 16px 0; }
+.analytics-filters { display: grid; grid-template-columns: minmax(130px, .8fr) minmax(110px, .55fr) minmax(150px, .75fr) minmax(180px, 1fr) auto; gap: 10px; align-items: end; margin: 16px 0; }
 .analytics-filters label { display: grid; gap: 7px; }
 .analytics-logs-scroll { max-height: 620px; border: 1px solid var(--border); border-radius: 9px; }
-.analytics-logs-scroll table { min-width: 1120px; }
+.analytics-logs-scroll table { min-width: 1080px; }
 .analytics-logs-scroll th { position: sticky; top: 0; z-index: 1; background: var(--surface-raised); }
 .analytics-logs-scroll td { vertical-align: top; }
-.analytics-logs-scroll .log-path { max-width: 240px; overflow-wrap: anywhere; white-space: normal; }
-.analytics-logs-scroll .log-details { max-width: 280px; white-space: normal; }
+.analytics-logs-scroll .log-summary-cell, .analytics-logs-scroll .log-details { max-width: 340px; white-space: normal; }
 .analytics-logs-scroll details summary { color: var(--accent); cursor: pointer; }
-.analytics-logs-scroll pre { max-width: 260px; max-height: 180px; overflow: auto; margin: 8px 0 0; color: var(--muted); font-size: .72rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.log-summary-list, .log-field-list { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 9px; margin: 0; }
+.log-summary-list dt, .log-field-list dt { color: var(--muted); font-size: .72rem; font-weight: 500; }
+.log-summary-list dd, .log-field-list dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.analytics-logs-scroll .log-field-list { margin-top: 9px; font-size: .75rem; }
 .log-level-error { color: var(--danger); font-weight: 700; }
 .log-level-warn { color: #e9c88c; font-weight: 700; }
 .log-level-info { color: var(--accent); }

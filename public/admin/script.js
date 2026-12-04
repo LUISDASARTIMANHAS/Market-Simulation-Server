@@ -140,6 +140,156 @@ function appendCell(row, value, className = '') {
   return cell;
 }
 
+const LOG_TYPE_LABELS = {
+  http: 'HTTP / API',
+  sync: 'Sincronização',
+  operations: 'Operações do servidor',
+};
+
+const LOG_FIELD_LABELS = {
+  accountId: 'Conta',
+  amount: 'Quantidade',
+  baseRevision: 'Revisão base',
+  category: 'Categoria',
+  created: 'Criado',
+  durationMs: 'Duração',
+  endpoint: 'Endpoint',
+  errorCode: 'Código de erro',
+  filePath: 'Arquivo',
+  impactPercent: 'Impacto (%)',
+  ip: 'IP',
+  ipSource: 'Origem do IP',
+  localRevision: 'Revisão local',
+  masterUrl: 'Servidor master',
+  message: 'Mensagem',
+  method: 'Método',
+  nodeId: 'ID do node',
+  orderId: 'Ordem',
+  path: 'Rota',
+  price: 'Preço',
+  requestBytes: 'Dados enviados/recebidos',
+  responseBytes: 'Resposta enviada/recebida',
+  revision: 'Revisão',
+  role: 'Função',
+  side: 'Lado',
+  socketIp: 'IP da conexão',
+  statusCode: 'Status HTTP',
+  syncMode: 'Modo de sincronização',
+  total: 'Total',
+  transferDirection: 'Direção',
+  username: 'Usuário',
+};
+
+function getLogType(event) {
+  if (typeof event !== 'string') return 'operations';
+  if (event.startsWith('http.') || event.startsWith('api.')) return 'http';
+  if (event.startsWith('market_sync.') || event.startsWith('cluster.')) return 'sync';
+  return 'operations';
+}
+
+function formatLogFieldValue(key, value, type) {
+  if (value === null || value === undefined || value === '') return null;
+  if (key === 'requestBytes') {
+    const direction = type === 'sync' ? 'enviados' : 'recebidos';
+    return `${formatMegabytes(value)} ${direction}`;
+  }
+  if (key === 'responseBytes') {
+    const direction = type === 'sync' ? 'recebidos' : 'enviados';
+    return `${formatMegabytes(value)} ${direction}`;
+  }
+  if (key === 'durationMs') return formatDuration(value);
+  return typeof value === 'object' ? JSON.stringify(value) : String(value);
+}
+
+function getLogSummaryKeys(type) {
+  if (type === 'http') {
+    return ['method', 'path', 'ip', 'statusCode', 'requestBytes', 'responseBytes', 'durationMs'];
+  }
+  if (type === 'sync') {
+    return [
+      'nodeId',
+      'method',
+      'endpoint',
+      'transferDirection',
+      'requestBytes',
+      'responseBytes',
+      'statusCode',
+      'durationMs',
+      'revision',
+      'baseRevision',
+    ];
+  }
+  return [
+    'accountId',
+    'username',
+    'orderId',
+    'side',
+    'amount',
+    'price',
+    'total',
+    'category',
+    'impactPercent',
+    'revision',
+    'operation',
+    'errorCode',
+    'message',
+  ];
+}
+
+function createLogFields(entry, type, keys, className = 'log-field-list') {
+  const fields = document.createElement('dl');
+  fields.className = className;
+  for (const key of keys) {
+    const value = formatLogFieldValue(key, entry[key], type);
+    if (value === null) continue;
+    const label = document.createElement('dt');
+    label.textContent = LOG_FIELD_LABELS[key] || key.replace(/([a-z0-9])([A-Z])/g, '$1 $2');
+    const content = document.createElement('dd');
+    content.textContent = value;
+    fields.append(label, content);
+  }
+  return fields;
+}
+
+function renderLogSummary(entry, type) {
+  const metadataKeys = new Set(['timestamp', 'level', 'event']);
+  let keys = getLogSummaryKeys(type).filter((key) => (
+    entry[key] !== null && entry[key] !== undefined && entry[key] !== ''
+  ));
+  if (!keys.length) {
+    keys = Object.keys(entry)
+      .filter((key) => !metadataKeys.has(key) && entry[key] !== null && entry[key] !== '')
+      .slice(0, 4);
+  }
+  const summaryCell = document.createElement('td');
+  summaryCell.className = 'log-summary-cell';
+  const fields = createLogFields(entry, type, keys, 'log-summary-list');
+  if (fields.childElementCount) {
+    summaryCell.append(fields);
+  } else {
+    summaryCell.textContent = 'Evento sem campos adicionais.';
+  }
+  return summaryCell;
+}
+
+function renderLogDetails(entry, type) {
+  const fields = Object.keys(entry)
+    .filter((key) => !['timestamp', 'level', 'event'].includes(key))
+    .filter((key) => entry[key] !== null && entry[key] !== undefined && entry[key] !== '');
+  const cell = document.createElement('td');
+  cell.className = 'log-details';
+  if (!fields.length) {
+    cell.textContent = 'Sem campos adicionais.';
+    return cell;
+  }
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  summary.textContent = `Ver ${fields.length} campos registrados`;
+  details.append(summary, createLogFields(entry, type, fields));
+  cell.append(details);
+  return cell;
+}
+
 function appendEmptyRow(body, columns, message) {
   const row = document.createElement('tr');
   const cell = document.createElement('td');
@@ -206,7 +356,7 @@ function renderAnalytics(data) {
 function renderAnalyticsLogs(data) {
   const body = document.querySelector('#analytics-logs-body');
   if (!data.entries?.length) {
-    appendEmptyRow(body, 11, 'Nenhum registro corresponde aos filtros selecionados.');
+    appendEmptyRow(body, 6, 'Nenhum registro corresponde aos filtros selecionados.');
   } else {
     body.replaceChildren(...data.entries.map((entry) => {
       const row = document.createElement('tr');
@@ -215,25 +365,10 @@ function renderAnalyticsLogs(data) {
         : 'Data inválida');
       const levelCell = appendCell(row, entry.level);
       levelCell.classList.add(`log-level-${String(entry.level || '').toLowerCase()}`);
+      const type = getLogType(entry.event);
+      appendCell(row, LOG_TYPE_LABELS[type]);
       appendCell(row, entry.event);
-      appendCell(row, entry.method);
-      appendCell(row, entry.path || entry.endpoint, 'log-path');
-      appendCell(row, entry.ip);
-      appendCell(row, entry.statusCode);
-      appendCell(row, Number.isFinite(entry.requestBytes) ? formatMegabytes(entry.requestBytes) : null);
-      appendCell(row, Number.isFinite(entry.responseBytes) ? formatMegabytes(entry.responseBytes) : null);
-      appendCell(row, formatDuration(entry.durationMs));
-
-      const detailsCell = document.createElement('td');
-      detailsCell.className = 'log-details';
-      const details = document.createElement('details');
-      const summary = document.createElement('summary');
-      summary.textContent = 'Ver detalhes';
-      const pre = document.createElement('pre');
-      pre.textContent = JSON.stringify(entry, null, 2);
-      details.append(summary, pre);
-      detailsCell.append(details);
-      row.append(detailsCell);
+      row.append(renderLogSummary(entry, type), renderLogDetails(entry, type));
       return row;
     }));
   }
@@ -249,16 +384,17 @@ async function loadAnalyticsLogs() {
   const params = new URLSearchParams({
     date: analyticsLogDate.value,
     level: document.querySelector('#analytics-log-level').value,
+    type: document.querySelector('#analytics-log-type').value,
     search: document.querySelector('#analytics-log-search').value.trim(),
     limit: '100',
   });
   setAnalyticsFeedback(analyticsLogsFeedback, '');
-  appendEmptyRow(document.querySelector('#analytics-logs-body'), 11, 'Carregando logs…');
+  appendEmptyRow(document.querySelector('#analytics-logs-body'), 6, 'Carregando logs…');
   try {
     const data = await request(`/admin/analytics/logs?${params}`);
     renderAnalyticsLogs(data);
   } catch (error) {
-    appendEmptyRow(document.querySelector('#analytics-logs-body'), 11, 'Não foi possível carregar os logs.');
+    appendEmptyRow(document.querySelector('#analytics-logs-body'), 6, 'Não foi possível carregar os logs.');
     setAnalyticsFeedback(analyticsLogsFeedback, error.message, true);
   }
 }
