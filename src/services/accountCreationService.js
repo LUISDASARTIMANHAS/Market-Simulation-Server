@@ -30,6 +30,7 @@ export const createAccountRecord = (accounts, input = {}, isAdmin = false) => {
 		assetBalance: 0,
 		averagePrice: 0,
 		positions: [],
+		positionsByAsset: {},
 		history: [],
 		createdAt: new Date().toISOString(),
 	};

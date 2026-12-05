@@ -344,6 +344,13 @@ Endpoints de execução:
 - `GET /api/market/runtime-admin/metrics` — administrador
 - `GET /api/market/runtime-admin/:assetId` — administrador
 
+Ordens multiativos:
+
+- `POST /api/orders/buy` aceita `assetId` e `clientOrderId` opcionais. Sem `assetId`, mantém o comportamento legado do ticker `SIM`.
+- `POST /api/orders/sell` aceita `assetId` e `clientOrderId` opcionais.
+- `GET /api/account/portfolio`
+- `GET /api/account/portfolio/history?assetId=SIM`
+
 ---
 
 ## 5. Endpoints de Contas e Usuários

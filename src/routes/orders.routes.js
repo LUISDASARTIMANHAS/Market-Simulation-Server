@@ -27,11 +27,13 @@ const createOrderHandler = (side) => async (req, res) => {
 		const result = await marketSimulator.placeOrder(
 			req.marketAccountId,
 			side === "BUY"
-				? { side, quoteAmount: input.amount }
+				? { side, quoteAmount: input.amount, assetId: input.assetId, clientOrderId: input.clientOrderId }
 				: {
 						side,
 						positionId: input.positionId,
 						assetAmount: input.amount,
+						assetId: input.assetId,
+						clientOrderId: input.clientOrderId,
 					},
 		);
 		return res.status(201).json({ success: true, data: result });

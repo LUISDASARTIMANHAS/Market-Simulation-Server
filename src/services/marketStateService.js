@@ -64,6 +64,31 @@ export const normalizeMarketAccounts = (savedAccounts) => {
 							}))
 					: [];
 
+				const positionsByAsset =
+					account.positionsByAsset && typeof account.positionsByAsset === "object"
+						? Object.fromEntries(
+							Object.entries(account.positionsByAsset)
+								.filter(([assetId, position]) =>
+									typeof assetId === "string"
+									&& position
+									&& typeof position === "object"
+									&& Number.isFinite(position.quantity)
+									&& position.quantity >= 0,
+								)
+								.map(([assetId, position]) => [
+									assetId,
+									{
+										quantity: roundAsset(position.quantity),
+										averagePrice: roundMoney(position.averagePrice || 0),
+										realizedProfit: roundMoney(position.realizedProfit || 0),
+										positions: Array.isArray(position.positions)
+											? position.positions.map((lot) => ({ ...lot }))
+											: [],
+									},
+								]),
+						)
+						: {};
+
 				// Se houver saldo de ativos sem posições individualizadas registradas, cria um lote inicial
 				if (positions.length === 0 && account.assetBalance > 0) {
 					positions.push({
@@ -89,6 +114,7 @@ export const normalizeMarketAccounts = (savedAccounts) => {
 							? account.averagePrice
 							: 0,
 						positions,
+						positionsByAsset,
 						history: Array.isArray(account.history)
 							? account.history.slice(0, MAX_ACCOUNT_HISTORY)
 							: [],

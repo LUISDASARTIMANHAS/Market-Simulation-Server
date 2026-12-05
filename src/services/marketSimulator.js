@@ -8,6 +8,7 @@ import {
   INITIAL_VIRTUAL_BALANCE,
   MAX_ACCOUNT_HISTORY,
   MAX_ORDER_IMPACT_PERCENT,
+  MAX_ORDER_NOTIONAL_USD,
   MAX_PUBLIC_TRADES,
   REFERENCE_LIQUIDITY_USD,
   TICKER_INTERVAL_SECONDS,
@@ -260,7 +261,15 @@ class MarketSimulator {
         nextEventAt: this.nextEventAt,
       });
 
-      await this.persist();
+      try {
+        await this.persist();
+      } catch (error) {
+        account.balance = accountSnapshot.balance;
+        account.positionsByAsset = accountSnapshot.positionsByAsset;
+        account.history = accountSnapshot.history;
+        this.recentTrades = recentTradesSnapshot;
+        throw error;
+      }
     });
   }
 
@@ -527,6 +536,7 @@ class MarketSimulator {
         balance: INITIAL_VIRTUAL_BALANCE,
         assetBalance: 0,
         averagePrice: 0,
+        positionsByAsset: {},
         history: [],
         createdAt: new Date().toISOString(),
       };
@@ -582,6 +592,25 @@ class MarketSimulator {
     if (!account) return null;
     const currentPrice = this.history[this.history.length - 1].price;
 
+    const positionsByAsset = {};
+    for (const [assetId, position] of Object.entries(account.positionsByAsset || {})) {
+      positionsByAsset[assetId] = {
+        quantity: position.quantity,
+        averagePrice: position.averagePrice,
+        realizedProfit: position.realizedProfit || 0,
+        positions: (position.positions || []).map((lot) => {
+          const value = roundMoney(lot.quantity * (assetId === "SIM" ? currentPrice : lot.buyPrice));
+          const cost = roundMoney(lot.quantity * lot.buyPrice);
+          return {
+            ...lot,
+            currentValue: value,
+            profit: roundMoney(value - cost),
+            status: value > cost ? "PROFIT" : value < cost ? "LOSS" : "EVEN",
+          };
+        }),
+      };
+    }
+
     const positions = (account.positions || []).map((pos) => {
       const currentValue = roundMoney(pos.quantity * currentPrice);
       const totalCost = roundMoney(pos.quantity * pos.buyPrice);
@@ -589,8 +618,6 @@ class MarketSimulator {
       const profitPercent = totalCost > 0
         ? Number((((currentValue - totalCost) / totalCost) * 100).toFixed(2))
         : 0;
-      const status = profit > 0 ? "PROFIT" : profit < 0 ? "LOSS" : "EVEN";
-
       return {
         positionId: pos.positionId,
         orderId: pos.orderId,
@@ -601,7 +628,7 @@ class MarketSimulator {
         currentValue,
         profit,
         profitPercent,
-        status,
+        status: profit > 0 ? "PROFIT" : profit < 0 ? "LOSS" : "EVEN",
         createdAt: pos.createdAt,
       };
     });
@@ -619,6 +646,7 @@ class MarketSimulator {
       currentPrice,
       estimatedSaleValue: roundMoney(account.assetBalance * currentPrice),
       positions,
+      positionsByAsset,
     };
   }
 
@@ -763,6 +791,203 @@ class MarketSimulator {
         throw Object.assign(new Error("Conta não encontrada."), {
           statusCode: 404,
         });
+
+      const requestedAssetId = typeof input.assetId === "string"
+        && input.assetId.trim()
+        ? input.assetId.trim()
+        : "SIM";
+
+      if (requestedAssetId !== "SIM") {
+        const asset = await this.store.repository.getAsset(requestedAssetId);
+        if (!asset) {
+          throw Object.assign(new Error("Ticker não encontrado."), { statusCode: 404 });
+        }
+        if (asset.operationalStatus !== "active"
+          || asset.dataSource === "external"
+          || asset.dataSource === "unavailable") {
+          throw Object.assign(new Error("Ticker indisponível para negociação."), { statusCode: 409 });
+        }
+
+        if (typeof input.clientOrderId === "string"
+          && account.history?.some((trade) =>
+            trade.clientOrderId === input.clientOrderId
+            && trade.assetId === requestedAssetId
+          )) {
+          throw Object.assign(new Error("Ordem duplicada."), { statusCode: 409 });
+        }
+
+        const side = input.side;
+        if (side !== "BUY" && side !== "SELL") {
+          throw Object.assign(new Error("side deve ser BUY ou SELL."), { statusCode: 400 });
+        }
+
+        const currentPrice = roundMoney(asset.currentPrice);
+        if (!Number.isFinite(currentPrice) || currentPrice <= 0) {
+          throw Object.assign(new Error("Preço do ticker inválido."), { statusCode: 409 });
+        }
+
+        let amount;
+        let total;
+        if (side === "BUY") {
+          const quoteAmount = Number(input.quoteAmount ?? input.amount);
+          if (!Number.isFinite(quoteAmount) || quoteAmount <= 0) {
+            throw Object.assign(new Error("Informe amount maior que zero para compra."), { statusCode: 400 });
+          }
+          if (quoteAmount > MAX_ORDER_NOTIONAL_USD) {
+            throw Object.assign(
+              new Error(`O limite por ordem é US$ ${MAX_ORDER_NOTIONAL_USD}.`),
+              { statusCode: 400 },
+            );
+          }
+          total = roundMoney(quoteAmount);
+          if (total > account.balance) {
+            throw Object.assign(new Error("Saldo virtual insuficiente."), { statusCode: 400 });
+          }
+          amount = roundAsset(total / currentPrice);
+        } else {
+          amount = roundAsset(Number(input.assetAmount ?? input.amount));
+          if (!Number.isFinite(amount) || amount <= 0) {
+            throw Object.assign(new Error("Informe quantidade válida maior que zero para venda."), { statusCode: 400 });
+          }
+          if (!account.positionsByAsset || !account.positionsByAsset[requestedAssetId]) {
+            throw Object.assign(new Error("Saldo de ativo insuficiente."), { statusCode: 400 });
+          }
+          const position = account.positionsByAsset[requestedAssetId];
+          if (amount > position.quantity) {
+            throw Object.assign(new Error("Saldo de ativo insuficiente."), { statusCode: 400 });
+          }
+          total = roundMoney(amount * currentPrice);
+          if (total > MAX_ORDER_NOTIONAL_USD) {
+            throw Object.assign(
+              new Error(`O limite por ordem é US$ ${MAX_ORDER_NOTIONAL_USD}.`),
+              { statusCode: 400 },
+            );
+          }
+        }
+
+        if (amount <= 0 || total <= 0) {
+          throw Object.assign(new Error("A ordem é menor que a precisão mínima permitida."), { statusCode: 400 });
+        }
+
+        if (!account.positionsByAsset) account.positionsByAsset = {};
+        const existing = account.positionsByAsset[requestedAssetId] || {
+          quantity: 0,
+          averagePrice: 0,
+          positions: [],
+          realizedProfit: 0,
+        };
+        const accountSnapshot = {
+          balance: account.balance,
+          positionsByAsset: {
+            ...account.positionsByAsset,
+            [requestedAssetId]: {
+              quantity: existing.quantity,
+              averagePrice: existing.averagePrice,
+              realizedProfit: existing.realizedProfit,
+              positions: existing.positions.map((position) => ({ ...position })),
+            },
+          },
+          history: account.history,
+        };
+        const recentTradesSnapshot = this.recentTrades;
+        const timestamp = new Date().toISOString();
+        const orderId = randomUUID();
+        let realizedProfit = 0;
+
+        if (side === "BUY") {
+          account.balance = subtractMoney(account.balance, total);
+          existing.quantity = addAsset(existing.quantity, amount);
+          existing.positions.push({
+            positionId: randomUUID(),
+            orderId,
+            assetId: requestedAssetId,
+            buyPrice: currentPrice,
+            quantity: amount,
+            initialQuantity: amount,
+            totalCost: total,
+            createdAt: timestamp,
+          });
+          existing.averagePrice = roundMoney(
+            existing.positions.reduce((sum, position) => sum + position.totalCost, 0)
+            / existing.quantity,
+          );
+        } else {
+          account.balance = addMoney(account.balance, total);
+          let remaining = amount;
+          let costSold = 0;
+          for (const position of existing.positions) {
+            if (remaining <= 0) break;
+            const sold = Math.min(position.quantity, remaining);
+            costSold = addMoney(costSold, roundMoney(sold * position.buyPrice));
+            position.quantity = subtractAsset(position.quantity, sold);
+            position.totalCost = roundMoney(position.quantity * position.buyPrice);
+            remaining = subtractAsset(remaining, sold);
+          }
+          existing.positions = existing.positions.filter((position) => position.quantity > 0);
+          existing.quantity = subtractAsset(existing.quantity, amount);
+          realizedProfit = roundMoney(total - costSold);
+          existing.realizedProfit = roundMoney(existing.realizedProfit + realizedProfit);
+          if (existing.quantity <= 0) {
+            existing.quantity = 0;
+            existing.averagePrice = 0;
+            existing.positions = [];
+          } else {
+            existing.averagePrice = roundMoney(
+              existing.positions.reduce((sum, position) => sum + position.totalCost, 0)
+              / existing.quantity,
+            );
+          }
+        }
+        account.positionsByAsset[requestedAssetId] = existing;
+
+        const signedImpact = 0;
+        const order = {
+          id: orderId,
+          orderId,
+          assetId: requestedAssetId,
+          timestamp,
+          executedAt: timestamp,
+          type: side,
+          side,
+          requestedPrice: currentPrice,
+          executionPrice: currentPrice,
+          price: currentPrice,
+          amount,
+          quantity: amount,
+          total,
+          commission: 0,
+          status: "FILLED",
+          clientOrderId: typeof input.clientOrderId === "string" ? input.clientOrderId : null,
+          realizedProfit: side === "SELL" ? realizedProfit : 0,
+          impactPercent: 0,
+          accountId: account.accountId,
+          username: account.username,
+        };
+
+        account.history = [order, ...account.history].slice(0, MAX_ACCOUNT_HISTORY);
+        this.recentTrades = [
+          {
+            id: orderId,
+            assetId: requestedAssetId,
+            side,
+            price: currentPrice,
+            amount,
+            total,
+            impactPercent: 0,
+            accountId: account.accountId,
+            username: account.username,
+            timestamp,
+          },
+          ...this.recentTrades,
+        ].slice(0, MAX_PUBLIC_TRADES);
+
+        await this.persist();
+        return {
+          order,
+          account: this.getAccount(accountId),
+          market: this.getStatus(),
+        };
+      }
 
       // Utiliza o último preço registrado como referência para a negociação.
       const current = this.history[this.history.length - 1];

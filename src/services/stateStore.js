@@ -92,6 +92,19 @@ export class JsonStateStore {
       // Combina contas com suas posições em portfolios e históricos de trades
       const accounts = accountsList.map((acc) => {
         const portfolio = portfoliosList.find((p) => p.accountId === acc.accountId && p.assetId === DEFAULT_ASSET_ID);
+        const positionsByAsset = Object.fromEntries(
+          portfoliosList
+            .filter((position) => position.accountId === acc.accountId && position.assetId !== DEFAULT_ASSET_ID)
+            .map((position) => [
+              position.assetId,
+              {
+                quantity: position.quantity,
+                averagePrice: position.averagePrice,
+                realizedProfit: position.realizedProfit || 0,
+                positions: Array.isArray(position.positions) ? position.positions : [],
+              },
+            ]),
+        );
         const accountTrades = tradesList
           .filter((t) => t.accountId === acc.accountId)
           .slice(0, 100)
@@ -100,6 +113,7 @@ export class JsonStateStore {
             timestamp: t.createdAt,
             type: t.side,
             side: t.side,
+            assetId: t.assetId || DEFAULT_ASSET_ID,
             price: t.price,
             amount: t.quantity,
             total: t.total,
@@ -118,6 +132,7 @@ export class JsonStateStore {
           assetBalance: portfolio ? portfolio.quantity : 0,
           averagePrice: portfolio ? portfolio.averagePrice : 0,
           positions: Array.isArray(portfolio?.positions) ? portfolio.positions : [],
+          positionsByAsset,
           history: accountTrades,
           createdAt: acc.createdAt,
           updatedAt: acc.updatedAt,
@@ -126,6 +141,7 @@ export class JsonStateStore {
 
       const recentTrades = tradesList.slice(0, 50).map((t) => ({
         id: t.tradeId || t.orderId,
+        assetId: t.assetId || DEFAULT_ASSET_ID,
         side: t.side,
         price: t.price,
         amount: t.quantity,
@@ -203,14 +219,30 @@ export class JsonStateStore {
     }));
 
     // 2. Prepara portfolios.json
-    const portfoliosData = accounts.map((acc) => ({
-      accountId: acc.accountId,
-      assetId: DEFAULT_ASSET_ID,
-      quantity: roundAsset(acc.assetBalance),
-      averagePrice: roundMoney(acc.averagePrice || 0),
-      positions: Array.isArray(acc.positions) ? acc.positions : [],
-      updatedAt: acc.updatedAt || new Date().toISOString(),
-    }));
+    const portfoliosData = [];
+    for (const acc of accounts) {
+      portfoliosData.push({
+        accountId: acc.accountId,
+        assetId: DEFAULT_ASSET_ID,
+        quantity: roundAsset(acc.assetBalance),
+        averagePrice: roundMoney(acc.averagePrice || 0),
+        positions: Array.isArray(acc.positions) ? acc.positions : [],
+        realizedProfit: 0,
+        updatedAt: acc.updatedAt || new Date().toISOString(),
+      });
+      for (const [assetId, position] of Object.entries(acc.positionsByAsset || {})) {
+        if (assetId === DEFAULT_ASSET_ID) continue;
+        portfoliosData.push({
+          accountId: acc.accountId,
+          assetId,
+          quantity: roundAsset(position.quantity || 0),
+          averagePrice: roundMoney(position.averagePrice || 0),
+          positions: Array.isArray(position.positions) ? position.positions : [],
+          realizedProfit: roundMoney(position.realizedProfit || 0),
+          updatedAt: acc.updatedAt || new Date().toISOString(),
+        });
+      }
+    }
 
     // 3. Prepara assets.json
     const assetsData = [
