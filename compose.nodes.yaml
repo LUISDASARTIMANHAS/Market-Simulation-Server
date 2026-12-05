@@ -1,6 +1,6 @@
 services:
   node-1:
-    image: market-simulation-server:latest
+    image: market-simulation-server:${VERSION:-latest}
     container_name: market-simulation-server-node-1
     restart: unless-stopped
     network_mode: bridge
@@ -32,7 +32,7 @@ services:
           memory: 256M
 
   node-2:
-    image: market-simulation-server:latest
+    image: market-simulation-server:${VERSION:-latest}
     container_name: market-simulation-server-node-backup-2
     restart: unless-stopped
     network_mode: bridge
