@@ -1,4 +1,4 @@
-import { money, number, formatTime, request, showFeedback, setConnectionState } from '/src/js/common.js';
+import { money, number, formatTime, request, showFeedback, setConnectionState, getApiKey } from '/src/js/common.js';
 import { AdvancedMarketChart } from '/src/js/chartEngine.js';
 
 const elements = {
@@ -278,3 +278,178 @@ setupToolbarEvents();
 updateLegendVisibility();
 refreshMarket();
 window.setInterval(refreshMarket, 3000);
+
+let marketTickers = [];
+let watchedAssetIds = new Set(['SIM']);
+let favoriteAssetIds = new Set(['SIM']);
+
+async function loadWatchlist() {
+  if (!getApiKey()) return;
+  try {
+    const watchlist = await request('/account/watchlist');
+    watchedAssetIds = new Set(watchlist.watchedAssetIds || ['SIM']);
+    favoriteAssetIds = new Set(watchlist.favoriteAssetIds || ['SIM']);
+  } catch {
+    watchedAssetIds = new Set(['SIM']);
+  }
+}
+
+async function saveWatchlist() {
+  if (!getApiKey()) {
+    showFeedback('Entre em uma carteira para salvar ativos acompanhados.', true);
+    return;
+  }
+  try {
+    await request('/account/watchlist', {
+      method: 'PUT',
+      body: JSON.stringify({
+        watchedAssetIds: [...watchedAssetIds],
+        favoriteAssetIds: [...favoriteAssetIds],
+      }),
+    });
+  } catch (error) {
+    showFeedback(error.message, true);
+  }
+}
+
+function renderMarketCards() {
+  const container = document.querySelector('#market-cards');
+  const category = document.querySelector('#market-category-filter')?.value || '';
+  const search = (document.querySelector('#market-search')?.value || '').trim().toLowerCase();
+
+  const filtered = marketTickers.filter((ticker) => {
+    if (category && (ticker.categorySlug || 'stocks') !== category) return false;
+    if (search) {
+      const haystack = `${ticker.name} ${ticker.symbol}`.toLowerCase();
+      if (!haystack.includes(search)) return false;
+    }
+    return true;
+  });
+
+  container.replaceChildren();
+  if (!filtered.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-cell';
+    empty.textContent = 'Nenhum ticker corresponde aos filtros.';
+    container.append(empty);
+    return;
+  }
+
+  for (const ticker of filtered) {
+    const card = document.createElement('article');
+    card.className = 'market-card';
+
+    const top = document.createElement('div');
+    top.className = 'market-card-top';
+    const title = document.createElement('div');
+    const name = document.createElement('h3');
+    name.textContent = ticker.name;
+    const symbol = document.createElement('span');
+    symbol.className = 'market-card-symbol';
+    symbol.textContent = ticker.symbol;
+    title.append(name, symbol);
+    const status = document.createElement('span');
+    const operationalStatus = ticker.operationalStatus || 'active';
+    status.className = `market-status ${operationalStatus}`;
+    status.textContent = operationalStatus === 'active'
+      ? 'Ativo'
+      : operationalStatus === 'paused'
+        ? 'Pausado'
+        : 'Indisponível';
+    top.append(title, status);
+
+    const price = document.createElement('strong');
+    price.className = 'market-card-price';
+    price.textContent = operationalStatus === 'active'
+      ? money(ticker.currentPrice)
+      : 'Sem cotação';
+
+    const meta = document.createElement('div');
+    meta.className = 'market-card-meta';
+    const categoryName = document.createElement('span');
+    categoryName.textContent = ticker.categorySlug || 'stocks';
+    const source = document.createElement('span');
+    source.textContent = ticker.dataSource || 'simulated';
+    meta.append(categoryName, source);
+
+    const actions = document.createElement('div');
+    actions.className = 'market-card-actions';
+    const details = document.createElement('button');
+    details.type = 'button';
+    details.textContent = 'Detalhes';
+    details.addEventListener('click', () => {
+      window.location.href = `/wallet?assetId=${encodeURIComponent(ticker.assetId)}`;
+    });
+    const watch = document.createElement('button');
+    watch.type = 'button';
+    watch.textContent = watchedAssetIds.has(ticker.assetId) ? 'Remover' : 'Acompanhar';
+    watch.addEventListener('click', () => {
+      if (watchedAssetIds.has(ticker.assetId)) {
+        watchedAssetIds.delete(ticker.assetId);
+        favoriteAssetIds.delete(ticker.assetId);
+      } else {
+        watchedAssetIds.add(ticker.assetId);
+      }
+      saveWatchlist().then(renderMarketCards);
+    });
+    const favorite = document.createElement('button');
+    favorite.type = 'button';
+    favorite.className = favoriteAssetIds.has(ticker.assetId) ? 'favorite' : '';
+    favorite.textContent = favoriteAssetIds.has(ticker.assetId) ? 'Favorito' : 'Favoritar';
+    favorite.addEventListener('click', () => {
+      if (favoriteAssetIds.has(ticker.assetId)) {
+        favoriteAssetIds.delete(ticker.assetId);
+      } else {
+        favoriteAssetIds.add(ticker.assetId);
+        watchedAssetIds.add(ticker.assetId);
+      }
+      saveWatchlist().then(renderMarketCards);
+    });
+    actions.append(details, watch, favorite);
+    card.append(top, price, meta, actions);
+    container.append(card);
+  }
+}
+
+async function loadMarkets() {
+  try {
+    const [categories, tickers] = await Promise.all([
+      request('/market/categories'),
+      request('/market/tickers'),
+    ]);
+    const categorySelect = document.querySelector('#market-category-filter');
+    for (const category of categories) {
+      const option = document.createElement('option');
+      option.value = category.slug;
+      option.textContent = category.name;
+      categorySelect.append(option);
+    }
+    marketTickers = Array.isArray(tickers) ? tickers : [];
+    await loadWatchlist();
+    renderMarketCards();
+  } catch (error) {
+    showFeedback(error.message, true);
+  }
+}
+
+async function loadPortfolioSummary() {
+  if (!getApiKey()) return;
+  try {
+    const summary = await request('/account/portfolio/summary');
+    const panel = document.querySelector('#portfolio-summary');
+    panel.hidden = false;
+    document.querySelector('#summary-cash').textContent = money(summary.balance);
+    document.querySelector('#summary-allocated').textContent = money(summary.allocatedCapital);
+    document.querySelector('#summary-equity').textContent = money(summary.totalEquity);
+    document.querySelector('#summary-realized').textContent = money(summary.realizedProfit);
+    document.querySelector('#summary-unrealized').textContent = money(summary.unrealizedProfit);
+    document.querySelector('#summary-open').textContent = String(summary.openPositionCount);
+  } catch {
+    document.querySelector('#portfolio-summary').hidden = true;
+  }
+}
+
+document.querySelector('#market-category-filter')?.addEventListener('change', renderMarketCards);
+document.querySelector('#market-search')?.addEventListener('input', renderMarketCards);
+loadMarkets();
+loadPortfolioSummary();

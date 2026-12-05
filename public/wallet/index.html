@@ -83,6 +83,14 @@
               <span class="stat-label">Patrimônio Líquido Total</span>
               <strong class="stat-value" id="account-total-equity">—</strong>
             </div>
+            <div class="portfolio-stat">
+              <span class="stat-label">Resultado Realizado</span>
+              <strong class="stat-value" id="account-realized-profit">—</strong>
+            </div>
+            <div class="portfolio-stat">
+              <span class="stat-label">Resultado Não Realizado</span>
+              <strong class="stat-value" id="account-unrealized-profit">—</strong>
+            </div>
           </div>
 
           <!-- Indicador de Alocação de Ativos -->
@@ -143,6 +151,11 @@
               <p class="eyebrow">OPERAÇÕES EM TEMPO REAL</p>
               <h2>Comprar e Vender Ativos</h2>
             </div>
+            <label for="trade-asset-select">Ativo
+              <select id="trade-asset-select">
+                <option value="SIM">SIM - Ativo Simulado</option>
+              </select>
+            </label>
             <div class="trade-price-group">
               <div class="trade-price-pill">
                 Cotação Atual: <strong id="trade-current-price">—</strong>

@@ -88,6 +88,12 @@ export const normalizeMarketAccounts = (savedAccounts) => {
 								]),
 						)
 						: {};
+				const watchedAssetIds = Array.isArray(account.watchedAssetIds)
+					? account.watchedAssetIds.filter((assetId) => typeof assetId === "string")
+					: ["SIM"];
+				const favoriteAssetIds = Array.isArray(account.favoriteAssetIds)
+					? account.favoriteAssetIds.filter((assetId) => typeof assetId === "string")
+					: ["SIM"];
 
 				// Se houver saldo de ativos sem posições individualizadas registradas, cria um lote inicial
 				if (positions.length === 0 && account.assetBalance > 0) {
@@ -115,6 +121,8 @@ export const normalizeMarketAccounts = (savedAccounts) => {
 							: 0,
 						positions,
 						positionsByAsset,
+						watchedAssetIds,
+						favoriteAssetIds,
 						history: Array.isArray(account.history)
 							? account.history.slice(0, MAX_ACCOUNT_HISTORY)
 							: [],

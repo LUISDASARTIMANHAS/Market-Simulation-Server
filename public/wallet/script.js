@@ -22,11 +22,14 @@ const elements = {
   accountAssets: document.querySelector('#account-assets'),
   accountEstimatedValue: document.querySelector('#account-estimated-value'),
   accountTotalEquity: document.querySelector('#account-total-equity'),
+  accountRealizedProfit: document.querySelector('#account-realized-profit'),
+  accountUnrealizedProfit: document.querySelector('#account-unrealized-profit'),
   allocCashPct: document.querySelector('#alloc-cash-pct'),
   allocAssetsPct: document.querySelector('#alloc-assets-pct'),
   allocCashBar: document.querySelector('#alloc-cash-bar'),
   allocAssetsBar: document.querySelector('#alloc-assets-bar'),
   tradeCurrentPrice: document.querySelector('#trade-current-price'),
+  tradeAssetSelect: document.querySelector('#trade-asset-select'),
   tradePriceDelta: document.querySelector('#trade-price-delta'),
   walletSparkline: document.querySelector('#wallet-sparkline'),
   tabBuy: document.querySelector('#tab-buy'),
@@ -64,6 +67,9 @@ const elements = {
 
 let currentAccount = null;
 let currentPrice = 0;
+let selectedAssetId = 'SIM';
+let selectableTickers = [];
+let currentAssetPositions = [];
 let rawHistory = [];
 let activeHistoryFilter = 'ALL';
 let refreshInProgress = false;
@@ -146,9 +152,13 @@ document.querySelectorAll('[data-sell-pct]').forEach((btn) => {
     const pct = Number(btn.dataset.sellPct) || 0;
     const selectedLotId = elements.sellLotSelect?.value;
     const selectedLot = selectedLotId
-      ? (currentAccount.positions || []).find((p) => p.positionId === selectedLotId)
+      ? currentAssetPositions.find((p) => p.positionId === selectedLotId)
       : null;
-    const available = selectedLot ? selectedLot.quantity : currentAccount.assetBalance;
+    const available = selectedLot
+      ? selectedLot.quantity
+      : (selectedAssetId === 'SIM'
+          ? currentAccount.assetBalance
+          : (currentAccount.positionsByAsset?.[selectedAssetId]?.quantity || 0));
     const amount = available * pct;
     elements.sellAmount.value = amount > 0 ? amount.toFixed(6) : '';
     updateSellPreview();
@@ -164,35 +174,19 @@ function renderAccount(account) {
 
   renderAuthState();
   elements.username.textContent = account.username || 'trader';
-  elements.accountCash.textContent = money(account.balance);
   elements.accountAssets.textContent = number(account.assetBalance);
-  elements.accountEstimatedValue.textContent = money(account.estimatedSaleValue);
-
-  const cash = Number(account.balance) || 0;
-  const assetsVal = Number(account.estimatedSaleValue) || 0;
-  const totalEquity = cash + assetsVal;
-  elements.accountTotalEquity.textContent = money(totalEquity);
-
-  // Alocação de Patrimônio
-  if (totalEquity > 0) {
-    const cashPct = Math.round((cash / totalEquity) * 100);
-    const assetsPct = 100 - cashPct;
-    if (elements.allocCashPct) elements.allocCashPct.textContent = `${cashPct}% (${money(cash)})`;
-    if (elements.allocAssetsPct) elements.allocAssetsPct.textContent = `${assetsPct}% (${money(assetsVal)})`;
-    if (elements.allocCashBar) elements.allocCashBar.style.width = `${cashPct}%`;
-    if (elements.allocAssetsBar) elements.allocAssetsBar.style.width = `${assetsPct}%`;
-  } else {
-    if (elements.allocCashPct) elements.allocCashPct.textContent = '100%';
-    if (elements.allocAssetsPct) elements.allocAssetsPct.textContent = '0%';
-    if (elements.allocCashBar) elements.allocCashBar.style.width = '100%';
-    if (elements.allocAssetsBar) elements.allocAssetsBar.style.width = '0%';
-  }
 
   elements.buyAvailableCash.textContent = money(account.balance);
-  elements.sellAvailableAssets.textContent = `${number(account.assetBalance)} ativos`;
+  currentAssetPositions = selectedAssetId === 'SIM'
+    ? (account.positions || [])
+    : (account.positionsByAsset?.[selectedAssetId]?.positions || []);
+  const selectedQuantity = selectedAssetId === 'SIM'
+    ? (account.assetBalance || 0)
+    : (account.positionsByAsset?.[selectedAssetId]?.quantity || 0);
+  elements.sellAvailableAssets.textContent = `${number(selectedQuantity)} ativos`;
 
-  renderPositions(account.positions);
-  renderLotSelect(account.positions);
+  renderPositions(currentAssetPositions);
+  renderLotSelect(currentAssetPositions);
 
   updateBuyPreview();
   updateSellPreview();
@@ -300,7 +294,7 @@ function renderLotSelect(positions) {
 function handleLotSelectChange() {
   if (!elements.sellLotSelect) return;
   const posId = elements.sellLotSelect.value;
-  const positions = currentAccount?.positions || [];
+  const positions = currentAssetPositions;
   const selected = positions.find((p) => p.positionId === posId);
 
   if (!selected) {
@@ -415,9 +409,47 @@ async function loadHistory() {
   }
 }
 
+async function loadSelectableTickers() {
+  try {
+    const tickers = await request('/market/tickers');
+    selectableTickers = Array.isArray(tickers) ? tickers : [];
+    elements.tradeAssetSelect.replaceChildren();
+    for (const ticker of selectableTickers) {
+      const option = document.createElement('option');
+      option.value = ticker.assetId;
+      option.textContent = `${ticker.symbol} - ${ticker.name}`;
+      option.disabled = ticker.operationalStatus !== 'active';
+      elements.tradeAssetSelect.append(option);
+    }
+    const requestedAssetId = new URLSearchParams(window.location.search).get('assetId');
+    if (requestedAssetId && selectableTickers.some((ticker) => ticker.assetId === requestedAssetId)) {
+      selectedAssetId = requestedAssetId;
+    }
+    elements.tradeAssetSelect.value = selectedAssetId;
+  } catch (error) {
+    showFeedback(error.message, true);
+  }
+}
+
+elements.tradeAssetSelect.addEventListener('change', () => {
+  selectedAssetId = elements.tradeAssetSelect.value || 'SIM';
+  if (currentAccount) renderAccount(currentAccount);
+  loadMarketPrice();
+});
+
 async function loadMarketPrice() {
   try {
-    const market = await request('/market/status');
+    let market;
+    if (selectedAssetId === 'SIM') {
+      market = await request('/market/status');
+    } else {
+      const runtime = await request(`/market/runtime/${encodeURIComponent(selectedAssetId)}`);
+      market = {
+        currentPrice: runtime.currentPrice,
+        indicators: runtime.indicators,
+        history: runtime.history,
+      };
+    }
     if (market?.currentPrice) {
       currentPrice = market.currentPrice;
       elements.tradeCurrentPrice.textContent = money(currentPrice);
@@ -443,12 +475,46 @@ async function loadMarketPrice() {
       updateSellPreview();
 
       if (currentAccount?.positions) {
-        renderPositions(currentAccount.positions);
-        renderLotSelect(currentAccount.positions);
+        renderPositions(currentAssetPositions);
+        renderLotSelect(currentAssetPositions);
       }
     }
   } catch {
     // Falha silenciosa no mercado
+  }
+}
+
+async function loadPortfolioSummary() {
+  try {
+    const summary = await request('/account/portfolio/summary');
+    if (elements.accountCash) elements.accountCash.textContent = money(summary.balance);
+    if (elements.accountEstimatedValue) elements.accountEstimatedValue.textContent = money(summary.allocatedCapital);
+    if (elements.accountTotalEquity) elements.accountTotalEquity.textContent = money(summary.totalEquity);
+    if (elements.accountRealizedProfit) {
+      elements.accountRealizedProfit.textContent = money(summary.realizedProfit);
+    }
+    if (elements.accountUnrealizedProfit) {
+      elements.accountUnrealizedProfit.textContent = money(summary.unrealizedProfit);
+    }
+
+    const balance = Number(summary.balance) || 0;
+    const allocatedCapital = Number(summary.allocatedCapital) || 0;
+    const totalEquity = Number(summary.totalEquity) || 0;
+    const cashPercent = totalEquity > 0
+      ? Math.round((balance / totalEquity) * 100)
+      : 100;
+    const assetsPercent = 100 - cashPercent;
+    if (elements.allocCashPct) {
+      elements.allocCashPct.textContent = `${cashPercent}% (${money(balance)})`;
+    }
+    if (elements.allocAssetsPct) {
+      elements.allocAssetsPct.textContent = `${assetsPercent}% (${money(allocatedCapital)})`;
+    }
+    if (elements.allocCashBar) elements.allocCashBar.style.width = `${cashPercent}%`;
+    if (elements.allocAssetsBar) elements.allocAssetsBar.style.width = `${assetsPercent}%`;
+  } catch {
+    if (elements.accountRealizedProfit) elements.accountRealizedProfit.textContent = '—';
+    if (elements.accountUnrealizedProfit) elements.accountUnrealizedProfit.textContent = '—';
   }
 }
 
@@ -464,7 +530,7 @@ async function refreshAll() {
   try {
     const data = await request('/account');
     renderAccount(data.account);
-    await Promise.all([loadHistory(), loadMarketPrice()]);
+    await Promise.all([loadSelectableTickers(), loadHistory(), loadMarketPrice(), loadPortfolioSummary()]);
     setConnectionState(true, 'Carteira conectada');
   } catch (error) {
     clearApiKey();
@@ -487,12 +553,15 @@ elements.formBuy.addEventListener('submit', async (event) => {
 
   elements.btnSubmitBuy.disabled = true;
   try {
+    const clientOrderId = globalThis.crypto?.randomUUID
+      ? globalThis.crypto.randomUUID()
+      : `order-${Date.now()}-${Math.random().toString(16).slice(2)}`;
     const data = await request('/orders/buy', {
       method: 'POST',
-      body: JSON.stringify({ amount }),
+      body: JSON.stringify({ amount, assetId: selectedAssetId, clientOrderId }),
     });
     renderAccount(data.account);
-    await loadHistory();
+    await Promise.all([loadHistory(), loadPortfolioSummary()]);
     elements.buyAmount.value = '';
     updateBuyPreview();
     showFeedback(`Compra concluída com sucesso! ${number(data.order.amount)} ativo(s) por ${money(data.order.total)}.`);
@@ -516,13 +585,18 @@ elements.formSell.addEventListener('submit', async (event) => {
 
   elements.btnSubmitSell.disabled = true;
   try {
-    const payload = positionId ? { positionId, amount } : { amount };
+    const clientOrderId = globalThis.crypto?.randomUUID
+      ? globalThis.crypto.randomUUID()
+      : `order-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+    const payload = positionId
+      ? { positionId, amount, assetId: selectedAssetId, clientOrderId }
+      : { amount, assetId: selectedAssetId, clientOrderId };
     const data = await request('/orders/sell', {
       method: 'POST',
       body: JSON.stringify(payload),
     });
     renderAccount(data.account);
-    await loadHistory();
+    await Promise.all([loadHistory(), loadPortfolioSummary()]);
     elements.sellAmount.value = '';
     if (elements.sellLotSelect) {
       elements.sellLotSelect.value = '';

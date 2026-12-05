@@ -38,6 +38,46 @@
 
       <p class="notice" id="feedback" role="status" aria-live="polite" hidden></p>
 
+      <section class="panel portfolio-summary" id="portfolio-summary" aria-label="Resumo consolidado do portfólio" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">PORTFÓLIO</p>
+            <h2>Resumo consolidado</h2>
+          </div>
+          <span class="muted" id="portfolio-distribution-base">Base: valor dos ativos</span>
+        </div>
+        <div class="portfolio-summary-grid">
+          <div><span>Saldo disponível</span><strong id="summary-cash">—</strong></div>
+          <div><span>Capital alocado</span><strong id="summary-allocated">—</strong></div>
+          <div><span>Patrimônio total</span><strong id="summary-equity">—</strong></div>
+          <div><span>Resultado realizado</span><strong id="summary-realized">—</strong></div>
+          <div><span>Resultado não realizado</span><strong id="summary-unrealized">—</strong></div>
+          <div><span>Posições abertas</span><strong id="summary-open">0</strong></div>
+        </div>
+      </section>
+
+      <section class="panel markets-panel" aria-label="Central de mercados">
+        <div class="markets-header">
+          <div>
+            <p class="eyebrow">MERCADOS</p>
+            <h2>Ativos disponíveis</h2>
+          </div>
+          <div class="market-filters">
+            <label for="market-category-filter">Categoria
+              <select id="market-category-filter">
+                <option value="">Todas</option>
+              </select>
+            </label>
+            <label for="market-search">Buscar
+              <input id="market-search" type="search" placeholder="Nome ou símbolo">
+            </label>
+          </div>
+        </div>
+        <div class="market-cards" id="market-cards">
+          <div class="empty-cell">Carregando mercados…</div>
+        </div>
+      </section>
+
       <section class="market-grid" aria-label="Resumo do mercado">
         <article class="panel price-panel">
           <div class="panel-heading">

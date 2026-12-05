@@ -350,6 +350,9 @@ Ordens multiativos:
 - `POST /api/orders/sell` aceita `assetId` e `clientOrderId` opcionais.
 - `GET /api/account/portfolio`
 - `GET /api/account/portfolio/history?assetId=SIM`
+- `GET /api/account/portfolio/summary`
+- `GET /api/account/watchlist`
+- `PUT /api/account/watchlist`
 
 ---
 

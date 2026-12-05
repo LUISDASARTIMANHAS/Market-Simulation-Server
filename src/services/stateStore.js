@@ -133,6 +133,8 @@ export class JsonStateStore {
           averagePrice: portfolio ? portfolio.averagePrice : 0,
           positions: Array.isArray(portfolio?.positions) ? portfolio.positions : [],
           positionsByAsset,
+          watchedAssetIds: Array.isArray(acc.watchedAssetIds) ? acc.watchedAssetIds : ["SIM"],
+          favoriteAssetIds: Array.isArray(acc.favoriteAssetIds) ? acc.favoriteAssetIds : ["SIM"],
           history: accountTrades,
           createdAt: acc.createdAt,
           updatedAt: acc.updatedAt,
@@ -214,6 +216,8 @@ export class JsonStateStore {
       isAdmin: acc.isAdmin === true,
       isSystemAdmin: acc.isSystemAdmin === true,
       balance: roundMoney(acc.balance),
+      watchedAssetIds: Array.isArray(acc.watchedAssetIds) ? acc.watchedAssetIds : ["SIM"],
+      favoriteAssetIds: Array.isArray(acc.favoriteAssetIds) ? acc.favoriteAssetIds : ["SIM"],
       createdAt: acc.createdAt || new Date().toISOString(),
       updatedAt: acc.updatedAt || new Date().toISOString(),
     }));

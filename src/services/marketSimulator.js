@@ -537,6 +537,8 @@ class MarketSimulator {
         assetBalance: 0,
         averagePrice: 0,
         positionsByAsset: {},
+        watchedAssetIds: ["SIM"],
+        favoriteAssetIds: ["SIM"],
         history: [],
         createdAt: new Date().toISOString(),
       };
@@ -645,6 +647,12 @@ class MarketSimulator {
       averagePrice: account.averagePrice || 0,
       currentPrice,
       estimatedSaleValue: roundMoney(account.assetBalance * currentPrice),
+      watchedAssetIds: Array.isArray(account.watchedAssetIds)
+        ? [...new Set(account.watchedAssetIds)]
+        : ["SIM"],
+      favoriteAssetIds: Array.isArray(account.favoriteAssetIds)
+        ? [...new Set(account.favoriteAssetIds)]
+        : ["SIM"],
       positions,
       positionsByAsset,
     };
@@ -659,6 +667,140 @@ class MarketSimulator {
   getPositions(accountId) {
     const account = this.getAccount(accountId);
     return account ? account.positions : [];
+  }
+
+  updateWatchlist(accountId, input = {}) {
+    return this.enqueue(async () => {
+      const account = this.accounts.get(accountId);
+      if (!account) throw Object.assign(new Error("Conta não encontrada."), { statusCode: 404 });
+
+      const normalizeAssetIds = (value) => {
+        if (!Array.isArray(value)) return null;
+        const ids = value
+          .filter((assetId) => typeof assetId === "string")
+          .map((assetId) => assetId.trim())
+          .filter(Boolean);
+        return [...new Set(ids)].slice(0, 50);
+      };
+
+      const watched = normalizeAssetIds(input.watchedAssetIds);
+      const favorites = normalizeAssetIds(input.favoriteAssetIds);
+      if (!watched && !favorites) {
+        throw Object.assign(new Error("Informe watchedAssetIds ou favoriteAssetIds."), { statusCode: 400 });
+      }
+
+      if (watched) {
+        for (const assetId of watched) {
+          if (!await this.store.repository.getAsset(assetId)) {
+            throw Object.assign(new Error(`Ticker não encontrado: ${assetId}.`), { statusCode: 404 });
+          }
+        }
+        account.watchedAssetIds = watched;
+      }
+      if (favorites) {
+        for (const assetId of favorites) {
+          if (!await this.store.repository.getAsset(assetId)) {
+            throw Object.assign(new Error(`Ticker não encontrado: ${assetId}.`), { statusCode: 404 });
+          }
+        }
+        account.favoriteAssetIds = favorites;
+      }
+      await this.persist();
+      return this.getAccount(accountId);
+    });
+  }
+
+  getPortfolioSummary(accountId) {
+    return this.enqueue(async () => {
+      const account = this.accounts.get(accountId);
+      if (!account) throw Object.assign(new Error("Conta não encontrada."), { statusCode: 404 });
+
+      const assets = await this.store.repository.getAssets();
+      const assetById = new Map(assets.map((asset) => [asset.assetId, asset]));
+      let allocatedCapital = 0;
+      let unrealizedProfit = 0;
+      let realizedProfit = 0;
+      const byTicker = [];
+      const categoryTotals = new Map();
+
+      for (const [assetId, position] of Object.entries(account.positionsByAsset || {})) {
+        const asset = assetById.get(assetId);
+        if (position.realizedProfit) {
+          realizedProfit = addMoney(realizedProfit, position.realizedProfit);
+        }
+        if (!asset || position.quantity <= 0) continue;
+        const quoteAvailable = asset.operationalStatus === "active"
+          && asset.dataSource === "simulated";
+        const currentPrice = quoteAvailable ? roundMoney(asset.currentPrice) : null;
+        const costBasis = (position.positions || []).reduce(
+          (sum, lot) => addMoney(sum, lot.totalCost),
+          0,
+        );
+        const marketValue = currentPrice === null
+          ? 0
+          : roundMoney(position.quantity * currentPrice);
+        const unrealized = currentPrice === null
+          ? 0
+          : roundMoney(marketValue - costBasis);
+        unrealizedProfit = addMoney(unrealizedProfit, unrealized);
+        allocatedCapital = addMoney(allocatedCapital, marketValue);
+
+        const category = asset.categorySlug || "sem-categoria";
+        const categoryValue = categoryTotals.get(category) || 0;
+        categoryTotals.set(category, addMoney(categoryValue, marketValue));
+        byTicker.push({
+          assetId,
+          symbol: asset.symbol,
+          name: asset.name,
+          category,
+          quantity: roundAsset(position.quantity),
+          averagePrice: roundMoney(position.averagePrice || 0),
+          costBasis: roundMoney(costBasis),
+          currentPrice,
+          marketValue,
+          unrealizedProfit: unrealized,
+          realizedProfit: roundMoney(position.realizedProfit || 0),
+          quoteAvailable,
+        });
+      }
+
+      const balance = roundMoney(account.balance);
+      const totalEquity = roundMoney(balance + allocatedCapital);
+      const distributionBase = allocatedCapital;
+      const distributionByTicker = byTicker.map((ticker) => ({
+        ...ticker,
+        allocationPercent: distributionBase > 0
+          ? Number(((ticker.marketValue / distributionBase) * 100).toFixed(2))
+          : 0,
+      }));
+      const distributionByCategory = [...categoryTotals.entries()].map(([category, value]) => ({
+        category,
+        marketValue: roundMoney(value),
+        allocationPercent: distributionBase > 0
+          ? Number(((value / distributionBase) * 100).toFixed(2))
+          : 0,
+      }));
+
+      return {
+        accountId,
+        balance,
+        allocatedCapital,
+        totalEquity,
+        realizedProfit: roundMoney(realizedProfit),
+        unrealizedProfit: roundMoney(unrealizedProfit),
+        openPositionCount: byTicker.filter((ticker) => ticker.quantity > 0).length,
+        selectedAssetCount: Array.isArray(account.watchedAssetIds)
+          ? account.watchedAssetIds.length
+          : 0,
+        activeAssetCount: assets.filter((asset) =>
+          asset.operationalStatus === "active"
+          && asset.dataSource === "simulated"
+        ).length,
+        distributionBase,
+        distributionByTicker,
+        distributionByCategory,
+      };
+    });
   }
 
   /**

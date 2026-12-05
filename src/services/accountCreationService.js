@@ -31,6 +31,8 @@ export const createAccountRecord = (accounts, input = {}, isAdmin = false) => {
 		averagePrice: 0,
 		positions: [],
 		positionsByAsset: {},
+		watchedAssetIds: ["SIM"],
+		favoriteAssetIds: ["SIM"],
 		history: [],
 		createdAt: new Date().toISOString(),
 	};

@@ -11,12 +11,68 @@ test('usuário compra dois tickers com posições e preços independentes', asyn
   t.after(async () => rm(tempDir, { recursive: true, force: true }));
   const repository = new MarketRepository(tempDir);
   await repository.upsertAsset({
+    assetId: 'SIM',
+    symbol: 'SIM',
+    name: 'Ativo Simulado',
+    dataSource: 'simulated',
+    operationalStatus: 'active',
+    currentPrice: 100,
+  });
+  await repository.upsertAsset({
     assetId: 'TEST-A',
     symbol: 'TEST-A',
     name: 'Ticker A',
     dataSource: 'simulated',
     operationalStatus: 'active',
     currentPrice: 20,
+  });
+
+  test('portfólio consolidado e watchlist usam dados persistidos', async (t) => {
+    const tempDir = await mkdtemp(path.join(os.tmpdir(), 'market-multi-portfolio-'));
+    t.after(async () => rm(tempDir, { recursive: true, force: true }));
+    const repository = new MarketRepository(tempDir);
+    await repository.upsertAsset({
+      assetId: 'SIM',
+      symbol: 'SIM',
+      name: 'Ativo Simulado',
+      dataSource: 'simulated',
+      operationalStatus: 'active',
+      currentPrice: 100,
+    });
+    await repository.upsertAsset({
+      assetId: 'TEST-A',
+      symbol: 'TEST-A',
+      name: 'Ticker A',
+      categorySlug: 'crypto',
+      dataSource: 'simulated',
+      operationalStatus: 'active',
+      currentPrice: 25,
+    });
+    const store = { repository, save: async () => {} };
+    const simulator = new MarketSimulator(store);
+    simulator.initialize({ marketHistory: [], accounts: [] });
+    const created = await simulator.createAccount({ username: 'portfolio_user' });
+    await simulator.placeOrder(created.account.accountId, {
+      side: 'BUY',
+      assetId: 'TEST-A',
+      amount: 100,
+    });
+
+    await simulator.updateWatchlist(created.account.accountId, {
+      watchedAssetIds: ['SIM', 'TEST-A'],
+      favoriteAssetIds: ['TEST-A'],
+    });
+    const summary = await simulator.getPortfolioSummary(created.account.accountId);
+    assert.equal(summary.accountId, created.account.accountId);
+    assert.ok(summary.allocatedCapital >= 0);
+    assert.equal(summary.openPositionCount, 1);
+    assert.equal(summary.distributionBase, summary.allocatedCapital);
+    assert.ok(summary.distributionByTicker.some((ticker) => ticker.assetId === 'TEST-A'));
+    assert.ok(summary.distributionByCategory.some((category) => category.category === 'crypto'));
+
+    const account = simulator.getAccount(created.account.accountId);
+    assert.deepEqual(account.watchedAssetIds, ['SIM', 'TEST-A']);
+    assert.deepEqual(account.favoriteAssetIds, ['TEST-A']);
   });
   await repository.upsertAsset({
     assetId: 'TEST-B',

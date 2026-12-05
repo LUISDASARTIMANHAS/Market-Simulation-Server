@@ -42,4 +42,45 @@ router.get('/portfolio/history', requireApiAccount, (req, res) => {
   return res.status(200).json({ success: true, data: history });
 });
 
+router.get('/portfolio/summary', requireApiAccount, async (req, res) => {
+  try {
+    const summary = await marketSimulator.getPortfolioSummary(req.marketAccountId);
+    return res.status(200).json({ success: true, data: summary });
+  } catch (error) {
+    return res.status(error.statusCode || 500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+});
+
+router.get('/watchlist', requireApiAccount, (req, res) => {
+  const account = marketSimulator.getAccount(req.marketAccountId);
+  return res.status(200).json({
+    success: true,
+    data: {
+      watchedAssetIds: account?.watchedAssetIds || ['SIM'],
+      favoriteAssetIds: account?.favoriteAssetIds || ['SIM'],
+    },
+  });
+});
+
+router.put('/watchlist', requireApiAccount, async (req, res) => {
+  try {
+    const account = await marketSimulator.updateWatchlist(req.marketAccountId, req.body || {});
+    return res.status(200).json({
+      success: true,
+      data: {
+        watchedAssetIds: account.watchedAssetIds,
+        favoriteAssetIds: account.favoriteAssetIds,
+      },
+    });
+  } catch (error) {
+    return res.status(error.statusCode || 500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+});
+
 export default router;
