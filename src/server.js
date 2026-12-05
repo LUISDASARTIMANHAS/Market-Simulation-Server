@@ -13,6 +13,7 @@ import { compressSyncSnapshot } from './middleware/syncSnapshotCompression.js';
 import { createHttpRequestLogger } from './middleware/httpRequestLogger.js';
 import { registerSyncService } from './services/clusterRegistry.js';
 import { apiErrorHandler, apiNotFound, createApiResponseMiddleware } from './middleware/apiResponse.js';
+import { multiTickerManager } from './services/multiTickerRuntime.js';
 
 const app = express();
 const PORT = Number(process.env.MARKET_PORT || 3001);
@@ -87,6 +88,7 @@ function getInitialConfiguration() {
 async function startMarketServer() {
   const savedState = await marketStateStore.load();
   marketSimulator.initialize(savedState);
+  await multiTickerManager.initialize();
   await syncService.start();
   const adminSetup = syncService.role === 'node'
     ? null

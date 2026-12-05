@@ -302,6 +302,18 @@ class MarketSimulator {
   }
 
   /**
+   * Para o temporizador do ativo SIM sem destruir contas ou histórico.
+   * @returns {boolean} true se o ticker estava ativo e foi pausado.
+   */
+  stop() {
+    if (!this.interval) return false;
+    clearInterval(this.interval);
+    this.interval = null;
+    logger.info("market.ticker_stopped", { assetId: "SIM" });
+    return true;
+  }
+
+  /**
    * Coloca uma operação na fila de execução sequencial.
    *
    * Cada operação começa depois que a anterior termina. Uma falha não bloqueia

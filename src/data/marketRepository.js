@@ -576,6 +576,28 @@ export class MarketRepository {
     await writeJson(this.paths.marketHistory, history, validators.marketHistory);
   }
 
+  async saveAssetMarketHistory(assetId, history) {
+    const allHistory = await readJson(this.paths.marketHistory, []);
+    const preserved = allHistory.filter((tick) =>
+      tick.assetId && tick.assetId !== assetId
+    );
+    const legacyWithoutAsset = allHistory.filter((tick) =>
+      !tick.assetId && assetId === DEFAULT_ASSET_ID
+    );
+    const assetHistory = history
+      .filter((tick) => Number.isInteger(tick.sequence) && Number.isFinite(tick.price) && tick.price > 0)
+      .map((tick) => ({
+        assetId,
+        sequence: tick.sequence,
+        price: roundMoney(tick.price),
+        updatedAt: tick.updatedAt || new Date().toISOString(),
+      }));
+    const combined = assetId === DEFAULT_ASSET_ID
+      ? [...preserved, ...legacyWithoutAsset, ...assetHistory]
+      : [...preserved, ...assetHistory];
+    await writeJson(this.paths.marketHistory, combined, validators.marketHistory);
+  }
+
   // ==================== EVENTOS DE MERCADO ====================
 
   /**

@@ -333,6 +333,17 @@ Administradores podem consultar e alterar categorias/tickers em:
 
 Os tickers utilizam os campos `assetId`, `symbol`, `name`, `description`, `categorySlug`, `assetType`, `quoteCurrency`, `dataSource`, `operationalStatus`, `currentPrice`, `createdAt` e `updatedAt`. Não remova tickers utilizados em ordens; desative-os com `operationalStatus: "inactive"` ou `"paused"`.
 
+Endpoints de execução:
+
+- `GET /api/market/runtime`
+- `GET /api/market/runtime/:assetId`
+- `POST /api/market/runtime/:assetId/start` — administrador
+- `POST /api/market/runtime/:assetId/pause` — administrador
+- `POST /api/market/runtime/:assetId/restart` — administrador
+- `POST /api/market/runtime/:assetId/stop` — administrador
+- `GET /api/market/runtime-admin/metrics` — administrador
+- `GET /api/market/runtime-admin/:assetId` — administrador
+
 ---
 
 ## 5. Endpoints de Contas e Usuários

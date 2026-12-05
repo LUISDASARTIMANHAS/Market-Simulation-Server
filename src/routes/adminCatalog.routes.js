@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { marketRepository } from '../data/marketRepository.js';
 import { requireAdministrator } from './routeMiddleware.js';
 import { httpBadRequest, httpConflict, http404NotFound, httpInternalServerError } from '../utils/httpErrors.js';
+import { multiTickerManager } from '../services/multiTickerRuntime.js';
 
 const router = Router();
 
@@ -46,6 +47,10 @@ router.get('/tickers', requireAdministrator, async (req, res) => {
 router.post('/tickers', requireAdministrator, async (req, res) => {
   try {
     const ticker = await marketRepository.upsertAsset(req.body || {});
+    await multiTickerManager.initializeTicker(ticker.assetId);
+    if (ticker.operationalStatus === 'active') {
+      multiTickerManager.start(ticker.assetId);
+    }
     return res.status(201).json({ success: true, data: { ticker } });
   } catch (error) {
     if (/Já existe/.test(error.message)) return httpConflict(res, error.message);
@@ -62,6 +67,13 @@ router.patch('/tickers/:assetId', requireAdministrator, async (req, res) => {
       ...(req.body || {}),
       assetId: existing.assetId,
     });
+    if (req.body?.operationalStatus === 'active') {
+      multiTickerManager.start(ticker.assetId);
+    } else if (req.body?.operationalStatus === 'paused') {
+      multiTickerManager.pause(ticker.assetId);
+    } else if (req.body?.operationalStatus === 'inactive') {
+      multiTickerManager.stop(ticker.assetId);
+    }
     return res.status(200).json({ success: true, data: { ticker } });
   } catch (error) {
     if (/Já existe/.test(error.message)) return httpConflict(res, error.message);
