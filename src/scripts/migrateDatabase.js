@@ -6,8 +6,10 @@ import {
   DEFAULT_ASSET_ID,
   DEFAULT_ASSET_NAME,
   DEFAULT_ASSET_SYMBOL,
+  DEFAULT_ASSET_CATEGORY_SLUG,
+  DEFAULT_CATEGORIES,
 } from '../data/marketRepository.js';
-import { writeJson } from '../data/atomicJsonStore.js';
+import { readJson, writeJson } from '../data/atomicJsonStore.js';
 import { roundMoney, roundAsset } from '../utils/money.js';
 
 const DATA_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../data');
@@ -51,6 +53,33 @@ export async function runMigration(options = {}) {
     && typeof legacyState.assetId === 'string';
 
   if (isAlreadyModular) {
+    const existingCategories = await readJson(path.join(dataDir, 'categories.json'), []);
+    if (!Array.isArray(existingCategories) || existingCategories.length === 0) {
+      const now = new Date().toISOString();
+      const categoriesModular = DEFAULT_CATEGORIES.map((category) => ({
+        ...category,
+        createdAt: now,
+        updatedAt: now,
+      }));
+      await writeJson(path.join(dataDir, 'categories.json'), categoriesModular);
+    }
+    const existingAssets = await readJson(path.join(dataDir, 'assets.json'), []);
+    if (Array.isArray(existingAssets) && existingAssets.length > 0) {
+      const enrichedAssets = existingAssets.map((asset) => ({
+        ...asset,
+        description: asset.description || (asset.assetId === DEFAULT_ASSET_ID
+          ? 'Ativo fictício operacional usado pelo simulador de mercado.'
+          : ''),
+        categorySlug: asset.categorySlug || DEFAULT_ASSET_CATEGORY_SLUG,
+        assetType: asset.assetType || 'simulated',
+        quoteCurrency: asset.quoteCurrency || 'USD',
+        dataSource: asset.dataSource || 'simulated',
+        operationalStatus: asset.operationalStatus || 'active',
+        createdAt: asset.createdAt || asset.updatedAt || new Date().toISOString(),
+        updatedAt: asset.updatedAt || new Date().toISOString(),
+      }));
+      await writeJson(path.join(dataDir, 'assets.json'), enrichedAssets);
+    }
     return {
       migrated: false,
       message: 'O banco de dados já está na estrutura modular.',
@@ -95,10 +124,24 @@ export async function runMigration(options = {}) {
       assetId: DEFAULT_ASSET_ID,
       symbol: DEFAULT_ASSET_SYMBOL,
       name: DEFAULT_ASSET_NAME,
+      description: 'Ativo fictício operacional usado pelo simulador de mercado.',
+      categorySlug: 'stocks',
+      assetType: 'simulated',
+      quoteCurrency: 'USD',
+      dataSource: 'simulated',
+      operationalStatus: 'active',
       currentPrice: roundMoney(lastTick.price),
+      createdAt: lastTick.updatedAt,
       updatedAt: lastTick.updatedAt,
     },
   ];
+
+  const now = new Date().toISOString();
+  const categoriesModular = DEFAULT_CATEGORIES.map((category) => ({
+    ...category,
+    createdAt: now,
+    updatedAt: now,
+  }));
 
   // 5. Coleta e consolidação de Negociações (Trades) e Ordens
   // Mapeia todas as transações das contas e de recentTrades evitando duplicação
@@ -265,6 +308,7 @@ export async function runMigration(options = {}) {
   }
 
   // 10. Gravação Atômica nos 8 Arquivos
+  await writeJson(path.join(dataDir, 'categories.json'), categoriesModular);
   await writeJson(path.join(dataDir, 'accounts.json'), accountsModular);
   await writeJson(path.join(dataDir, 'assets.json'), assetsModular);
   await writeJson(path.join(dataDir, 'portfolios.json'), portfoliosModular);

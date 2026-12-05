@@ -12,10 +12,41 @@ export const DEFAULT_ASSET_ID = 'SIM';
 export const DEFAULT_ASSET_SYMBOL = 'SIM';
 export const DEFAULT_ASSET_NAME = 'Ativo Simulado';
 
+export const DEFAULT_ASSET_CATEGORY_SLUG = 'stocks';
+
+export const DEFAULT_CATEGORIES = [
+  { categoryId: 'cat-petroleo', name: 'Petróleo', description: 'Petróleo cru, óleo e derivados', slug: 'petroleo', active: true },
+  { categoryId: 'cat-recursos-basicos', name: 'Recursos Básicos', description: 'Energia, água e recursos essenciais', slug: 'recursos-basicos', active: true },
+  { categoryId: 'cat-blitz', name: 'Blitz', description: 'Categoria de instrumentos Blitz', slug: 'blitz', active: true },
+  { categoryId: 'cat-binary', name: 'Binary', description: 'Instrumentos binários', slug: 'binary', active: true },
+  { categoryId: 'cat-digital', name: 'Digital', description: 'Ativos e instrumentos digitais', slug: 'digital', active: true },
+  { categoryId: 'cat-forex', name: 'Forex', description: 'Pares de moedas internacionais', slug: 'forex', active: true },
+  { categoryId: 'cat-stocks', name: 'Stocks', description: 'Ações de empresas', slug: 'stocks', active: true },
+  { categoryId: 'cat-crypto', name: 'Crypto', description: 'Criptomoedas', slug: 'crypto', active: true },
+  { categoryId: 'cat-commodities', name: 'Commodities', description: 'Matérias-primas e produtos negociáveis', slug: 'commodities', active: true },
+  { categoryId: 'cat-indices', name: 'Indices', description: 'Índices de mercado', slug: 'indices', active: true },
+  { categoryId: 'cat-etfs', name: 'ETFs', description: 'Fundos negociados em bolsa', slug: 'etfs', active: true },
+];
+
 /**
  * Validadores de integridade para coleções.
  */
 const validators = {
+  categories(list) {
+    if (!Array.isArray(list)) return false;
+    const slugs = new Set();
+    return list.every((item) => {
+      if (typeof item?.categoryId !== 'string'
+        || typeof item?.name !== 'string'
+        || typeof item?.slug !== 'string'
+        || typeof item?.active !== 'boolean'
+        || slugs.has(item.slug)) {
+        return false;
+      }
+      slugs.add(item.slug);
+      return true;
+    });
+  },
   accounts(list) {
     if (!Array.isArray(list)) return false;
     return list.every((acc) =>
@@ -108,6 +139,7 @@ export class MarketRepository {
   constructor(dataDir = DATA_DIRECTORY) {
     this.dataDir = dataDir;
     this.paths = {
+      categories: path.join(dataDir, 'categories.json'),
       accounts: path.join(dataDir, 'accounts.json'),
       assets: path.join(dataDir, 'assets.json'),
       portfolios: path.join(dataDir, 'portfolios.json'),
@@ -209,6 +241,63 @@ export class MarketRepository {
     return { ...updated };
   }
 
+  // ==================== OPERAÇÕES DE CATEGORIAS ====================
+
+  async getCategories() {
+    const list = await readJson(this.paths.categories, []);
+    if (list.length === 0) {
+      const now = new Date().toISOString();
+      const seeded = DEFAULT_CATEGORIES.map((category) => ({
+        ...category,
+        description: category.description,
+        createdAt: now,
+        updatedAt: now,
+      }));
+      await writeJson(this.paths.categories, seeded, validators.categories);
+      return seeded;
+    }
+    return list;
+  }
+
+  async getCategoryBySlug(slug) {
+    if (!slug) return null;
+    const categories = await this.getCategories();
+    return categories.find((category) => category.slug === slug) || null;
+  }
+
+  async upsertCategory(categoryData) {
+    if (!categoryData || typeof categoryData !== 'object') {
+      throw new Error('Categoria inválida.');
+    }
+    const slug = String(categoryData.slug || '').trim().toLowerCase();
+    if (!slug || typeof categoryData.name !== 'string' || !categoryData.name.trim()) {
+      throw new Error('Nome e slug da categoria são obrigatórios.');
+    }
+    const categories = await this.getCategories();
+    const index = categories.findIndex((category) => category.categoryId === categoryData.categoryId);
+    const slugIndex = categories.findIndex((category) => category.slug === slug);
+    if (slugIndex >= 0 && slugIndex !== index) {
+      throw new Error(`Já existe uma categoria com o slug "${slug}".`);
+    }
+    const now = new Date().toISOString();
+    const category = {
+      categoryId: categoryData.categoryId || `cat-${slug}`,
+      name: categoryData.name.trim(),
+      description: typeof categoryData.description === 'string' ? categoryData.description.trim() : '',
+      slug,
+      active: categoryData.active !== false,
+      createdAt: categoryData.createdAt || (index >= 0 ? categories[index].createdAt : now),
+      updatedAt: now,
+    };
+    if (index >= 0) {
+      categories[index] = category;
+    } else {
+      categories.push(category);
+    }
+    await writeJson(this.paths.categories, categories, validators.categories);
+    return { ...category };
+  }
+
   // ==================== OPERAÇÕES DE ATIVOS ====================
 
   /**
@@ -236,13 +325,40 @@ export class MarketRepository {
    * @returns {Promise<object>}
    */
   async upsertAsset(assetData) {
+    if (!assetData || typeof assetData !== 'object'
+      || typeof assetData.assetId !== 'string'
+      || typeof assetData.symbol !== 'string'
+      || typeof assetData.name !== 'string'
+      || !Number.isFinite(assetData.currentPrice)
+      || assetData.currentPrice <= 0) {
+      throw new Error('Ticker inválido.');
+    }
     const assets = await this.getAssets();
     const index = assets.findIndex((a) => a.assetId === assetData.assetId);
+    const existing = index >= 0 ? assets[index] : null;
+    const dataSource = assetData.dataSource || existing?.dataSource || 'simulated';
+    const duplicate = assets.find((asset) =>
+      asset.assetId !== assetData.assetId
+      && asset.symbol === assetData.symbol
+      && (asset.dataSource || 'simulated') === dataSource
+    );
+    if (duplicate) {
+      throw new Error(`Já existe o símbolo "${assetData.symbol}" na fonte "${dataSource}".`);
+    }
     const updated = {
       assetId: assetData.assetId,
       symbol: assetData.symbol,
       name: assetData.name,
+      description: typeof assetData.description === 'string'
+        ? assetData.description
+        : existing?.description || '',
+      categorySlug: assetData.categorySlug || existing?.categorySlug || DEFAULT_ASSET_CATEGORY_SLUG,
+      assetType: assetData.assetType || existing?.assetType || 'simulated',
+      quoteCurrency: assetData.quoteCurrency || existing?.quoteCurrency || 'USD',
+      dataSource: assetData.dataSource || existing?.dataSource || 'simulated',
+      operationalStatus: assetData.operationalStatus || existing?.operationalStatus || 'active',
       currentPrice: roundMoney(assetData.currentPrice),
+      createdAt: assetData.createdAt || existing?.createdAt || assetData.updatedAt || new Date().toISOString(),
       updatedAt: assetData.updatedAt || new Date().toISOString(),
     };
     if (index >= 0) {
@@ -556,7 +672,8 @@ export class MarketRepository {
    * @returns {Promise<{ accounts: Array<object>, assets: Array<object>, portfolios: Array<object>, orders: Array<object>, trades: Array<object>, marketHistory: Array<object>, marketEvents: Array<object>, marketState: object | null }>}
    */
   async loadFullMarketState() {
-    const [accounts, assets, portfolios, orders, trades, marketHistory, marketEvents, marketState] = await Promise.all([
+    const [categories, accounts, assets, portfolios, orders, trades, marketHistory, marketEvents, marketState] = await Promise.all([
+      this.getCategories(),
       this.getAccounts(),
       this.getAssets(),
       this.getPortfolios(),
@@ -568,6 +685,7 @@ export class MarketRepository {
     ]);
 
     return {
+      categories,
       accounts,
       assets,
       portfolios,
@@ -587,6 +705,9 @@ export class MarketRepository {
   async saveFullSnapshot(snapshot) {
     const writes = [];
 
+    if (snapshot.categories) {
+      writes.push(writeJson(this.paths.categories, snapshot.categories, validators.categories));
+    }
     if (snapshot.accounts) {
       writes.push(writeJson(this.paths.accounts, snapshot.accounts, validators.accounts));
     }
@@ -627,6 +748,11 @@ export class MarketRepository {
       if (!validator(snapshot?.[name])) throw new Error(`Snapshot inválido: campo ${name} ausente ou inválido.`);
     }
     await Promise.all(collections.map(([name, validator]) => writeJson(this.paths[name], snapshot[name], validator)));
+    if (snapshot.categories && validators.categories(snapshot.categories)) {
+      await writeJson(this.paths.categories, snapshot.categories, validators.categories);
+    } else {
+      await this.getCategories();
+    }
   }
 }
 

@@ -316,6 +316,25 @@ curl http://localhost:3001/api/market/events?limit=10
 
 ---
 
+### 4.4 Categorias e Tickers
+
+Endpoints públicos de catálogo:
+
+- `GET /api/market/categories?active=true`
+- `GET /api/market/tickers?category=crypto&status=active&search=btc`
+- `GET /api/market/tickers/:assetId`
+
+Administradores podem consultar e alterar categorias/tickers em:
+
+- `GET|POST /api/admin/catalog/categories`
+- `PATCH /api/admin/catalog/categories/:categoryId`
+- `GET|POST /api/admin/catalog/tickers`
+- `PATCH /api/admin/catalog/tickers/:assetId`
+
+Os tickers utilizam os campos `assetId`, `symbol`, `name`, `description`, `categorySlug`, `assetType`, `quoteCurrency`, `dataSource`, `operationalStatus`, `currentPrice`, `createdAt` e `updatedAt`. Não remova tickers utilizados em ordens; desative-os com `operationalStatus: "inactive"` ou `"paused"`.
+
+---
+
 ## 5. Endpoints de Contas e Usuários
 
 ### 5.1 Criar Conta de Usuário

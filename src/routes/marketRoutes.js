@@ -11,6 +11,7 @@ import ordersRoutes from './orders.routes.js';
 import userRoutes from './user.routes.js';
 import syncRoutes from './sync.routes.js';
 import clusterRoutes from './cluster.routes.js';
+import adminCatalogRoutes from './adminCatalog.routes.js';
 
 const router = Router();
 // ...
@@ -21,6 +22,7 @@ router.use('/accounts', accountsRoutes);
 router.use('/admin/accounts', adminRoutes);
 router.use('/admin/analytics', adminAnalyticsRoutes);
 router.use('/admin/cluster', clusterRoutes);
+router.use('/admin/catalog', adminCatalogRoutes);
 router.use('/account', userRoutes);
 router.use('/account', authRoutes);
 router.use('/orders', ordersRoutes);

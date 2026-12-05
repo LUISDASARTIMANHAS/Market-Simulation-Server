@@ -1,11 +1,12 @@
 # Arquivos de dados JSON
 
-O simulador persiste os dados locais na pasta `data/`. Os oito arquivos abaixo formam a estrutura modular usada pelo servidor.
+O simulador persiste os dados locais na pasta `data/`. Os arquivos abaixo formam a estrutura modular usada pelo servidor.
 
 | Nome | Descrição | Como os dados são armazenados |
 | --- | --- | --- |
+| `categories.json` | Categorias persistidas para organizar tickers. | Lista de objetos com `categoryId`, `name`, `description`, `slug`, `active`, `createdAt` e `updatedAt`. Slugs são únicos. |
 | `accounts.json` | Contas dos usuários, incluindo identificador, nome de usuário, saldo e permissões. | Lista de objetos. Cada conta tem um `accountId` usado para relacioná-la às posições, ordens e negociações. A chave de API não é salva: somente seu hash (`keyHash`) é persistido. |
-| `assets.json` | Cadastro dos ativos negociáveis e seus preços atuais. | Lista de objetos com `assetId`, símbolo, nome, preço e data da última atualização. O ativo padrão do simulador tem ID e símbolo `SIM`. |
+| `assets.json` | Cadastro dos tickers negociáveis e seus preços atuais. | Lista com `assetId`, símbolo, nome, descrição, categoria, tipo, moeda de cotação, fonte de dados, status operacional, preço e datas. O ativo padrão mantém `SIM`. |
 | `portfolios.json` | Posição de cada conta em cada ativo. | Lista de objetos com `accountId`, `assetId`, quantidade, preço médio de compra e data de atualização. |
 | `orders.json` | Registro das ordens enviadas ao simulador e seu resultado. | Lista de objetos, normalmente com status `FILLED`, contendo conta, ativo, lado (`BUY` ou `SELL`), quantidade, preço, total, impacto no preço e datas. |
 | `trades.json` | Histórico oficial das negociações executadas. | Lista de objetos com identificadores da negociação e da ordem, conta, usuário, ativo, lado, quantidade, preço, total, impacto e data. É a fonte usada para compor o histórico de negociações. |

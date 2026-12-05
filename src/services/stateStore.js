@@ -81,6 +81,7 @@ export class JsonStateStore {
     // Carrega o estado através do repositório
     try {
       const fullState = await this.repository.loadFullMarketState();
+      const categoriesList = fullState.categories || [];
       const accountsList = fullState.accounts || [];
       const portfoliosList = fullState.portfolios || [];
       const tradesList = fullState.trades || [];
@@ -136,6 +137,8 @@ export class JsonStateStore {
       }));
 
       const aggregatedState = {
+        categories: categoriesList,
+        assets: fullState.assets || [],
         marketHistory: historyList.map((h) => ({
           sequence: h.sequence,
           price: h.price,
@@ -215,7 +218,15 @@ export class JsonStateStore {
         assetId: DEFAULT_ASSET_ID,
         symbol: 'SIM',
         name: 'Ativo Simulado',
+        description: 'Ativo fictício operacional usado pelo simulador de mercado.',
+        categorySlug: 'stocks',
+        assetType: 'simulated',
+        quoteCurrency: 'USD',
+        dataSource: 'simulated',
+        operationalStatus: 'active',
         currentPrice: roundMoney(currentPrice),
+        createdAt: this.state.assets?.find?.((asset) => asset.assetId === DEFAULT_ASSET_ID)?.createdAt
+          || currentUpdatedAt,
         updatedAt: currentUpdatedAt,
       },
     ];

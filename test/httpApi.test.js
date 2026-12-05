@@ -69,6 +69,22 @@ describe('Testes de Integração HTTP da API', () => {
     assert.ok(Array.isArray(body.recentTrades));
   });
 
+  test('GET /api/market/categories e /tickers retornam catálogo persistido', async () => {
+    const categoriesRes = await fetch(`${baseUrl}/market/categories?active=true`);
+    assert.equal(categoriesRes.status, 200);
+    const categoriesBody = await categoriesRes.json();
+    assert.equal(categoriesBody.success, true);
+    assert.ok(Array.isArray(categoriesBody.data));
+    assert.ok(categoriesBody.data.some((category) => category.slug === 'stocks'));
+
+    const tickersRes = await fetch(`${baseUrl}/market/tickers?category=stocks&status=active`);
+    assert.equal(tickersRes.status, 200);
+    const tickersBody = await tickersRes.json();
+    assert.equal(tickersBody.success, true);
+    assert.ok(Array.isArray(tickersBody.data));
+    assert.ok(tickersBody.data.some((ticker) => ticker.assetId === 'SIM'));
+  });
+
   test('Fluxo completo: POST /api/accounts -> GET /api/account -> POST /api/orders/buy e /sell', async () => {
     // 1. Cria conta
     const username = `trader_${Date.now()}`;

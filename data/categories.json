@@ -1,0 +1,101 @@
+[
+  {
+    "categoryId": "cat-petroleo",
+    "name": "Petróleo",
+    "description": "Petróleo cru, óleo e derivados",
+    "slug": "petroleo",
+    "active": true,
+    "createdAt": "2026-12-05T13:27:27.719Z",
+    "updatedAt": "2026-12-05T13:27:27.719Z"
+  },
+  {
+    "categoryId": "cat-recursos-basicos",
+    "name": "Recursos Básicos",
+    "description": "Energia, água e recursos essenciais",
+    "slug": "recursos-basicos",
+    "active": true,
+    "createdAt": "2026-12-05T13:27:27.719Z",
+    "updatedAt": "2026-12-05T13:27:27.719Z"
+  },
+  {
+    "categoryId": "cat-blitz",
+    "name": "Blitz",
+    "description": "Categoria de instrumentos Blitz",
+    "slug": "blitz",
+    "active": true,
+    "createdAt": "2026-12-05T13:27:27.719Z",
+    "updatedAt": "2026-12-05T13:27:27.719Z"
+  },
+  {
+    "categoryId": "cat-binary",
+    "name": "Binary",
+    "description": "Instrumentos binários",
+    "slug": "binary",
+    "active": true,
+    "createdAt": "2026-12-05T13:27:27.719Z",
+    "updatedAt": "2026-12-05T13:27:27.719Z"
+  },
+  {
+    "categoryId": "cat-digital",
+    "name": "Digital",
+    "description": "Ativos e instrumentos digitais",
+    "slug": "digital",
+    "active": true,
+    "createdAt": "2026-12-05T13:27:27.719Z",
+    "updatedAt": "2026-12-05T13:27:27.719Z"
+  },
+  {
+    "categoryId": "cat-forex",
+    "name": "Forex",
+    "description": "Pares de moedas internacionais",
+    "slug": "forex",
+    "active": true,
+    "createdAt": "2026-12-05T13:27:27.719Z",
+    "updatedAt": "2026-12-05T13:27:27.719Z"
+  },
+  {
+    "categoryId": "cat-stocks",
+    "name": "Stocks",
+    "description": "Ações de empresas",
+    "slug": "stocks",
+    "active": true,
+    "createdAt": "2026-12-05T13:27:27.719Z",
+    "updatedAt": "2026-12-05T13:27:27.719Z"
+  },
+  {
+    "categoryId": "cat-crypto",
+    "name": "Crypto",
+    "description": "Criptomoedas",
+    "slug": "crypto",
+    "active": true,
+    "createdAt": "2026-12-05T13:27:27.719Z",
+    "updatedAt": "2026-12-05T13:27:27.719Z"
+  },
+  {
+    "categoryId": "cat-commodities",
+    "name": "Commodities",
+    "description": "Matérias-primas e produtos negociáveis",
+    "slug": "commodities",
+    "active": true,
+    "createdAt": "2026-12-05T13:27:27.719Z",
+    "updatedAt": "2026-12-05T13:27:27.719Z"
+  },
+  {
+    "categoryId": "cat-indices",
+    "name": "Indices",
+    "description": "Índices de mercado",
+    "slug": "indices",
+    "active": true,
+    "createdAt": "2026-12-05T13:27:27.719Z",
+    "updatedAt": "2026-12-05T13:27:27.719Z"
+  },
+  {
+    "categoryId": "cat-etfs",
+    "name": "ETFs",
+    "description": "Fundos negociados em bolsa",
+    "slug": "etfs",
+    "active": true,
+    "createdAt": "2026-12-05T13:27:27.719Z",
+    "updatedAt": "2026-12-05T13:27:27.719Z"
+  }
+]
