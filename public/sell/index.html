@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mercado Simulado | Vender</title>
+    <link rel="icon" type="image/svg+xml" href="/src/assets/logo.svg">
+    <link rel="stylesheet" href="/src/css/global.css">
+    <link rel="stylesheet" href="/src/css/trade.css">
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="/src/js/common.js"></script>
+    <script type="module" src="./sell.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Mercado Simulado, início">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>Mercado<span class="brand-muted"> Simulado</span></span>
+      </a>
+      <nav class="nav-tabs" aria-label="Navegação principal">
+        <a class="tab-link" href="/dashboard">Dashboard</a>
+        <a class="tab-link" href="/wallet">Carteira</a>
+        <a class="tab-link" href="/buy">Comprar</a>
+        <a class="tab-link active" href="/sell">Vender</a>
+        <a class="tab-link" href="/login" data-auth-link>Entrar / Cadastro</a>
+        <a class="tab-link" href="/admin" data-admin-link hidden>Administração</a>
+        <a class="tab-link" href="/cluster" data-admin-link hidden>Cluster</a>
+      </nav>
+      <span class="connection"><span class="status-dot" id="connection-dot"></span><span id="connection-status">Conectando…</span></span>
+    </header>
+
+    <main class="container">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">ORDEM DE VENDA</p>
+          <h1>Vender Ativos</h1>
+          <p class="intro-copy">Selecione o ativo e, se desejar, escolha um lote específico em custódia para realizar lucros em USD.</p>
+        </div>
+        <a class="button button-secondary" href="/wallet">Ver carteira</a>
+      </section>
+
+      <nav class="wallet-subnav" aria-label="Seções da carteira">
+        <a class="wallet-subnav-link" href="/wallet" data-wallet-subnav-link>Informações</a>
+        <a class="wallet-subnav-link" href="/buy" data-wallet-subnav-link>Comprar</a>
+        <a class="wallet-subnav-link sell active" href="/sell" data-wallet-subnav-link aria-current="page">Vender</a>
+      </nav>
+
+      <p class="notice" id="feedback" role="status" aria-live="polite" hidden></p>
+
+      <!-- Estado: Não Conectado (Guest) -->
+      <section id="sell-guest-state" class="panel guest-card" hidden>
+        <h2>Nenhuma carteira conectada</h2>
+        <p>Para vender ativos da sua carteira e gerenciar seus lotes em custódia, conecte-se com sua chave de API ou crie uma carteira.</p>
+        <div class="guest-actions">
+          <a class="button button-primary" href="/login">Entrar ou Criar Carteira</a>
+          <a class="button button-secondary" href="/dashboard">Explorar Mercado</a>
+        </div>
+      </section>
+
+      <!-- Estado: Conectado (Auth) -->
+      <div id="sell-auth-state" hidden>
+        <section class="panel trade-card" aria-label="Negociação de Venda">
+          <div class="trade-header">
+            <div>
+              <p class="eyebrow">OPERAÇÃO EM TEMPO REAL</p>
+              <h2>Vender Ativos (receber USD)</h2>
+            </div>
+            <label class="trade-asset-label" for="trade-asset-select">
+              <span>Ativo</span>
+              <select id="trade-asset-select">
+                <option value="SIM">SIM - Ativo Simulado</option>
+              </select>
+            </label>
+            <div class="trade-price-group">
+              <div class="trade-price-pill">
+                Cotação Atual: <strong id="trade-current-price">—</strong>
+                <span class="trade-price-delta" id="trade-price-delta"></span>
+              </div>
+              <canvas id="wallet-sparkline" width="90" height="28" class="wallet-sparkline" title="Tendência recente de preço"></canvas>
+            </div>
+          </div>
+
+          <div class="trade-panel">
+            <div class="balance-available-bar">
+              <span>Ativos disponíveis para venda:</span>
+              <strong id="sell-available-assets">—</strong>
+            </div>
+
+            <form id="form-sell" class="trade-panel">
+              <label for="sell-lot-select">
+                <span>Vender Lote Específico (opcional)</span>
+                <select id="sell-lot-select" class="sell-lot-select">
+                  <option value="">Todos os lotes / Padrão (FIFO)</option>
+                </select>
+              </label>
+
+              <div id="sell-lot-alert" class="sell-lot-alert" hidden>
+                <div class="sell-lot-alert-header">
+                  <strong id="sell-lot-alert-title">Lote selecionado</strong>
+                  <span id="sell-lot-alert-badge" class="profit-badge">—</span>
+                </div>
+                <div class="sell-lot-alert-body" id="sell-lot-alert-body"></div>
+              </div>
+
+              <label for="sell-amount">
+                <span>Quantidade de ativos a vender</span>
+                <input id="sell-amount" name="amount" type="number" min="0.000001" step="any" placeholder="Ex.: 1.5" required>
+              </label>
+
+              <div class="quick-amounts" aria-label="Atalhos de quantidade para venda">
+                <button type="button" class="chip-btn" data-sell-pct="0.25">25% da carteira</button>
+                <button type="button" class="chip-btn" data-sell-pct="0.50">50% da carteira</button>
+                <button type="button" class="chip-btn" data-sell-pct="0.75">75% da carteira</button>
+                <button type="button" class="chip-btn" data-sell-pct="1.00">100% (Vender tudo)</button>
+              </div>
+
+              <div class="trade-preview">
+                <div class="trade-preview-row">
+                  <span>Preço estimado por ativo:</span>
+                  <strong id="sell-preview-price">—</strong>
+                </div>
+                <div class="trade-preview-row estimate-sell">
+                  <span>Você receberá aproximadamente:</span>
+                  <strong id="sell-preview-usd">$ 0,00 USD</strong>
+                </div>
+              </div>
+
+              <button class="button button-primary button-sell order-submit" id="btn-submit-sell" type="submit">Confirmar Venda</button>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <footer><p>Simulador para paper trading. Não conectado a bolsas ou corretoras reais; preços e eventos são aleatórios.</p></footer>
+    </main>
+  </body>
+</html>

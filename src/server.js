@@ -32,7 +32,7 @@ app.use(express.json({ limit: MAX_HTTP_TRANSFER_BYTES }));
 app.use('/api', marketRoutes);
 app.use('/api', apiNotFound);
 app.use('/api', apiErrorHandler);
-app.get(['/dashboard.html', '/wallet.html', '/login.html', '/admin.html', '/cluster.html'], (req, res) => {
+app.get(['/dashboard.html', '/wallet.html', '/buy.html', '/sell.html', '/login.html', '/admin.html', '/cluster.html'], (req, res) => {
   res.redirect(301, req.path.replace(/\.html$/, ''));
 });
 app.use(express.static(PUBLIC_DIRECTORY, { index: 'index.html' }));

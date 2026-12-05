@@ -32,7 +32,7 @@ a { color: inherit; }
 .status-dot.offline { background: var(--danger); }
 
 /* Navigation */
-.nav-tabs { display: inline-flex; align-items: center; gap: 8px; }
+.nav-tabs { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .tab-link { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); text-decoration: none; font-size: .8rem; transition: all .15s ease; }
 .tab-link:hover { color: #fff; border-color: #52657b; }
 .tab-link.active { color: #071710; border-color: transparent; background: var(--accent); }

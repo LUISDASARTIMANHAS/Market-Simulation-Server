@@ -1,0 +1,53 @@
+/* Estado não autenticado (Guest) */
+.guest-card { text-align: center; padding: 48px 24px; max-width: 620px; margin: 30px auto; }
+.guest-card h2 { font-size: 1.5rem; margin-bottom: 12px; }
+.guest-card p { color: var(--muted); max-width: 480px; margin: 0 auto 24px; line-height: 1.6; }
+.guest-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+/* Subnavegação entre Informações, Compra e Venda */
+.wallet-subnav { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; padding: 6px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+.wallet-subnav-link { flex: 1; min-width: 140px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; padding: 0 16px; border-radius: 10px; border: 1px solid transparent; color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 700; transition: all .15s ease; }
+.wallet-subnav-link:hover { color: #fff; background: var(--surface-raised); }
+.wallet-subnav-link.active { background: var(--accent); color: #071710; }
+.wallet-subnav-link.sell.active { background: var(--danger); color: #2e080b; }
+
+/* Cabeçalho e Controles de Negociação */
+.trade-card { margin-top: 0; }
+.trade-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.trade-asset-label { display: grid; gap: 6px; min-width: 220px; }
+.trade-price-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.trade-price-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: var(--surface-raised); border: 1px solid var(--border); font-size: .85rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.trade-price-pill strong { color: var(--accent); }
+.trade-price-delta { font-size: .72rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.trade-price-delta.positive { color: var(--accent); background: #143c34; }
+.trade-price-delta.negative { color: var(--danger); background: #3c2028; }
+.wallet-sparkline { display: block; border-radius: 6px; background: #0c1119; border: 1px solid var(--border); }
+
+.trade-panel { display: grid; gap: 16px; }
+.balance-available-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-radius: 8px; background: var(--surface-raised); border: 1px solid var(--border); font-size: .83rem; color: var(--muted); }
+.balance-available-bar strong { color: #edf2f7; font-variant-numeric: tabular-nums; }
+.quick-amounts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: -6px; }
+.chip-btn { min-height: 30px; padding: 0 10px; border-radius: 6px; font-size: .75rem; font-weight: 600; border: 1px solid var(--border); background: var(--surface-raised); color: var(--muted); }
+.chip-btn:hover { color: #fff; border-color: #52657b; }
+.trade-preview { padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-raised); display: grid; gap: 8px; }
+.trade-preview-row { display: flex; justify-content: space-between; gap: 12px; font-size: .83rem; color: var(--muted); }
+.trade-preview-row strong { color: #edf2f7; font-variant-numeric: tabular-nums; }
+.trade-preview-row.estimate strong { color: var(--accent); font-size: .95rem; }
+.trade-preview-row.estimate-sell strong { color: #ff8d93; font-size: .95rem; }
+.button-sell { color: #2e080b; background: var(--danger); }
+.button-sell:hover:not(:disabled) { background: #ffa4aa; }
+
+/* Badges de Lucro/Prejuízo e Seleção de Lote */
+.profit-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 6px; font-size: .75rem; font-weight: 700; }
+.profit-badge.positive { background: #143c34; color: var(--accent); }
+.profit-badge.negative { background: #3c2028; color: var(--danger); }
+.profit-badge.neutral { background: #263344; color: var(--muted); }
+
+.sell-lot-select { width: 100%; min-height: 42px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-raised); color: #edf2f7; font-size: .9rem; font-weight: 500; }
+.sell-lot-select:focus { border-color: var(--accent); outline: none; }
+
+.sell-lot-alert { padding: 12px 14px; border-radius: 8px; border: 1px solid #5a3c20; background: #291a0e; display: grid; gap: 6px; }
+.sell-lot-alert.profit { border-color: #205a38; background: #0e291b; }
+.sell-lot-alert.loss { border-color: #5a2028; background: #290e13; }
+.sell-lot-alert-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: .82rem; }
+.sell-lot-alert-body { font-size: .82rem; color: #cbd5e1; line-height: 1.4; }

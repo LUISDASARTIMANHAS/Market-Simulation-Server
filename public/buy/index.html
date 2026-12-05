@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mercado Simulado | Comprar</title>
+    <link rel="icon" type="image/svg+xml" href="/src/assets/logo.svg">
+    <link rel="stylesheet" href="/src/css/global.css">
+    <link rel="stylesheet" href="/src/css/trade.css">
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="/src/js/common.js"></script>
+    <script type="module" src="./buy.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Mercado Simulado, início">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>Mercado<span class="brand-muted"> Simulado</span></span>
+      </a>
+      <nav class="nav-tabs" aria-label="Navegação principal">
+        <a class="tab-link" href="/dashboard">Dashboard</a>
+        <a class="tab-link" href="/wallet">Carteira</a>
+        <a class="tab-link active" href="/buy">Comprar</a>
+        <a class="tab-link" href="/sell">Vender</a>
+        <a class="tab-link" href="/login" data-auth-link>Entrar / Cadastro</a>
+        <a class="tab-link" href="/admin" data-admin-link hidden>Administração</a>
+        <a class="tab-link" href="/cluster" data-admin-link hidden>Cluster</a>
+      </nav>
+      <span class="connection"><span class="status-dot" id="connection-dot"></span><span id="connection-status">Conectando…</span></span>
+    </header>
+
+    <main class="container">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">ORDEM DE COMPRA</p>
+          <h1>Comprar Ativos</h1>
+          <p class="intro-copy">Selecione um ativo disponível, acompanhe a cotação em tempo real e invista com seu saldo em USD.</p>
+        </div>
+        <a class="button button-secondary" href="/wallet">Ver carteira</a>
+      </section>
+
+      <nav class="wallet-subnav" aria-label="Seções da carteira">
+        <a class="wallet-subnav-link" href="/wallet" data-wallet-subnav-link>Informações</a>
+        <a class="wallet-subnav-link active" href="/buy" data-wallet-subnav-link aria-current="page">Comprar</a>
+        <a class="wallet-subnav-link sell" href="/sell" data-wallet-subnav-link>Vender</a>
+      </nav>
+
+      <p class="notice" id="feedback" role="status" aria-live="polite" hidden></p>
+
+      <!-- Estado: Não Conectado (Guest) -->
+      <section id="buy-guest-state" class="panel guest-card" hidden>
+        <h2>Nenhuma carteira conectada</h2>
+        <p>Para enviar ordens de compra e acompanhar seu saldo em tempo real, conecte-se com sua chave de API ou crie uma carteira.</p>
+        <div class="guest-actions">
+          <a class="button button-primary" href="/login">Entrar ou Criar Carteira</a>
+          <a class="button button-secondary" href="/dashboard">Explorar Mercado</a>
+        </div>
+      </section>
+
+      <!-- Estado: Conectado (Auth) -->
+      <div id="buy-auth-state" hidden>
+        <section class="panel trade-card" aria-label="Negociação de Compra">
+          <div class="trade-header">
+            <div>
+              <p class="eyebrow">OPERAÇÃO EM TEMPO REAL</p>
+              <h2>Comprar Ativos (com USD)</h2>
+            </div>
+            <label class="trade-asset-label" for="trade-asset-select">
+              <span>Ativo</span>
+              <select id="trade-asset-select">
+                <option value="SIM">SIM - Ativo Simulado</option>
+              </select>
+            </label>
+            <div class="trade-price-group">
+              <div class="trade-price-pill">
+                Cotação Atual: <strong id="trade-current-price">—</strong>
+                <span class="trade-price-delta" id="trade-price-delta"></span>
+              </div>
+              <canvas id="wallet-sparkline" width="90" height="28" class="wallet-sparkline" title="Tendência recente de preço"></canvas>
+            </div>
+          </div>
+
+          <div class="trade-panel">
+            <div class="balance-available-bar">
+              <span>Saldo disponível para compras:</span>
+              <strong id="buy-available-cash">—</strong>
+            </div>
+
+            <form id="form-buy" class="trade-panel">
+              <label for="buy-amount">
+                <span>Valor a investir (USD)</span>
+                <input id="buy-amount" name="amount" type="number" min="0.000001" max="5000" step="any" placeholder="Ex.: 100" required>
+              </label>
+
+              <div class="quick-amounts" aria-label="Atalhos de valor para compra">
+                <button type="button" class="chip-btn" data-buy-val="50">+US$ 50</button>
+                <button type="button" class="chip-btn" data-buy-val="100">+US$ 100</button>
+                <button type="button" class="chip-btn" data-buy-val="500">+US$ 500</button>
+                <button type="button" class="chip-btn" data-buy-pct="0.25">25% do saldo</button>
+                <button type="button" class="chip-btn" data-buy-pct="0.50">50% do saldo</button>
+                <button type="button" class="chip-btn" data-buy-pct="1.00">100% (Máx)</button>
+              </div>
+
+              <div class="trade-preview">
+                <div class="trade-preview-row">
+                  <span>Preço estimado por ativo:</span>
+                  <strong id="buy-preview-price">—</strong>
+                </div>
+                <div class="trade-preview-row estimate">
+                  <span>Você receberá aproximadamente:</span>
+                  <strong id="buy-preview-qty">0,000000 ativos</strong>
+                </div>
+              </div>
+
+              <button class="button button-primary order-submit" id="btn-submit-buy" type="submit">Confirmar Compra</button>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <footer><p>Simulador para paper trading. Não conectado a bolsas ou corretoras reais; preços e eventos são aleatórios.</p></footer>
+    </main>
+  </body>
+</html>
