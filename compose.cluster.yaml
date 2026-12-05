@@ -1,6 +1,6 @@
 services:
   master:
-    image: market-simulation-server:latest
+    image: market-simulation-server:${VERSION:-latest}
     restart: unless-stopped
     network_mode: bridge
     ports:
@@ -21,14 +21,14 @@ services:
         - CMD
         - node
         - -e
-        - fetch('http://127.0.0.1:3001/api/market/status').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))
+        - "fetch('http://127.0.0.1:3001/api/market/status').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
       interval: 10s
       timeout: 3s
       retries: 10
       start_period: 10s
 
   node-1:
-    image: market-simulation-server:latest
+    image: market-simulation-server:${VERSION:-latest}
     restart: unless-stopped
     network_mode: bridge
     depends_on:
@@ -61,7 +61,7 @@ services:
           memory: 256M
 
   node-2:
-    image: market-simulation-server:latest
+    image: market-simulation-server:${VERSION:-latest}
     restart: unless-stopped
     network_mode: bridge
     depends_on:
