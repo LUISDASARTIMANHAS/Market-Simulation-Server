@@ -8,6 +8,11 @@ O projeto é 100% autônomo, não se conecta a bolsas ou corretoras reais e pers
 
 ## 🚀 Principais Recursos
 
+[![Docker Publish](https://github.com/LUISDASARTIMANHAS/Market-Simulation-Server/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/LUISDASARTIMANHAS/Market-Simulation-Server/actions/workflows/docker-publish.yml)
+
+### imagem do docker
+https://hub.docker.com/r/luisdasartimanhas/market-simulation-server
+
 - **Simulação Realista de Mercado**: Formação contínua de preços com impacto proporcional ao volume das ordens de compra/venda, liquidez de referência e reversão à média (*mean reversion*).
 - **Eventos Macroeconômicos Dinâmicos**: Choques periódicos de volatilidade cobrindo inflação, juros, política, guerra, tecnologia e emprego.
 - **API REST Completa e Segura**: Autenticação via tokens Bearer, hashes SHA-256 (chaves nunca salvas em texto puro) e controle de taxa de requisições (*rate limiting*).
