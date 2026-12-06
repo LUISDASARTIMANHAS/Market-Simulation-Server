@@ -8,14 +8,15 @@
     "node": ">=20"
   },
   "scripts": {
-    "start": "npm run autoUpdate && nodemon src/server.js",
+    "start": "npm run autoUpdate && nodemon server.js",
     "autoUpdate": "npm install && npm update",
-    "dev": "node --watch src/server.js",
+    "dev": "node --watch server.js",
     "test": "node --test --test-concurrency=1 --test-force-exit test/*.test.js",
     "migrate": "node src/scripts/migrateDatabase.js"
   },
   "dependencies": {
     "cors": "^2.8.6",
+    "dotenv": "^18.0.8",
     "express": "^5.2.1",
     "express-rate-limit": "^8.7.1",
     "nodemon": "^3.1.14",

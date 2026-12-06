@@ -108,6 +108,8 @@ Crie um arquivo `.env` na raiz do projeto (use `env.example` como modelo) para p
 | Variável | Tipo | Padrão | Descrição |
 | --- | --- | --- | --- |
 | `MARKET_PORT` | Inteiro | `3001` | Porta TCP na qual o servidor HTTP receberá conexões. |
+| `MARKET_SIMULATION_SERVER_PORT` | Inteiro | *(alternativa; usada somente se `MARKET_PORT` estiver ausente)* | Nome compatível com versões anteriores para configurar a porta HTTP. |
+| `DISCORD_LOGS_WEBHOOK_URL` | URL | *(desabilitado)* | Webhook opcional que recebe o host, o sistema operacional e os dados de inicialização, incluindo a resposta de `https://ifconfig.me/all`. |
 | `MARKET_STATE_FILE` | Caminho | `data/market-state.json` | Caminho do arquivo JSON de estado principal de mercado. |
 | `MARKET_DATA_DIR` | Caminho | `data` | Diretório raiz onde residem as 8 coleções de dados persistidas. |
 | `MARKET_LOG_DIRECTORY` | Caminho | `data/logs` | Diretório onde os arquivos de logs estruturados em JSON são gravados. |
@@ -124,6 +126,8 @@ Crie um arquivo `.env` na raiz do projeto (use `env.example` como modelo) para p
 | `MARKET_NODE_SYNC_MODE` | String | `bidirectional` | Modo de sincronização do nó: `bidirectional` (envia e recebe) ou `receive-only` (apenas recebe). |
 | `MARKET_SYNC_INTERVAL_SECONDS` | Inteiro | `10` | Intervalo em segundos para reconciliação periódica com o master. |
 | `MARKET_SYNC_TIMEOUT_MS` | Inteiro | `30000` (30s) | Tempo limite (em milissegundos) para requisições HTTP de sincronização entre nodes e master. |
+
+O `rotas-manager.js` centraliza a composição das rotas e os middlewares HTTP; `server.js` fica responsável pelo bootstrap e pela inicialização do mercado. O `applyAutoMiddlewares(app)` da biblioteca é aplicado após as rotas do simulador para preservar os contratos e a autenticação já definidos em `/api`; o manager mantém o CORS de `/api` para não alterar o acesso cross-origin das rotas existentes e registra a página inicial do simulador antes dos middlewares automáticos, que também incluem um painel próprio na rota `/`. As respostas de erro usam os helpers de exceção da biblioteca, adaptados ao formato atual da API. Na inicialização, o servidor usa `fetchGetAsync` da biblioteca para consultar `https://ifconfig.me/all`. Quando `DISCORD_LOGS_WEBHOOK_URL` está definido, os dados dessa consulta e do host são enviados usando `discordLogs`.
 
 
 ---
