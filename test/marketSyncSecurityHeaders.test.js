@@ -22,6 +22,7 @@ test('node sync requests include a fresh nonce and millisecond timestamp', async
 
   await service.request('/api/sync/status');
 
+  assert.equal(requestOptions.headers.Authorization, 'Bearer sync-service-client');
   assert.match(requestOptions.headers['X-Nonce'], /^[0-9a-f-]{36}$/);
   const timestamp = Number(requestOptions.headers['X-Timestamp']);
   assert.ok(Number.isSafeInteger(timestamp));

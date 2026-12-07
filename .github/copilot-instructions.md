@@ -54,6 +54,7 @@ Useful local smoke check: `curl http://localhost:3001/api/market/status`.
 - Apply existing rate-limit middleware to account creation, orders, and key rotation; do not bypass it in new handlers.
 - Preserve existing success/error response shapes and status codes. API JSON responses are wrapped by `createApiResponseMiddleware()` with `meta.server`, and route-level payloads commonly use `{ success, data }`.
 - Unknown paths fall through to `rotas-manager.js`, which serves the utility library's HTML 404 page; errors from matched API routes retain the JSON response contract.
+- The library requires an `Authorization` header on every `/api/*` request. Public browser requests use a non-secret marker; protected application routes still validate a real API key.
 - Route modules should be thin and log failures at the appropriate level. Use `httpError()`/the helpers in `src/utils/httpErrors.js` rather than directly inventing error contracts.
 - Public requests must not expose account key hashes. Existing payload code explicitly strips `keyHash` from account responses.
 - Request logging sanitizes and omits credentials and bodies; do not add secrets or request payload contents to new logs.

@@ -88,6 +88,7 @@ X-Timestamp: <timestamp Unix em milissegundos>
 O timestamp deve estar dentro de 30 segundos do relógio do servidor, e o nonce não pode ser reutilizado. Os clientes web e nós de sincronização deste projeto geram esses headers automaticamente; clientes externos devem gerá-los para cada chamada. Chamadas sem os headers retornam `400`; timestamps expirados ou nonces repetidos retornam `401`.
 
 ### Chaves de API (*API Keys*)
+- A camada de middleware da biblioteca exige a presença de `Authorization` em todas as chamadas a `/api/*`, inclusive nos endpoints públicos. Em chamadas públicas, use `Authorization: Bearer public-client`; essa indicação não é uma credencial e não substitui a chave real exigida pelas rotas protegidas. O cliente web e o cliente interno de sincronização preenchem esse cabeçalho automaticamente quando apropriado.
 - Contas regulares e administrativas autenticam-se enviando o cabeçalho HTTP:
   ```http
   Authorization: Bearer <API_KEY>
@@ -123,7 +124,7 @@ Retorna o estado operacional atual do mercado, incluindo cotação do ativo, seq
 
 - **Método**: `GET`
 - **Rota**: `/api/market/status`
-- **Autenticação**: Nenhuma (Público)
+- **Autenticação**: Não exige chave de API (público); o middleware da biblioteca ainda exige o cabeçalho `Authorization` descrito acima.
 
 #### Resposta de Sucesso (`200 OK`)
 ```json

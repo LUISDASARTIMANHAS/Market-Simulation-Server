@@ -267,6 +267,7 @@ export class MarketSyncService {
         signal: AbortSignal.timeout(this.timeoutMs),
         headers: {
           'Content-Type': 'application/json',
+          'Authorization': 'Bearer sync-service-client',
           'X-Market-Sync-Token': this.token,
           'X-Market-Node-Id': this.nodeId,
           'X-Market-Node-Revision': String(this.localRevision),

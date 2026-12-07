@@ -77,6 +77,7 @@ Conventions and constraints:
 - Protected account, order, and administrative endpoints must use the existing middleware instead of duplicating authentication or authorization.
 - Preserve public routes and existing success/error payload shapes, status codes, and rate-limit middleware unless behavior is intentionally changed.
 - Unknown paths fall through to `rotas-manager.js`, which serves the utility library's HTML 404 page; errors from matched API routes use the documented JSON response format.
+- The library requires an `Authorization` header on every `/api/*` request. Public browser requests use a non-secret marker; protected application routes still validate a real API key.
 - API JSON responses commonly use `{ success, data }`. The response middleware adds `meta.server`.
 - Public account payloads must not include `keyHash`.
 - API keys are returned once during account creation or rotation. Persist only the SHA-256 key hash.

@@ -1,5 +1,6 @@
 const API_BASE = '/api';
 const API_KEY_STORAGE = 'market-test-client-api-key';
+const PUBLIC_API_AUTHORIZATION = 'Bearer public-client';
 
 const money = (value) => new Intl.NumberFormat('pt-BR', {
   style: 'currency',
@@ -28,6 +29,9 @@ async function request(path, options = {}) {
   const headers = new Headers(options.headers || {});
   const apiKey = getApiKey();
   if (apiKey) headers.set('Authorization', `Bearer ${apiKey}`);
+  else if (!headers.has('Authorization')) {
+    headers.set('Authorization', PUBLIC_API_AUTHORIZATION);
+  }
   headers.set('X-Nonce', createRequestNonce());
   headers.set('X-Timestamp', String(Date.now()));
   if (options.body && !headers.has('Content-Type')) {

@@ -13,10 +13,11 @@ test('browser API requests include fresh anti-replay headers and surface library
     globalNames.map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)]),
   );
   const requests = [];
+  const storedKeys = { apiKey: '' };
 
   Object.defineProperty(globalThis, 'localStorage', {
     configurable: true,
-    value: { getItem: () => null },
+    value: { getItem: () => storedKeys.apiKey },
   });
   Object.defineProperty(globalThis, 'sessionStorage', {
     configurable: true,
@@ -33,6 +34,14 @@ test('browser API requests include fresh anti-replay headers and surface library
   try {
     await request('/market/status');
     await request('/market/status');
+    assert.equal(requests[0].headers.get('authorization'), 'Bearer public-client');
+
+    storedKeys.apiKey = 'browser-test-api-key';
+    await request('/account');
+    assert.equal(
+      requests[2].headers.get('authorization'),
+      'Bearer browser-test-api-key',
+    );
 
     const nonces = requests.map(({ headers }) => headers.get('x-nonce'));
     assert.ok(nonces.every((nonce) => /^[0-9a-f]{32}$/.test(nonce)));
