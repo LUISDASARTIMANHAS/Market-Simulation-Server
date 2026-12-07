@@ -40,6 +40,8 @@ O campo `meta.server` identifica a instância responsável pelo atendimento:
 
 Em caso de falha, o status code HTTP correspondente é retornado junto ao payload padronizado:
 
+Quando o caminho da API não corresponde a nenhuma rota, o gerenciador retorna a página HTML 404 da biblioteca. Erros de recursos em rotas existentes continuam usando o formato JSON padronizado abaixo.
+
 ```json
 {
   "success": false,

@@ -127,12 +127,10 @@ Crie um arquivo `.env` na raiz do projeto (use `env.example` como modelo) para p
 | `MARKET_SYNC_INTERVAL_SECONDS` | Inteiro | `10` | Intervalo em segundos para reconciliação periódica com o master. |
 | `MARKET_SYNC_TIMEOUT_MS` | Inteiro | `30000` (30s) | Tempo limite (em milissegundos) para requisições HTTP de sincronização entre nodes e master. |
 
-O `server.js` é o núcleo da aplicação: configura o Express, chama `applyAutoMiddlewares(app)`, monta o roteador e serve `public/`; `rotas-manager.js` apenas compõe os módulos de rotas. A homepage do simulador é registrada antes dos middlewares automáticos para não ser substituída pelo painel da biblioteca, enquanto as rotas `/api` são montadas depois deles. O servidor preserva o contrato das respostas da API usando os helpers de exceção da biblioteca e adiciona `X-Nonce` e `X-Timestamp` aos pedidos dos clientes web. Na inicialização, usa `fetchGetAsync` para consultar `https://ifconfig.me/all`; se `DISCORD_LOGS_WEBHOOK_URL` estiver definido, envia os dados dessa consulta e do host usando `discordLogs`.
+O `server.js` é o núcleo da aplicação: configura o Express, aplica `applyAutoMiddlewares(app)`, monta os gerenciadores e inicia o estado, a sincronização e o ticker. O `pages.js` é registrado antes dos middlewares automáticos; ele serve a homepage, redireciona URLs antigas terminadas em `.html` e disponibiliza os arquivos de `public/`. O `rotas-manager.js` compõe as rotas de funcionalidades com o prefixo `/api` já incluído e o fallback `notfound(res)` da biblioteca. Por isso, o servidor o monta na raiz do Express, sem adicionar outro prefixo `/api`; caminhos que não correspondem a páginas, arquivos estáticos ou endpoints cadastrados terminam na página HTML 404 da biblioteca. Os clientes web enviam `X-Nonce` e `X-Timestamp`. Na inicialização, o servidor usa `fetchGetAsync` para consultar `https://ifconfig.me/all`; se `DISCORD_LOGS_WEBHOOK_URL` estiver definido, envia os dados dessa consulta e do host usando `discordLogs`.
 
 
 ---
-
-Rotas de página desconhecidas, fora de `/api`, recebem a página HTML 404 da biblioteca após a tentativa de servir os arquivos estáticos. O gerenciador de funcionalidades permanece montado sob `/api`.
 
 ## 5. Configuração de Proxy Reverso e Segurança
 

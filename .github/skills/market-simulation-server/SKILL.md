@@ -17,7 +17,8 @@ Use esta skill para alterações neste repositório.
 ## Architecture
 
 - `server.js`: application core; configures Express, applies the utility library's automatic middleware, serves the app homepage and static files, mounts `/api`, restores state, and starts synchronization and the ticker.
-- `rotas-manager.js`: composes feature route modules only.
+- `pages.js`: serves the application homepage and static files from `public/`, and redirects legacy `.html` page URLs.
+- `rotas-manager.js`: composes feature routes with their `/api` prefixes and the library's `notfound` fallback. It is mounted at the Express root so `/api` is not duplicated.
 - `src/routes/*.routes.js`: feature handlers mounted below `/api`.
 - `src/routes/routeMiddleware.js`: Bearer authentication, administrator checks, and rate limits.
 - `src/services/marketSimulator.js`: authoritative in-memory market, account, balance, order, event, and trade logic.
@@ -26,7 +27,8 @@ Use esta skill para alterações neste repositório.
 - `src/services/stateStore.js`: aggregated state adapter and legacy migration.
 - `src/data/atomicJsonStore.js`: validated, atomic, serialized JSON writes.
 - `src/services/marketSyncService.js`: standalone/master/node synchronization.
-- Register the application homepage before `applyAutoMiddlewares(app)` so the library's dashboard does not replace `/`.
+- Register `pages.js` before `applyAutoMiddlewares(app)` so the library's dashboard does not replace the application homepage.
+- Mount `rotas-manager.js` at the Express root. Its route definitions already include `/api`, and its final middleware serves the library's HTML 404 page.
 
 ## Commands
 
@@ -35,6 +37,7 @@ Use esta skill para alterações neste repositório.
 - Standard startup: `npm start`
 - Full tests: `npm test`
 - One test: `node --test --test-force-exit test/<file>.test.js`
+- HTTP integration tests mount `src/routes/marketRoutes.js` at the Express root because it re-exports routes already prefixed with `/api`.
 - Migration: `npm run migrate`
 - Docker standalone: `docker compose up -d --build`
 - Docker cluster: `docker compose -f compose.cluster.yaml up -d --build`

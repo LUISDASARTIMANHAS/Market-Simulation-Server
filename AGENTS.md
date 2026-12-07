@@ -34,8 +34,9 @@ curl http://localhost:3001/api/market/status
 
 ## Architecture
 
-- `server.js` is the application core: it configures Express and the library's automatic middleware, mounts the `/api` route tree, restores state, starts synchronization and the ticker, and serves `public/`.
-- `rotas-manager.js` only composes feature route modules from `src/routes/*.routes.js`; `src/routes/marketRoutes.js` re-exports it for existing tests and callers.
+- `server.js` is the application core: it configures Express and the library's automatic middleware, mounts the page and API managers, restores state, starts synchronization and the ticker.
+- `pages.js` serves the application homepage and static files from `public/` and redirects legacy `.html` page URLs.
+- `rotas-manager.js` composes feature routes with their `/api` prefixes and the library's `notfound` fallback. Mount it at the Express root, not below `/api`, to avoid duplicating the prefix. `src/routes/marketRoutes.js` re-exports it for existing callers.
 - `src/routes/routeMiddleware.js` owns Bearer API-key authentication, administrator checks, and Express rate-limit middleware.
 - `src/services/marketSimulator.js` is the central in-memory authority for market ticks, events, accounts, order matching, balances, portfolios, and trade history.
 - Focused `src/services/*Service.js` modules implement account, authentication, API-key, order, event, state, cluster, and administration behavior used by the simulator and routes.
@@ -43,7 +44,7 @@ curl http://localhost:3001/api/market/status
 - `src/services/stateStore.js` adapts the simulator's aggregated state to and from `MarketRepository` and runs legacy monolithic-to-modular migration when needed.
 - `src/data/atomicJsonStore.js` validates payloads, serializes writes per file, writes temporary JSON files, and atomically renames them into place with Windows retry/copy fallback.
 - `src/services/marketSyncService.js` implements standalone/master/node reconciliation with optimistic `syncRevision` concurrency control.
-- `src/middleware/apiResponse.js` adds server metadata to JSON responses and owns API-wide 404/error handling.
+- `src/middleware/apiResponse.js` adds server metadata to JSON responses. `rotas-manager.js` sends the library's HTML 404 page for unmatched routes.
 
 ## Persistence
 
@@ -71,10 +72,11 @@ Conventions and constraints:
 
 ## API conventions
 
-- `server.js` mounts the route manager below `/api`; feature routes remain in `src/routes/*.routes.js`.
+- `server.js` mounts `rotas-manager.js` at the Express root; feature route paths in that manager already include `/api`.
 - Route modules should remain thin; put domain behavior in services and persistence in the repository/state layer.
 - Protected account, order, and administrative endpoints must use the existing middleware instead of duplicating authentication or authorization.
 - Preserve public routes and existing success/error payload shapes, status codes, and rate-limit middleware unless behavior is intentionally changed.
+- Unknown paths fall through to `rotas-manager.js`, which serves the utility library's HTML 404 page; errors from matched API routes use the documented JSON response format.
 - API JSON responses commonly use `{ success, data }`. The response middleware adds `meta.server`.
 - Public account payloads must not include `keyHash`.
 - API keys are returned once during account creation or rotation. Persist only the SHA-256 key hash.
@@ -121,7 +123,7 @@ Tests use Node's built-in `node:test` runner and ES modules.
 - Run one file while iterating: `node --test --test-force-exit test/<file>.test.js`
 - Run the complete suite: `npm test`
 - Run migration validation: `npm run migrate`
-- HTTP tests start temporary Express apps with `src/routes/marketRoutes.js`.
+- HTTP tests start temporary Express apps with `src/routes/marketRoutes.js` mounted at the root, since the manager includes `/api` in its route paths.
 - Persistence tests may migrate, restore, or modify files under `data/`; inspect setup/cleanup before running them.
 - Run the smallest relevant test first, then `npm test` for cross-cutting route, persistence, market, or synchronization changes.
 
