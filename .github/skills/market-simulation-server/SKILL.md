@@ -16,8 +16,8 @@ Use esta skill para alterações neste repositório.
 
 ## Architecture
 
-- `src/server.js`: HTTP bootstrap, static files, API middleware, state restore, ticker startup, and cluster startup.
-- `src/routes/marketRoutes.js`: route composition only.
+- `server.js`: application core; configures Express, applies the utility library's automatic middleware, serves the app homepage and static files, mounts `/api`, restores state, and starts synchronization and the ticker.
+- `rotas-manager.js`: composes feature route modules only.
 - `src/routes/*.routes.js`: feature handlers mounted below `/api`.
 - `src/routes/routeMiddleware.js`: Bearer authentication, administrator checks, and rate limits.
 - `src/services/marketSimulator.js`: authoritative in-memory market, account, balance, order, event, and trade logic.
@@ -26,6 +26,7 @@ Use esta skill para alterações neste repositório.
 - `src/services/stateStore.js`: aggregated state adapter and legacy migration.
 - `src/data/atomicJsonStore.js`: validated, atomic, serialized JSON writes.
 - `src/services/marketSyncService.js`: standalone/master/node synchronization.
+- Register the application homepage before `applyAutoMiddlewares(app)` so the library's dashboard does not replace `/`.
 
 ## Commands
 

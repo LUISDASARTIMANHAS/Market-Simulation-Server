@@ -79,6 +79,8 @@ Durante todas as requisições enviadas ao Master (`/api/sync/status` ou `/api/s
 | Cabeçalho HTTP | Descrição |
 | --- | --- |
 | `X-Market-Sync-Token` | Token secreto de autenticação configurado em `MARKET_SYNC_TOKEN`. |
+| `X-Nonce` | Valor aleatório novo para cada requisição, para proteção contra replay. |
+| `X-Timestamp` | Horário Unix da requisição em milissegundos; deve estar dentro da janela de 30 segundos. |
 | `X-Market-Node-Id` | Identificador único do nó (`MARKET_NODE_ID`). |
 | `X-Market-Node-Revision` | Revisão local atual mantida no nó. |
 | `X-Market-Node-Version` | Versão da aplicação instalada no nó. |

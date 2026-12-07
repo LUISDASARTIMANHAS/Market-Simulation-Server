@@ -25,8 +25,8 @@ Useful local smoke check: `curl http://localhost:3001/api/market/status`.
 
 ## Architecture
 
-- `src/server.js` boots Express, serves `public/`, mounts the API response middleware and route tree, restores state, starts synchronization, and starts the market ticker.
-- `src/routes/marketRoutes.js` is only the route manager. Feature route modules live in `src/routes/*.routes.js` and are mounted below `/api`.
+- `server.js` is the application core: it configures Express and the library's automatic middleware, serves `public/`, mounts the API route tree, restores state, starts synchronization, and starts the market ticker.
+- `rotas-manager.js` only composes route modules from `src/routes/*.routes.js`; `src/routes/marketRoutes.js` re-exports it for existing callers and tests.
 - `src/routes/routeMiddleware.js` owns Bearer API-key authentication, administrator checks, and rate-limit middleware.
 - `src/services/marketSimulator.js` is the main stateful business-logic authority for ticks, events, account operations, order matching, balances, and trade history.
 - Related account, order, authentication, key, event, and market-state logic is split into focused `src/services/*Service.js` modules and utilities; route handlers should delegate to these services rather than implement domain rules.
@@ -48,7 +48,7 @@ Useful local smoke check: `curl http://localhost:3001/api/market/status`.
 
 ## API conventions
 
-- Mount feature routes below `/api` using the existing `router` structure in `src/routes/marketRoutes.js`.
+- Mount the route manager below `/api` from `server.js`; keep feature route composition in `rotas-manager.js`.
 - Keep public market and backup routes public only when explicitly required. Protected account/admin/order routes must use `requireApiAccount` or `requireAdministrator` from `src/routes/routeMiddleware.js`.
 - Apply existing rate-limit middleware to account creation, orders, and key rotation; do not bypass it in new handlers.
 - Preserve existing success/error response shapes and status codes. API JSON responses are wrapped by `createApiResponseMiddleware()` with `meta.server`, and route-level payloads commonly use `{ success, data }`.

@@ -1,5 +1,6 @@
 import { hostname } from 'node:os';
 import { createRequire } from 'node:module';
+import { randomUUID } from 'node:crypto';
 import { gzip } from 'node:zlib';
 import { promisify } from 'node:util';
 import { logger } from '../utils/logger.js';
@@ -274,6 +275,8 @@ export class MarketSyncService {
           'X-Market-Node-Sync-Interval-Ms': String(this.intervalMs),
           'X-Market-Node-Url': this.nodePublicUrl,
           ...options.headers,
+          'X-Nonce': randomUUID(),
+          'X-Timestamp': String(Date.now()),
         },
       });
       const { body, responseBytes } = await readJsonResponse(response);

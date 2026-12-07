@@ -74,6 +74,17 @@ Em caso de falha, o status code HTTP correspondente é retornado junto ao payloa
 
 ## 2. Autenticação e Segurança
 
+### Proteção contra replay
+
+Todas as chamadas a `/api/*` devem incluir headers de segurança gerados para cada requisição:
+
+```http
+X-Nonce: <valor aleatório único>
+X-Timestamp: <timestamp Unix em milissegundos>
+```
+
+O timestamp deve estar dentro de 30 segundos do relógio do servidor, e o nonce não pode ser reutilizado. Os clientes web e nós de sincronização deste projeto geram esses headers automaticamente; clientes externos devem gerá-los para cada chamada. Chamadas sem os headers retornam `400`; timestamps expirados ou nonces repetidos retornam `401`.
+
 ### Chaves de API (*API Keys*)
 - Contas regulares e administrativas autenticam-se enviando o cabeçalho HTTP:
   ```http

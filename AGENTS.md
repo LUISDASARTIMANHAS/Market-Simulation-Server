@@ -34,8 +34,8 @@ curl http://localhost:3001/api/market/status
 
 ## Architecture
 
-- `src/server.js` boots Express, applies logging and JSON parsing, mounts the `/api` route tree, restores state, starts market synchronization, starts the ticker, and serves `public/`.
-- `src/routes/marketRoutes.js` composes feature route modules. Feature handlers live in `src/routes/*.routes.js`.
+- `server.js` is the application core: it configures Express and the library's automatic middleware, mounts the `/api` route tree, restores state, starts synchronization and the ticker, and serves `public/`.
+- `rotas-manager.js` only composes feature route modules from `src/routes/*.routes.js`; `src/routes/marketRoutes.js` re-exports it for existing tests and callers.
 - `src/routes/routeMiddleware.js` owns Bearer API-key authentication, administrator checks, and Express rate-limit middleware.
 - `src/services/marketSimulator.js` is the central in-memory authority for market ticks, events, accounts, order matching, balances, portfolios, and trade history.
 - Focused `src/services/*Service.js` modules implement account, authentication, API-key, order, event, state, cluster, and administration behavior used by the simulator and routes.
@@ -71,7 +71,7 @@ Conventions and constraints:
 
 ## API conventions
 
-- Feature routes are mounted below `/api` by `src/routes/marketRoutes.js`.
+- `server.js` mounts the route manager below `/api`; feature routes remain in `src/routes/*.routes.js`.
 - Route modules should remain thin; put domain behavior in services and persistence in the repository/state layer.
 - Protected account, order, and administrative endpoints must use the existing middleware instead of duplicating authentication or authorization.
 - Preserve public routes and existing success/error payload shapes, status codes, and rate-limit middleware unless behavior is intentionally changed.

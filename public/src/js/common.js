@@ -14,10 +14,22 @@ const formatTime = (value) => value
   ? new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'medium' }).format(new Date(value))
   : '—';
 
+function createRequestNonce() {
+  const cryptoApi = globalThis.crypto;
+  if (!cryptoApi?.getRandomValues) {
+    throw new Error('Este navegador não oferece geração segura de identificadores.');
+  }
+
+  const bytes = cryptoApi.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
 async function request(path, options = {}) {
   const headers = new Headers(options.headers || {});
   const apiKey = getApiKey();
   if (apiKey) headers.set('Authorization', `Bearer ${apiKey}`);
+  headers.set('X-Nonce', createRequestNonce());
+  headers.set('X-Timestamp', String(Date.now()));
   if (options.body && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json');
   }
@@ -25,7 +37,7 @@ async function request(path, options = {}) {
   const response = await fetch(`${API_BASE}${path}`, { ...options, headers });
   const result = await response.json().catch(() => ({}));
   if (!response.ok || !result?.success) {
-    throw new Error(result?.message || `A solicitação falhou (HTTP ${response.status}).`);
+    throw new Error(result?.message || result?.error || `A solicitação falhou (HTTP ${response.status}).`);
   }
   return result.data;
 }

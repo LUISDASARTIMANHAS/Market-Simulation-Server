@@ -12,8 +12,9 @@
     "/api/auth",
     "/api/discord",
     "/api/mongodb",
-    "/api/users",
-    "/api/youtube"
+    "/api/market",
+    "/api/account",
+    "/api/account/portfolio/"
   ],
   "discordRequestLogger": {
     "enabled": true

@@ -127,10 +127,12 @@ Crie um arquivo `.env` na raiz do projeto (use `env.example` como modelo) para p
 | `MARKET_SYNC_INTERVAL_SECONDS` | Inteiro | `10` | Intervalo em segundos para reconciliação periódica com o master. |
 | `MARKET_SYNC_TIMEOUT_MS` | Inteiro | `30000` (30s) | Tempo limite (em milissegundos) para requisições HTTP de sincronização entre nodes e master. |
 
-O `rotas-manager.js` centraliza a composição das rotas e os middlewares HTTP; `server.js` fica responsável pelo bootstrap e pela inicialização do mercado. O `applyAutoMiddlewares(app)` da biblioteca é aplicado após as rotas do simulador para preservar os contratos e a autenticação já definidos em `/api`; o manager mantém o CORS de `/api` para não alterar o acesso cross-origin das rotas existentes e registra a página inicial do simulador antes dos middlewares automáticos, que também incluem um painel próprio na rota `/`. As respostas de erro usam os helpers de exceção da biblioteca, adaptados ao formato atual da API. Na inicialização, o servidor usa `fetchGetAsync` da biblioteca para consultar `https://ifconfig.me/all`. Quando `DISCORD_LOGS_WEBHOOK_URL` está definido, os dados dessa consulta e do host são enviados usando `discordLogs`.
+O `server.js` é o núcleo da aplicação: configura o Express, chama `applyAutoMiddlewares(app)`, monta o roteador e serve `public/`; `rotas-manager.js` apenas compõe os módulos de rotas. A homepage do simulador é registrada antes dos middlewares automáticos para não ser substituída pelo painel da biblioteca, enquanto as rotas `/api` são montadas depois deles. O servidor preserva o contrato das respostas da API usando os helpers de exceção da biblioteca e adiciona `X-Nonce` e `X-Timestamp` aos pedidos dos clientes web. Na inicialização, usa `fetchGetAsync` para consultar `https://ifconfig.me/all`; se `DISCORD_LOGS_WEBHOOK_URL` estiver definido, envia os dados dessa consulta e do host usando `discordLogs`.
 
 
 ---
+
+Rotas de página desconhecidas, fora de `/api`, recebem a página HTML 404 da biblioteca após a tentativa de servir os arquivos estáticos. O gerenciador de funcionalidades permanece montado sob `/api`.
 
 ## 5. Configuração de Proxy Reverso e Segurança
 
