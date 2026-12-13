@@ -5,8 +5,7 @@ WORKDIR /app
 COPY package.json ./
 RUN npm install --omit=dev --no-package-lock
 
-COPY src ./src
-COPY public ./public
+COPY . ./
 RUN mkdir -p /app/data
 
 ENV NODE_ENV=production
