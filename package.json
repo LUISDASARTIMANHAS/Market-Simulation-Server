@@ -20,6 +20,6 @@
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
     "nodemon": "^3.1.14",
-    "npm-package-nodejs-utils-lda": "^1.0.100"
+    "npm-package-nodejs-utils-lda": "^1.0.102"
   }
 }
