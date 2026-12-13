@@ -18,4 +18,4 @@ ENV MARKET_SYNC_INTERVAL_SECONDS=10
 ENV MARKET_SYNC_TIMEOUT_MS=30000
 EXPOSE 3001
 
-CMD ["node", "src/server.js"]
+CMD ["npm", "run", "start"]
