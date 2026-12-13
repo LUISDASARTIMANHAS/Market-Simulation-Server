@@ -192,14 +192,16 @@ class MarketSimulator {
     // Restaura o histórico de eventos decorridos do mercado.
     this.events = Array.isArray(state.marketEvents)
       ? state.marketEvents.map((event) => ({ ...event }))
-      : (Array.isArray(state.events) ? state.events.map((event) => ({ ...event })) : []);
+      : Array.isArray(state.events)
+        ? state.events.map((event) => ({ ...event }))
+        : [];
 
     // Restaura o evento mais recente quando há um título válido.
     this.latestEvent =
       state.latestMarketEvent &&
       typeof state.latestMarketEvent.title === "string"
         ? state.latestMarketEvent
-        : (this.events[0] || null);
+        : this.events[0] || null;
 
     if (this.latestEvent && this.events.length === 0) {
       this.events.push({
@@ -348,23 +350,26 @@ class MarketSimulator {
    * @returns {Promise<unknown>} Resultado da persistência.
    */
   persist() {
-    return this.store.save({
-      marketHistory: this.history,
-      accounts: [...this.accounts.values()],
-      recentTrades: this.recentTrades,
-      totalVolume: this.totalVolume,
-      buyVolume: this.buyVolume,
-      sellVolume: this.sellVolume,
-      latestMarketEvent: this.latestEvent,
-      marketEvents: this.events,
-      nextMarketEventAt: this.nextEventAt,
-    }).then(async () => {
-      if (this.synchronizationHandler) await this.synchronizationHandler();
-    });
+    return this.store
+      .save({
+        marketHistory: this.history,
+        accounts: [...this.accounts.values()],
+        recentTrades: this.recentTrades,
+        totalVolume: this.totalVolume,
+        buyVolume: this.buyVolume,
+        sellVolume: this.sellVolume,
+        latestMarketEvent: this.latestEvent,
+        marketEvents: this.events,
+        nextMarketEventAt: this.nextEventAt,
+      })
+      .then(async () => {
+        if (this.synchronizationHandler) await this.synchronizationHandler();
+      });
   }
 
   setSynchronizationHandler(handler) {
-    this.synchronizationHandler = typeof handler === "function" ? handler : null;
+    this.synchronizationHandler =
+      typeof handler === "function" ? handler : null;
   }
 
   /**
@@ -580,80 +585,173 @@ class MarketSimulator {
 
     return { accountId: account.accountId, created, apiKey };
   }
-
   /**
-   * Retorna os dados públicos de uma conta.
+   * Retorna os dados públicos de uma conta, incluindo saldo, posições,
+   * valorização dos ativos e resultados financeiros.
    *
-   * O hash da chave de API e outros campos internos não são incluídos na resposta.
+   * O hash da chave de API e outros campos internos não são incluídos
+   * na resposta, garantindo que informações sensíveis não sejam expostas.
    *
-   * @param {string} accountId - ID da conta.
-    * @returns {object | null}
+   * @param {string} accountId - ID único da conta.
+   * @returns {object | null} Dados públicos da conta ou null caso ela não exista.
    */
   getAccount(accountId) {
+    // Recupera a conta pelo identificador informado.
     const account = this.accounts.get(accountId);
+
+    // Interrompe a execução caso a conta não seja encontrada.
     if (!account) return null;
+
+    // Obtém a cotação mais recente do ativo.
     const currentPrice = this.history[this.history.length - 1].price;
 
+    // Inicializa o objeto que armazenará as posições agrupadas por ativo.
     const positionsByAsset = {};
-    for (const [assetId, position] of Object.entries(account.positionsByAsset || {})) {
+
+    // Percorre todas as posições agrupadas por identificador de ativo.
+    for (const [assetId, position] of Object.entries(
+      account.positionsByAsset || {},
+    )) {
       positionsByAsset[assetId] = {
+        // Quantidade total do ativo mantida na conta.
         quantity: position.quantity,
+
+        // Preço médio de aquisição do ativo.
         averagePrice: position.averagePrice,
+
+        // Lucro realizado acumulado, utilizando zero como valor padrão.
         realizedProfit: position.realizedProfit || 0,
+
+        // Processa individualmente cada lote de aquisição do ativo.
         positions: (position.positions || []).map((lot) => {
-          const value = roundMoney(lot.quantity * (assetId === "SIM" ? currentPrice : lot.buyPrice));
+          // Calcula o valor atual do lote.
+          // Para o ativo SIM, utiliza a cotação atual; para os demais,
+          // mantém o preço de compra como referência de valorização.
+          const value = roundMoney(
+            lot.quantity * (assetId === "SIM" ? currentPrice : lot.buyPrice),
+          );
+
+          // Calcula o custo total de aquisição do lote.
           const cost = roundMoney(lot.quantity * lot.buyPrice);
+
           return {
+            // Preserva todas as propriedades originais do lote.
             ...lot,
+
+            // Valor financeiro calculado do lote.
             currentValue: value,
+
+            // Diferença entre o valor atual e o custo de aquisição.
             profit: roundMoney(value - cost),
+
+            // Classifica o resultado financeiro do lote.
             status: value > cost ? "PROFIT" : value < cost ? "LOSS" : "EVEN",
           };
         }),
       };
     }
 
+    // Processa as posições individuais da conta.
     const positions = (account.positions || []).map((pos) => {
+      // Calcula o valor atual da posição com base na cotação vigente.
       const currentValue = roundMoney(pos.quantity * currentPrice);
+
+      // Calcula o custo total de aquisição da posição.
       const totalCost = roundMoney(pos.quantity * pos.buyPrice);
+
+      // Calcula o lucro ou prejuízo financeiro da posição.
       const profit = roundMoney(currentValue - totalCost);
-      const profitPercent = totalCost > 0
-        ? Number((((currentValue - totalCost) / totalCost) * 100).toFixed(2))
-        : 0;
+
+      // Calcula o percentual de rentabilidade em relação ao custo inicial.
+      // Evita divisão por zero quando não existe custo de aquisição.
+      const profitPercent =
+        totalCost > 0
+          ? Number((((currentValue - totalCost) / totalCost) * 100).toFixed(2))
+          : 0;
+
       return {
+        // Identificador único da posição.
         positionId: pos.positionId,
+
+        // Identificador da ordem responsável pela aquisição.
         orderId: pos.orderId,
+
+        // Preço unitário de compra.
         buyPrice: pos.buyPrice,
+
+        // Quantidade atual de unidades mantidas.
         quantity: pos.quantity,
+
+        // Quantidade original adquirida.
         initialQuantity: pos.initialQuantity,
+
+        // Custo total de aquisição.
         totalCost,
+
+        // Valor financeiro atualizado da posição.
         currentValue,
+
+        // Resultado financeiro da posição.
         profit,
+
+        // Rentabilidade percentual da posição.
         profitPercent,
+
+        // Classificação do resultado financeiro.
         status: profit > 0 ? "PROFIT" : profit < 0 ? "LOSS" : "EVEN",
+
+        // Data e horário de criação da posição.
         createdAt: pos.createdAt,
       };
     });
 
+    // Retorna exclusivamente os dados públicos da conta.
     return {
+      // Identificador único da conta.
       accountId: account.accountId,
+
+      // Nome de usuário, utilizando o ID como alternativa
+      // caso o nome não esteja definido ou seja inválido.
       username:
         typeof account.username === "string" && account.username.trim()
           ? account.username
           : account.accountId,
+
+      // Indica se a conta possui privilégios administrativos.
       isAdmin: account.isAdmin === true,
+
+      // Saldo financeiro disponível na conta.
       balance: account.balance,
+
+      // Quantidade total de ativos mantidos na conta.
       assetBalance: account.assetBalance,
+
+      // Preço médio geral de aquisição, utilizando zero como padrão.
       averagePrice: account.averagePrice || 0,
+
+      // Cotação mais recente do ativo.
       currentPrice,
+
+      // Estimativa do valor de venda de todos os ativos
+      // considerando a cotação atual.
       estimatedSaleValue: roundMoney(account.assetBalance * currentPrice),
+
+      // Lista de ativos monitorados pela conta.
+      // Remove identificadores duplicados e utiliza SIM como padrão.
       watchedAssetIds: Array.isArray(account.watchedAssetIds)
         ? [...new Set(account.watchedAssetIds)]
         : ["SIM"],
+
+      // Lista de ativos favoritos da conta.
+      // Remove identificadores duplicados e utiliza SIM como padrão.
       favoriteAssetIds: Array.isArray(account.favoriteAssetIds)
         ? [...new Set(account.favoriteAssetIds)]
         : ["SIM"],
+
+      // Posições individuais com seus respectivos resultados financeiros.
       positions,
+
+      // Posições agrupadas por identificador de ativo.
       positionsByAsset,
     };
   }
@@ -672,7 +770,10 @@ class MarketSimulator {
   updateWatchlist(accountId, input = {}) {
     return this.enqueue(async () => {
       const account = this.accounts.get(accountId);
-      if (!account) throw Object.assign(new Error("Conta não encontrada."), { statusCode: 404 });
+      if (!account)
+        throw Object.assign(new Error("Conta não encontrada."), {
+          statusCode: 404,
+        });
 
       const normalizeAssetIds = (value) => {
         if (!Array.isArray(value)) return null;
@@ -686,21 +787,30 @@ class MarketSimulator {
       const watched = normalizeAssetIds(input.watchedAssetIds);
       const favorites = normalizeAssetIds(input.favoriteAssetIds);
       if (!watched && !favorites) {
-        throw Object.assign(new Error("Informe watchedAssetIds ou favoriteAssetIds."), { statusCode: 400 });
+        throw Object.assign(
+          new Error("Informe watchedAssetIds ou favoriteAssetIds."),
+          { statusCode: 400 },
+        );
       }
 
       if (watched) {
         for (const assetId of watched) {
-          if (!await this.store.repository.getAsset(assetId)) {
-            throw Object.assign(new Error(`Ticker não encontrado: ${assetId}.`), { statusCode: 404 });
+          if (!(await this.store.repository.getAsset(assetId))) {
+            throw Object.assign(
+              new Error(`Ticker não encontrado: ${assetId}.`),
+              { statusCode: 404 },
+            );
           }
         }
         account.watchedAssetIds = watched;
       }
       if (favorites) {
         for (const assetId of favorites) {
-          if (!await this.store.repository.getAsset(assetId)) {
-            throw Object.assign(new Error(`Ticker não encontrado: ${assetId}.`), { statusCode: 404 });
+          if (!(await this.store.repository.getAsset(assetId))) {
+            throw Object.assign(
+              new Error(`Ticker não encontrado: ${assetId}.`),
+              { statusCode: 404 },
+            );
           }
         }
         account.favoriteAssetIds = favorites;
@@ -713,7 +823,10 @@ class MarketSimulator {
   getPortfolioSummary(accountId) {
     return this.enqueue(async () => {
       const account = this.accounts.get(accountId);
-      if (!account) throw Object.assign(new Error("Conta não encontrada."), { statusCode: 404 });
+      if (!account)
+        throw Object.assign(new Error("Conta não encontrada."), {
+          statusCode: 404,
+        });
 
       const assets = await this.store.repository.getAssets();
       const assetById = new Map(assets.map((asset) => [asset.assetId, asset]));
@@ -723,25 +836,30 @@ class MarketSimulator {
       const byTicker = [];
       const categoryTotals = new Map();
 
-      for (const [assetId, position] of Object.entries(account.positionsByAsset || {})) {
+      for (const [assetId, position] of Object.entries(
+        account.positionsByAsset || {},
+      )) {
         const asset = assetById.get(assetId);
         if (position.realizedProfit) {
           realizedProfit = addMoney(realizedProfit, position.realizedProfit);
         }
         if (!asset || position.quantity <= 0) continue;
-        const quoteAvailable = asset.operationalStatus === "active"
-          && asset.dataSource === "simulated";
-        const currentPrice = quoteAvailable ? roundMoney(asset.currentPrice) : null;
+        const quoteAvailable =
+          asset.operationalStatus === "active" &&
+          asset.dataSource === "simulated";
+        const currentPrice = quoteAvailable
+          ? roundMoney(asset.currentPrice)
+          : null;
         const costBasis = (position.positions || []).reduce(
           (sum, lot) => addMoney(sum, lot.totalCost),
           0,
         );
-        const marketValue = currentPrice === null
-          ? 0
-          : roundMoney(position.quantity * currentPrice);
-        const unrealized = currentPrice === null
-          ? 0
-          : roundMoney(marketValue - costBasis);
+        const marketValue =
+          currentPrice === null
+            ? 0
+            : roundMoney(position.quantity * currentPrice);
+        const unrealized =
+          currentPrice === null ? 0 : roundMoney(marketValue - costBasis);
         unrealizedProfit = addMoney(unrealizedProfit, unrealized);
         allocatedCapital = addMoney(allocatedCapital, marketValue);
 
@@ -769,17 +887,21 @@ class MarketSimulator {
       const distributionBase = allocatedCapital;
       const distributionByTicker = byTicker.map((ticker) => ({
         ...ticker,
-        allocationPercent: distributionBase > 0
-          ? Number(((ticker.marketValue / distributionBase) * 100).toFixed(2))
-          : 0,
+        allocationPercent:
+          distributionBase > 0
+            ? Number(((ticker.marketValue / distributionBase) * 100).toFixed(2))
+            : 0,
       }));
-      const distributionByCategory = [...categoryTotals.entries()].map(([category, value]) => ({
-        category,
-        marketValue: roundMoney(value),
-        allocationPercent: distributionBase > 0
-          ? Number(((value / distributionBase) * 100).toFixed(2))
-          : 0,
-      }));
+      const distributionByCategory = [...categoryTotals.entries()].map(
+        ([category, value]) => ({
+          category,
+          marketValue: roundMoney(value),
+          allocationPercent:
+            distributionBase > 0
+              ? Number(((value / distributionBase) * 100).toFixed(2))
+              : 0,
+        }),
+      );
 
       return {
         accountId,
@@ -788,13 +910,15 @@ class MarketSimulator {
         totalEquity,
         realizedProfit: roundMoney(realizedProfit),
         unrealizedProfit: roundMoney(unrealizedProfit),
-        openPositionCount: byTicker.filter((ticker) => ticker.quantity > 0).length,
+        openPositionCount: byTicker.filter((ticker) => ticker.quantity > 0)
+          .length,
         selectedAssetCount: Array.isArray(account.watchedAssetIds)
           ? account.watchedAssetIds.length
           : 0,
-        activeAssetCount: assets.filter((asset) =>
-          asset.operationalStatus === "active"
-          && asset.dataSource === "simulated"
+        activeAssetCount: assets.filter(
+          (asset) =>
+            asset.operationalStatus === "active" &&
+            asset.dataSource === "simulated",
         ).length,
         distributionBase,
         distributionByTicker,
@@ -804,10 +928,10 @@ class MarketSimulator {
   }
 
   /**
-    * Retorna o histórico de negociações de uma conta.
+   * Retorna o histórico de negociações de uma conta.
    *
    * @param {string} accountId - ID da conta.
-    * @returns {object[] | null}
+   * @returns {object[] | null}
    */
   getAccountHistory(accountId) {
     const account = this.accounts.get(accountId);
@@ -934,38 +1058,54 @@ class MarketSimulator {
           statusCode: 404,
         });
 
-      const requestedAssetId = typeof input.assetId === "string"
-        && input.assetId.trim()
-        ? input.assetId.trim()
-        : "SIM";
+      const requestedAssetId =
+        typeof input.assetId === "string" && input.assetId.trim()
+          ? input.assetId.trim()
+          : "SIM";
 
       if (requestedAssetId !== "SIM") {
         const asset = await this.store.repository.getAsset(requestedAssetId);
         if (!asset) {
-          throw Object.assign(new Error("Ticker não encontrado."), { statusCode: 404 });
+          throw Object.assign(new Error("Ticker não encontrado."), {
+            statusCode: 404,
+          });
         }
-        if (asset.operationalStatus !== "active"
-          || asset.dataSource === "external"
-          || asset.dataSource === "unavailable") {
-          throw Object.assign(new Error("Ticker indisponível para negociação."), { statusCode: 409 });
+        if (
+          asset.operationalStatus !== "active" ||
+          asset.dataSource === "external" ||
+          asset.dataSource === "unavailable"
+        ) {
+          throw Object.assign(
+            new Error("Ticker indisponível para negociação."),
+            { statusCode: 409 },
+          );
         }
 
-        if (typeof input.clientOrderId === "string"
-          && account.history?.some((trade) =>
-            trade.clientOrderId === input.clientOrderId
-            && trade.assetId === requestedAssetId
-          )) {
-          throw Object.assign(new Error("Ordem duplicada."), { statusCode: 409 });
+        if (
+          typeof input.clientOrderId === "string" &&
+          account.history?.some(
+            (trade) =>
+              trade.clientOrderId === input.clientOrderId &&
+              trade.assetId === requestedAssetId,
+          )
+        ) {
+          throw Object.assign(new Error("Ordem duplicada."), {
+            statusCode: 409,
+          });
         }
 
         const side = input.side;
         if (side !== "BUY" && side !== "SELL") {
-          throw Object.assign(new Error("side deve ser BUY ou SELL."), { statusCode: 400 });
+          throw Object.assign(new Error("side deve ser BUY ou SELL."), {
+            statusCode: 400,
+          });
         }
 
         const currentPrice = roundMoney(asset.currentPrice);
         if (!Number.isFinite(currentPrice) || currentPrice <= 0) {
-          throw Object.assign(new Error("Preço do ticker inválido."), { statusCode: 409 });
+          throw Object.assign(new Error("Preço do ticker inválido."), {
+            statusCode: 409,
+          });
         }
 
         let amount;
@@ -973,7 +1113,10 @@ class MarketSimulator {
         if (side === "BUY") {
           const quoteAmount = Number(input.quoteAmount ?? input.amount);
           if (!Number.isFinite(quoteAmount) || quoteAmount <= 0) {
-            throw Object.assign(new Error("Informe amount maior que zero para compra."), { statusCode: 400 });
+            throw Object.assign(
+              new Error("Informe amount maior que zero para compra."),
+              { statusCode: 400 },
+            );
           }
           if (quoteAmount > MAX_ORDER_NOTIONAL_USD) {
             throw Object.assign(
@@ -983,20 +1126,32 @@ class MarketSimulator {
           }
           total = roundMoney(quoteAmount);
           if (total > account.balance) {
-            throw Object.assign(new Error("Saldo virtual insuficiente."), { statusCode: 400 });
+            throw Object.assign(new Error("Saldo virtual insuficiente."), {
+              statusCode: 400,
+            });
           }
           amount = roundAsset(total / currentPrice);
         } else {
           amount = roundAsset(Number(input.assetAmount ?? input.amount));
           if (!Number.isFinite(amount) || amount <= 0) {
-            throw Object.assign(new Error("Informe quantidade válida maior que zero para venda."), { statusCode: 400 });
+            throw Object.assign(
+              new Error("Informe quantidade válida maior que zero para venda."),
+              { statusCode: 400 },
+            );
           }
-          if (!account.positionsByAsset || !account.positionsByAsset[requestedAssetId]) {
-            throw Object.assign(new Error("Saldo de ativo insuficiente."), { statusCode: 400 });
+          if (
+            !account.positionsByAsset ||
+            !account.positionsByAsset[requestedAssetId]
+          ) {
+            throw Object.assign(new Error("Saldo de ativo insuficiente."), {
+              statusCode: 400,
+            });
           }
           const position = account.positionsByAsset[requestedAssetId];
           if (amount > position.quantity) {
-            throw Object.assign(new Error("Saldo de ativo insuficiente."), { statusCode: 400 });
+            throw Object.assign(new Error("Saldo de ativo insuficiente."), {
+              statusCode: 400,
+            });
           }
           total = roundMoney(amount * currentPrice);
           if (total > MAX_ORDER_NOTIONAL_USD) {
@@ -1008,7 +1163,10 @@ class MarketSimulator {
         }
 
         if (amount <= 0 || total <= 0) {
-          throw Object.assign(new Error("A ordem é menor que a precisão mínima permitida."), { statusCode: 400 });
+          throw Object.assign(
+            new Error("A ordem é menor que a precisão mínima permitida."),
+            { statusCode: 400 },
+          );
         }
 
         if (!account.positionsByAsset) account.positionsByAsset = {};
@@ -1026,7 +1184,9 @@ class MarketSimulator {
               quantity: existing.quantity,
               averagePrice: existing.averagePrice,
               realizedProfit: existing.realizedProfit,
-              positions: existing.positions.map((position) => ({ ...position })),
+              positions: existing.positions.map((position) => ({
+                ...position,
+              })),
             },
           },
           history: account.history,
@@ -1050,8 +1210,10 @@ class MarketSimulator {
             createdAt: timestamp,
           });
           existing.averagePrice = roundMoney(
-            existing.positions.reduce((sum, position) => sum + position.totalCost, 0)
-            / existing.quantity,
+            existing.positions.reduce(
+              (sum, position) => sum + position.totalCost,
+              0,
+            ) / existing.quantity,
           );
         } else {
           account.balance = addMoney(account.balance, total);
@@ -1062,21 +1224,29 @@ class MarketSimulator {
             const sold = Math.min(position.quantity, remaining);
             costSold = addMoney(costSold, roundMoney(sold * position.buyPrice));
             position.quantity = subtractAsset(position.quantity, sold);
-            position.totalCost = roundMoney(position.quantity * position.buyPrice);
+            position.totalCost = roundMoney(
+              position.quantity * position.buyPrice,
+            );
             remaining = subtractAsset(remaining, sold);
           }
-          existing.positions = existing.positions.filter((position) => position.quantity > 0);
+          existing.positions = existing.positions.filter(
+            (position) => position.quantity > 0,
+          );
           existing.quantity = subtractAsset(existing.quantity, amount);
           realizedProfit = roundMoney(total - costSold);
-          existing.realizedProfit = roundMoney(existing.realizedProfit + realizedProfit);
+          existing.realizedProfit = roundMoney(
+            existing.realizedProfit + realizedProfit,
+          );
           if (existing.quantity <= 0) {
             existing.quantity = 0;
             existing.averagePrice = 0;
             existing.positions = [];
           } else {
             existing.averagePrice = roundMoney(
-              existing.positions.reduce((sum, position) => sum + position.totalCost, 0)
-              / existing.quantity,
+              existing.positions.reduce(
+                (sum, position) => sum + position.totalCost,
+                0,
+              ) / existing.quantity,
             );
           }
         }
@@ -1099,14 +1269,20 @@ class MarketSimulator {
           total,
           commission: 0,
           status: "FILLED",
-          clientOrderId: typeof input.clientOrderId === "string" ? input.clientOrderId : null,
+          clientOrderId:
+            typeof input.clientOrderId === "string"
+              ? input.clientOrderId
+              : null,
           realizedProfit: side === "SELL" ? realizedProfit : 0,
           impactPercent: 0,
           accountId: account.accountId,
           username: account.username,
         };
 
-        account.history = [order, ...account.history].slice(0, MAX_ACCOUNT_HISTORY);
+        account.history = [order, ...account.history].slice(
+          0,
+          MAX_ACCOUNT_HISTORY,
+        );
         this.recentTrades = [
           {
             id: orderId,
@@ -1207,7 +1383,10 @@ class MarketSimulator {
         account.positions.push(newPosition);
 
         // Recalcula o preço médio ponderado da posição total.
-        const totalCost = account.positions.reduce((sum, p) => sum + p.totalCost, 0);
+        const totalCost = account.positions.reduce(
+          (sum, p) => sum + p.totalCost,
+          0,
+        );
         account.averagePrice =
           account.assetBalance > 0
             ? roundMoney(totalCost / account.assetBalance)
@@ -1231,26 +1410,41 @@ class MarketSimulator {
           const costOfSold = roundMoney(amount * selectedPosition.buyPrice);
           realizedProfit = roundMoney(total - costOfSold);
 
-          selectedPosition.quantity = subtractAsset(selectedPosition.quantity, amount);
-          selectedPosition.totalCost = roundMoney(selectedPosition.quantity * selectedPosition.buyPrice);
+          selectedPosition.quantity = subtractAsset(
+            selectedPosition.quantity,
+            amount,
+          );
+          selectedPosition.totalCost = roundMoney(
+            selectedPosition.quantity * selectedPosition.buyPrice,
+          );
 
-          account.positions = (account.positions || []).filter((p) => p.quantity > 0);
+          account.positions = (account.positions || []).filter(
+            (p) => p.quantity > 0,
+          );
         } else {
           let remainingToSell = amount;
           let totalCostOfSold = 0;
 
-          if (Array.isArray(account.positions) && account.positions.length > 0) {
+          if (
+            Array.isArray(account.positions) &&
+            account.positions.length > 0
+          ) {
             for (const pos of account.positions) {
               if (remainingToSell <= 0) break;
               const sellFromPos = Math.min(pos.quantity, remainingToSell);
-              totalCostOfSold = addMoney(totalCostOfSold, roundMoney(sellFromPos * pos.buyPrice));
+              totalCostOfSold = addMoney(
+                totalCostOfSold,
+                roundMoney(sellFromPos * pos.buyPrice),
+              );
               pos.quantity = subtractAsset(pos.quantity, sellFromPos);
               pos.totalCost = roundMoney(pos.quantity * pos.buyPrice);
               remainingToSell = subtractAsset(remainingToSell, sellFromPos);
             }
             account.positions = account.positions.filter((p) => p.quantity > 0);
           } else {
-            totalCostOfSold = roundMoney(amount * (account.averagePrice || current.price));
+            totalCostOfSold = roundMoney(
+              amount * (account.averagePrice || current.price),
+            );
           }
 
           realizedProfit = roundMoney(total - totalCostOfSold);
@@ -1268,7 +1462,10 @@ class MarketSimulator {
           account.averagePrice = 0;
           account.positions = [];
         } else {
-          const totalCost = account.positions.reduce((sum, p) => sum + p.totalCost, 0);
+          const totalCost = account.positions.reduce(
+            (sum, p) => sum + p.totalCost,
+            0,
+          );
           account.averagePrice = roundMoney(totalCost / account.assetBalance);
         }
 
@@ -1277,7 +1474,9 @@ class MarketSimulator {
         order.realizedProfit = realizedProfit;
         order.realizedProfitPercent =
           total > 0 && total - realizedProfit > 0
-            ? Number(((realizedProfit / (total - realizedProfit)) * 100).toFixed(2))
+            ? Number(
+                ((realizedProfit / (total - realizedProfit)) * 100).toFixed(2),
+              )
             : 0;
       }
 
@@ -1506,7 +1705,8 @@ class MarketSimulator {
               assetId: "SIM",
               symbol: "SIM",
               name: "Ativo Simulado",
-              description: "Ativo fictício operacional usado pelo simulador de mercado.",
+              description:
+                "Ativo fictício operacional usado pelo simulador de mercado.",
               categorySlug: "stocks",
               assetType: "simulated",
               quoteCurrency: "USD",
@@ -1661,7 +1861,7 @@ class MarketSimulator {
         buys: this.buyVolume,
         sells: this.sellVolume,
       },
-      windowTicks
+      windowTicks,
     );
   }
 

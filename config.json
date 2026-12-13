@@ -12,9 +12,7 @@
     "/api/auth",
     "/api/discord",
     "/api/mongodb",
-    "/api/market",
-    "/api/account",
-    "/api/account/portfolio/"
+    "/api/account/**"
   ],
   "discordRequestLogger": {
     "enabled": true
@@ -48,6 +46,7 @@
   ],
   "ALLOWED_USER_AGENTS": [
     "Mozilla",
+    "Mozilla/5.0",
     "Chrome",
     "Firefox",
     "custom/1.0",
