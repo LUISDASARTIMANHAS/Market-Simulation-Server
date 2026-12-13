@@ -11,10 +11,11 @@
     "/default/api",
     "/api/auth",
     "/api/discord",
+    "/api/account",
     "/api/mongodb"
   ],
   "discordRequestLogger": {
-    "enabled": true
+    "enabled": false
   },
   "ORIGIN": [
     "/^https://.+/",
@@ -73,7 +74,7 @@
   },
   "seo": {
     "enabled": true,
-    "title": "MARKET SERVER #01",
+    "title": "MARKET SERVER",
     "description": "Servidor independente de simulação e publicação de preços de mercado.",
     "image": ""
   }
