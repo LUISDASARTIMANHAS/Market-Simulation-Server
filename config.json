@@ -72,5 +72,11 @@
     "tls_port: ": 587,
     "user: ": "example@gmail.com",
     "ssl_tls: ": true
+  },
+  "seo": {
+    "enabled": true,
+    "title": "MARKET SERVER #01",
+    "description": "Servidor independente de simulação e publicação de preços de mercado.",
+    "image": ""
   }
 }

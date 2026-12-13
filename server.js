@@ -42,22 +42,6 @@ registerSyncService(syncService);
 if (process.env.TRUST_PROXY) app.set("trust proxy", process.env.TRUST_PROXY);
 
 function configureApp() {
-  app.use((req, res, next) => {
-    const headers = {
-      title: "PINGOBRAS S.A SERVER #01",
-      description: "SERVIDOR DE GERENCIAMENTO GERAL DA PINGOBRAS.",
-      "og:title": "PINGOBRAS S.A SERVER #01",
-      "og:description": "SERVIDOR DE GERENCIAMENTO GERAL DA PINGOBRAS.",
-      "og:image": "URL da imagem",
-      "og:url": req.originalUrl,
-    };
-
-    res.set("title", headers.title);
-    res.set("description", headers.description);
-    res.set("url", req.originalUrl);
-    res.set("seoTags", JSON.stringify(headers));
-    next();
-  });
 
   app.use(createHttpRequestLogger());
   // The library owns "/", so register the application homepage first.
