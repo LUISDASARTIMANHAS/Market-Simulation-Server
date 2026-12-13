@@ -6,7 +6,7 @@ const API_BASE = '/api';
 const API_KEY_STORAGE = 'market-test-client-api-key';
 
 // Token utilizado quando não existe uma chave de API cadastrada.
-const PUBLIC_API_AUTHORIZATION = 'Bearer DEFAULT';
+const PUBLIC_API_AUTHORIZATION = 'Bearer PUBLIC-API-KEY';
 
 /**
  * Formata um valor numérico como moeda.
