@@ -102,6 +102,8 @@ async function request(path, options = {}) {
     // Utiliza a autorização pública somente quando não existe outra.
     headers.set('Authorization', PUBLIC_API_AUTHORIZATION);
   }
+  // Desativa o cache do servidor para evitar respostas antigas.
+  headers.set('X-Disable-Cache', true);
 
   // Identificador único da requisição para proteção contra repetição.
   headers.set('X-Nonce', createRequestNonce());
