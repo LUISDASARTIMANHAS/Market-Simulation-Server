@@ -10,14 +10,12 @@ services:
       MARKET_PORT: ${MARKET_PORT:-3001}
       MARKET_STATE_FILE: ${MARKET_STATE_FILE:-/app/data/market-state.json}
       MARKET_DATA_DIR: ${MARKET_DATA_DIR:-/app/data}
-      MARKET_LOG_DIRECTORY: /app/data/logs
-      MARKET_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-}
+      MARKET_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN}
       TRUST_PROXY: ${TRUST_PROXY:-}
-      MARKET_SYNC_ROLE: standalone
       MARKET_NODE_ID: ${MARKET_NODE_ID:-}
       MARKET_NODE_PUBLIC_URL: ${MARKET_NODE_PUBLIC_URL:-}
-      MARKET_NODE_SYNC_MODE: bidirectional
       MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-5}
+      KEY_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN}
     volumes:
       - ./data:/app/data
     deploy:
