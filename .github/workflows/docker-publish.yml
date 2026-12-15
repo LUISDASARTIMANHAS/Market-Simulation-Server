@@ -35,9 +35,9 @@ jobs:
       - name: Load Version tag
         run: |
           VERSION=$(cat VERSION 2>/dev/null | tr -d '[:space:]')
-          VERSION="${VERSION:-latest}"
-          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          echo "Using Docker tag: $VERSION"
+          if [ -n "$VERSION" ]; then
+            echo "VERSION_TAG=luisdasartimanhas/market-simulation-server:$VERSION" >> "$GITHUB_ENV"
+          fi
 
       - name: Build and push image
         uses: docker/build-push-action@v7
@@ -47,7 +47,8 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
-            luisdasartimanhas/market-simulation-server:${{ env.VERSION }}
+            luisdasartimanhas/market-simulation-server:lasted
+            ${{ env.VERSION_TAG }}
             luisdasartimanhas/market-simulation-server:sha-${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
