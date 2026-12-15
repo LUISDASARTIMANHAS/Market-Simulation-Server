@@ -37,9 +37,6 @@ services:
     image: luisdasartimanhas/market-simulation-server:${VERSION:-latest}
     restart: unless-stopped
     network_mode: bridge
-    depends_on:
-      master:
-        condition: service_healthy
     ports:
       - "3003:3001"
     environment:
@@ -51,12 +48,6 @@ services:
       MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-10}
     volumes:
       - shard-1-data:/app/data
-    healthcheck:
-      test:
-        - CMD
-        - node
-        - -e
-        - "fetch('http://127.0.0.1:3001/api/market/status').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
     deploy:
       resources:
         limits:
@@ -71,9 +62,6 @@ services:
     image: luisdasartimanhas/market-simulation-server:${VERSION:-latest}
     restart: unless-stopped
     network_mode: bridge
-    depends_on:
-      master:
-        condition: service_healthy
     ports:
       - "3004:3001"
     environment:
@@ -85,12 +73,6 @@ services:
       MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-10}
     volumes:
       - shard-2-data:/app/data
-    healthcheck:
-      test:
-        - CMD
-        - node
-        - -e
-        - "fetch('http://127.0.0.1:3001/api/market/status').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
     deploy:
       resources:
         limits:
