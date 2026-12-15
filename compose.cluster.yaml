@@ -1,15 +1,12 @@
 services:
   master:
-    image: market-simulation-server:${VERSION:-latest}
+    image: luisdasartimanhas/market-simulation-server:${VERSION:-latest}
     restart: unless-stopped
     network_mode: bridge
     ports:
       - "3001:3001"
     environment:
       MARKET_PORT: "3001"
-      MARKET_STATE_FILE: /app/data/market-state.json
-      MARKET_DATA_DIR: /app/data
-      MARKET_LOG_DIRECTORY: /app/data/logs
       MARKET_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-}
       MARKET_SYNC_ROLE: master
       MARKET_SYNC_TOKEN: ${MARKET_SYNC_TOKEN:?Defina MARKET_SYNC_TOKEN para iniciar o cluster}
@@ -28,7 +25,7 @@ services:
       start_period: 10s
 
   node-1:
-    image: market-simulation-server:${VERSION:-latest}
+    image: luisdasartimanhas/market-simulation-server:${VERSION:-latest}
     restart: unless-stopped
     network_mode: bridge
     depends_on:
@@ -38,19 +35,20 @@ services:
       - "0:3001"
     environment:
       MARKET_PORT: "3001"
-      MARKET_STATE_FILE: /app/data/market-state.json
-      MARKET_DATA_DIR: /app/data
-      MARKET_LOG_DIRECTORY: /app/data/logs
       MARKET_SYNC_ROLE: node
       MARKET_SYNC_MASTER_URL: http://master:3001
       MARKET_SYNC_TOKEN: ${MARKET_SYNC_TOKEN:?Defina MARKET_SYNC_TOKEN para iniciar o cluster}
       MARKET_NODE_ID: node-1
       MARKET_NODE_PUBLIC_URL: ${MARKET_NODE_PUBLIC_URL_NODE_1:-}
-      MARKET_NODE_SYNC_MODE: ${MARKET_NODE_SYNC_MODE:-bidirectional}
       MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-10}
-      MARKET_SYNC_TIMEOUT_MS: ${MARKET_SYNC_TIMEOUT_MS:-3000}
     volumes:
       - node-1-data:/app/data
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3001/api/market/status').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
     deploy:
       resources:
         limits:
@@ -71,9 +69,6 @@ services:
       - "0:3001"
     environment:
       MARKET_PORT: "3001"
-      MARKET_STATE_FILE: /app/data/market-state.json
-      MARKET_DATA_DIR: /app/data
-      MARKET_LOG_DIRECTORY: /app/data/logs
       MARKET_SYNC_ROLE: node
       MARKET_SYNC_MASTER_URL: http://master:3001
       MARKET_SYNC_TOKEN: ${MARKET_SYNC_TOKEN:?Defina MARKET_SYNC_TOKEN para iniciar o cluster}
@@ -81,9 +76,14 @@ services:
       MARKET_NODE_PUBLIC_URL: ${MARKET_NODE_PUBLIC_URL_NODE_2:-}
       MARKET_NODE_SYNC_MODE: ${MARKET_NODE_SYNC_MODE:-bidirectional}
       MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-10}
-      MARKET_SYNC_TIMEOUT_MS: ${MARKET_SYNC_TIMEOUT_MS:-3000}
     volumes:
       - node-2-data:/app/data
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3001/api/market/status').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
     deploy:
       resources:
         limits:
