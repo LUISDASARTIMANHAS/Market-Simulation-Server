@@ -17,7 +17,7 @@ services:
     environment:
       MARKET_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-}
       MARKET_SYNC_ROLE: master
-      MARKET_SYNC_TOKEN: ${MARKET_SYNC_TOKEN:?Defina MARKET_SYNC_TOKEN para iniciar o cluster}
+      MARKET_SYNC_TOKEN: ${MARKET_SYNC_TOKEN:-2026}
       MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-10}
     volumes:
       - ./data:/app/data
@@ -33,7 +33,7 @@ services:
       start_period: 10s
 
   # Shard 1: master node clusterizado (bidirectional por padrão, com todas as funções do principal)
-  node-1:
+  shard-1:
     image: luisdasartimanhas/market-simulation-server:${VERSION:-latest}
     restart: unless-stopped
     network_mode: bridge
@@ -45,7 +45,7 @@ services:
     environment:
       MARKET_SYNC_ROLE: node
       MARKET_SYNC_MASTER_URL: http://localhost:3001
-      MARKET_SYNC_TOKEN: ${MARKET_SYNC_TOKEN:?Defina MARKET_SYNC_TOKEN para iniciar o cluster}
+      MARKET_SYNC_TOKEN: ${MARKET_SYNC_TOKEN:-2026}
       MARKET_NODE_ID: shard-1
       MARKET_NODE_PUBLIC_URL: ${MARKET_NODE_PUBLIC_URL_NODE_1:-}
       MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-10}
@@ -67,7 +67,7 @@ services:
           memory: 256M
 
   # Shard 2: master node clusterizado (bidirectional por padrão; altere MARKET_NODE_SYNC_MODE para receive-only para atuar apenas como node/réplica)
-  node-2:
+  shard-2:
     image: luisdasartimanhas/market-simulation-server:${VERSION:-latest}
     restart: unless-stopped
     network_mode: bridge
@@ -79,10 +79,9 @@ services:
     environment:
       MARKET_SYNC_ROLE: node
       MARKET_SYNC_MASTER_URL: http://localhost:3001
-      MARKET_SYNC_TOKEN: ${MARKET_SYNC_TOKEN:?Defina MARKET_SYNC_TOKEN para iniciar o cluster}
+      MARKET_SYNC_TOKEN: ${MARKET_SYNC_TOKEN:-2026}
       MARKET_NODE_ID: shard-2
       MARKET_NODE_PUBLIC_URL: ${MARKET_NODE_PUBLIC_URL_NODE_2:-}
-      MARKET_NODE_SYNC_MODE: ${MARKET_NODE_SYNC_MODE:-bidirectional}
       MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-10}
     volumes:
       - shard-2-data:/app/data
