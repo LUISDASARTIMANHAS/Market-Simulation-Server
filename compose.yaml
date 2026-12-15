@@ -7,7 +7,6 @@ services:
     ports:
       - "0:3001"
     environment:
-      MARKET_PORT: ${MARKET_PORT:-3001}
       MARKET_STATE_FILE: ${MARKET_STATE_FILE:-/app/data/market-state.json}
       MARKET_DATA_DIR: ${MARKET_DATA_DIR:-/app/data}
       MARKET_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN}

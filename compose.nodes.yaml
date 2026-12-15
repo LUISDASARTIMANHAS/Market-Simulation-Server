@@ -7,7 +7,6 @@ services:
     ports:
       - "0:3001"
     environment:
-      MARKET_PORT: ${MARKET_PORT:-3001}
       TRUST_PROXY: ${TRUST_PROXY:-}
       MARKET_SYNC_ROLE: node
       MARKET_SYNC_MASTER_URL: ${MARKET_SYNC_MASTER_URL:?Defina MARKET_SYNC_MASTER_URL para iniciar os nodes}
@@ -40,7 +39,6 @@ services:
     ports:
       - "0:3001"
     environment:
-      MARKET_PORT: ${MARKET_PORT:-3001}
       TRUST_PROXY: ${TRUST_PROXY:-}
       MARKET_SYNC_ROLE: node
       MARKET_SYNC_MASTER_URL: ${MARKET_SYNC_MASTER_URL:?Defina MARKET_SYNC_MASTER_URL para iniciar os nodes}
