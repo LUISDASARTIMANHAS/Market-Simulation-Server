@@ -54,7 +54,7 @@ export function requireApiAccount(req, res, next) {
   const accountId = match ? marketSimulator.authenticateApiKey(match[1]) : null;
   if (!accountId) {
     logger.warn('auth.failed', { method: req.method, path: req.path });
-    return httpUnauthorized(res, 'Chave de API ausente ou inválida.');
+    return httpUnauthorized(res, 'Chave de API ausente ou Conta não encontrada.');
   }
   req.marketAccountId = accountId;
   return next();

@@ -1,3 +1,8 @@
+# Compose standalone: sobe uma instância isolada (sem cluster/sincronização).
+# Para topologias distribuídas, veja compose.cluster.yaml e compose.nodes.yaml:
+#   - shard: master node (servidor master clusterizado, modo bidirectional; tem todas as funções do principal).
+#   - node: servidor com permissões restritas (modo receive-only; não faz o que um master faz,
+#           apenas o "clona" para dividir o tráfego ou servir de replicação "backup").
 services:
   market-simulation-server:
     image: luisdasartimanhas/market-simulation-server:${VERSION:-latest}
@@ -7,17 +12,24 @@ services:
     ports:
       - "0:3001"
     environment:
-      MARKET_PORT: ${MARKET_PORT:-3001}
       MARKET_STATE_FILE: ${MARKET_STATE_FILE:-/app/data/market-state.json}
       MARKET_DATA_DIR: ${MARKET_DATA_DIR:-/app/data}
-      MARKET_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN}
+      MARKET_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-admin}
       TRUST_PROXY: ${TRUST_PROXY:-}
       MARKET_NODE_ID: ${MARKET_NODE_ID:-}
       MARKET_NODE_PUBLIC_URL: ${MARKET_NODE_PUBLIC_URL:-}
       MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-5}
-      KEY_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN}
+
+      #tokens de API AUTORIZADOS
+      KEY_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-Bearer admin}
     volumes:
-      - ./data:/app/data
+      - ./data:/app
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3001/api/market/status').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
     deploy:
       resources:
         limits:

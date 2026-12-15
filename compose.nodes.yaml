@@ -1,27 +1,39 @@
+# Compose para conectar shards e nodes satélites a um master externo (MARKET_SYNC_MASTER_URL).
+# Conceitos dos papéis:
+#   - shard: master node — servidor master clusterizado (modo bidirectional por padrão);
+#            tem todas as funções do principal, atendendo operações e sincronizando com o master.
+#   - node:  servidor com permissões restritas (modo receive-only);
+#            não pode fazer o que um master faz, apenas o "clona" para dividir o tráfego
+#            ou servir de replicação ("backup").
 services:
-  node-1:
-    image: market-simulation-server:${VERSION:-latest}
+  # Shard (master node clusterizado): sincronização bidirecional padrão, com todas as funções do principal
+  shard-1:
+    image: luisdasartimanhas/market-simulation-server:${VERSION:-latest}
     container_name: market-simulation-server-node-1
     restart: unless-stopped
     network_mode: bridge
     ports:
-      - "0:3001"
+      - "3003:3001"
     environment:
-      MARKET_PORT: ${MARKET_PORT:-3001}
-      MARKET_STATE_FILE: /app/data/market-state.json
-      MARKET_DATA_DIR: /app/data
-      MARKET_LOG_DIRECTORY: /app/data/logs
       TRUST_PROXY: ${TRUST_PROXY:-}
       MARKET_SYNC_ROLE: node
       MARKET_SYNC_MASTER_URL: ${MARKET_SYNC_MASTER_URL:?Defina MARKET_SYNC_MASTER_URL para iniciar os nodes}
-      MARKET_SYNC_TOKEN: ${MARKET_SYNC_TOKEN:?Defina MARKET_SYNC_TOKEN para iniciar os nodes}
-      MARKET_NODE_ID: node-1
+      MARKET_SYNC_TOKEN: ${MARKET_SYNC_TOKEN:-2026}
+      MARKET_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-admin}
+      MARKET_NODE_ID: shard-1
       MARKET_NODE_PUBLIC_URL: ${MARKET_NODE_PUBLIC_URL_NODE_1:-}
-      MARKET_NODE_SYNC_MODE: ${MARKET_NODE_SYNC_MODE_NODE_1:-bidirectional}
-      MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-5}
-      MARKET_SYNC_TIMEOUT_MS: ${MARKET_SYNC_TIMEOUT_MS:-3000}
+      MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-10}
+
+      #tokens de API AUTORIZADOS
+      KEY_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-Bearer admin}
     volumes:
-      - node-1-data:/app/data
+      - shard-1-data:/app
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3001/api/market/status').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
     deploy:
       resources:
         limits:
@@ -31,30 +43,36 @@ services:
           cpus: '0.20'
           memory: 256M
 
+  # Node (réplica/backup restrito): apenas clona o master em modo receive-only
   node-2:
-    image: market-simulation-server:${VERSION:-latest}
+    image: luisdasartimanhas/market-simulation-server:${VERSION:-latest}
     container_name: market-simulation-server-node-backup-2
     restart: unless-stopped
     network_mode: bridge
     ports:
       - "0:3001"
     environment:
-      MARKET_PORT: ${MARKET_PORT:-3001}
-      MARKET_STATE_FILE: /app/data/market-state.json
-      MARKET_DATA_DIR: /app/data
-      MARKET_LOG_DIRECTORY: /app/data/logs
       TRUST_PROXY: ${TRUST_PROXY:-}
       MARKET_SYNC_ROLE: node
       MARKET_SYNC_MASTER_URL: ${MARKET_SYNC_MASTER_URL:?Defina MARKET_SYNC_MASTER_URL para iniciar os nodes}
-      MARKET_SYNC_TOKEN: ${MARKET_SYNC_TOKEN:?Defina MARKET_SYNC_TOKEN para iniciar os nodes}
+      MARKET_SYNC_TOKEN: ${MARKET_SYNC_TOKEN:-2026}
+      MARKET_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-admin}
       MARKET_NODE_ID: node-2
       MARKET_NODE_PUBLIC_URL: ${MARKET_NODE_PUBLIC_URL_NODE_2:-}
-      MARKET_NODE_SYNC_MODE: ${MARKET_NODE_SYNC_MODE_NODE_2:-receive-only}
+      MARKET_NODE_SYNC_MODE: receive-only
       # a cada 60 segundos ele puxa o banco, pode ser usado para testes ou backup local de 60s, mantendo assim a consistencia do mercado master, sem enviar dados de teste.
       MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-60}
-      MARKET_SYNC_TIMEOUT_MS: ${MARKET_SYNC_TIMEOUT_MS:-3000}
+
+      #tokens de API AUTORIZADOS
+      KEY_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-Bearer admin}
     volumes:
-      - node-2-data:/app/data
+      - node-2-data:/app
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3001/api/market/status').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
     deploy:
       resources:
         limits:
@@ -65,5 +83,7 @@ services:
           memory: 256M
 
 volumes:
-  node-1-data:
+  shard-1-data:
+    name: shard-1-data
   node-2-data:
+    name: node-2-data
