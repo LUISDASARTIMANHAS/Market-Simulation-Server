@@ -1,5 +1,13 @@
+# Compose para conectar shards e nodes satélites a um master externo (MARKET_SYNC_MASTER_URL).
+# Conceitos dos papéis:
+#   - shard: master node — servidor master clusterizado (modo bidirectional por padrão);
+#            tem todas as funções do principal, atendendo operações e sincronizando com o master.
+#   - node:  servidor com permissões restritas (modo receive-only);
+#            não pode fazer o que um master faz, apenas o "clona" para dividir o tráfego
+#            ou servir de replicação ("backup").
 services:
-  node-1:
+  # Shard (master node clusterizado): sincronização bidirecional padrão, com todas as funções do principal
+  shard-1:
     image: luisdasartimanhas/market-simulation-server:${VERSION:-latest}
     container_name: market-simulation-server-node-1
     restart: unless-stopped
@@ -11,11 +19,11 @@ services:
       MARKET_SYNC_ROLE: node
       MARKET_SYNC_MASTER_URL: ${MARKET_SYNC_MASTER_URL:?Defina MARKET_SYNC_MASTER_URL para iniciar os nodes}
       MARKET_SYNC_TOKEN: ${MARKET_SYNC_TOKEN:?Defina MARKET_SYNC_TOKEN para iniciar os nodes}
-      MARKET_NODE_ID: node-1
+      MARKET_NODE_ID: shard-1
       MARKET_NODE_PUBLIC_URL: ${MARKET_NODE_PUBLIC_URL_NODE_1:-}
       MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-10}
     volumes:
-      - node-1-data:/app/data
+      - shard-1-data:/app/data
     healthcheck:
       test:
         - CMD
@@ -31,6 +39,7 @@ services:
           cpus: '0.20'
           memory: 256M
 
+  # Node (réplica/backup restrito): apenas clona o master em modo receive-only
   node-2:
     image: luisdasartimanhas/market-simulation-server:${VERSION:-latest}
     container_name: market-simulation-server-node-backup-2
@@ -66,5 +75,7 @@ services:
           memory: 256M
 
 volumes:
-  node-1-data:
+  shard-1-data:
+    name: shard-1-data
   node-2-data:
+    name: node-2-data

@@ -1,4 +1,13 @@
+# Compose de cluster completo (master + nós/shards locais).
+# Conceitos dos papéis no cluster:
+#   - master: servidor principal e fonte única da verdade (autoridade central de revisões e estado).
+#   - shard:  master node — servidor master clusterizado (MARKET_NODE_SYNC_MODE=bidirectional);
+#             tem todas as funções do principal e propaga alterações de volta ao master.
+#   - node:   servidor com permissões restritas (MARKET_NODE_SYNC_MODE=receive-only);
+#             não pode fazer o que um master faz, apenas o "clona" para dividir o tráfego
+#             ou servir de replicação ("backup").
 services:
+  # Servidor principal (master)
   master:
     image: luisdasartimanhas/market-simulation-server:${VERSION:-latest}
     restart: unless-stopped
@@ -23,6 +32,7 @@ services:
       retries: 10
       start_period: 10s
 
+  # Shard 1: master node clusterizado (bidirectional por padrão, com todas as funções do principal)
   node-1:
     image: luisdasartimanhas/market-simulation-server:${VERSION:-latest}
     restart: unless-stopped
@@ -36,11 +46,11 @@ services:
       MARKET_SYNC_ROLE: node
       MARKET_SYNC_MASTER_URL: http://master:3001
       MARKET_SYNC_TOKEN: ${MARKET_SYNC_TOKEN:?Defina MARKET_SYNC_TOKEN para iniciar o cluster}
-      MARKET_NODE_ID: node-1
+      MARKET_NODE_ID: shard-1
       MARKET_NODE_PUBLIC_URL: ${MARKET_NODE_PUBLIC_URL_NODE_1:-}
       MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-10}
     volumes:
-      - node-1-data:/app/data
+      - shard-1-data:/app/data
     healthcheck:
       test:
         - CMD
@@ -56,6 +66,7 @@ services:
           cpus: '0.20'
           memory: 256M
 
+  # Shard 2: master node clusterizado (bidirectional por padrão; altere MARKET_NODE_SYNC_MODE para receive-only para atuar apenas como node/réplica)
   node-2:
     image: market-simulation-server:${VERSION:-latest}
     restart: unless-stopped
@@ -69,12 +80,12 @@ services:
       MARKET_SYNC_ROLE: node
       MARKET_SYNC_MASTER_URL: http://master:3001
       MARKET_SYNC_TOKEN: ${MARKET_SYNC_TOKEN:?Defina MARKET_SYNC_TOKEN para iniciar o cluster}
-      MARKET_NODE_ID: node-2
+      MARKET_NODE_ID: shard-2
       MARKET_NODE_PUBLIC_URL: ${MARKET_NODE_PUBLIC_URL_NODE_2:-}
       MARKET_NODE_SYNC_MODE: ${MARKET_NODE_SYNC_MODE:-bidirectional}
       MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-10}
     volumes:
-      - node-2-data:/app/data
+      - shard-2-data:/app/data
     healthcheck:
       test:
         - CMD
@@ -91,5 +102,7 @@ services:
           memory: 256M
 
 volumes:
-  node-1-data:
-  node-2-data:
+  shard-1-data:
+    name: shard-1-data
+  shard-2-data:
+    name: shard-2-data

@@ -1,3 +1,8 @@
+# Compose standalone: sobe uma instância isolada (sem cluster/sincronização).
+# Para topologias distribuídas, veja compose.cluster.yaml e compose.nodes.yaml:
+#   - shard: master node (servidor master clusterizado, modo bidirectional; tem todas as funções do principal).
+#   - node: servidor com permissões restritas (modo receive-only; não faz o que um master faz,
+#           apenas o "clona" para dividir o tráfego ou servir de replicação "backup").
 services:
   market-simulation-server:
     image: luisdasartimanhas/market-simulation-server:${VERSION:-latest}
