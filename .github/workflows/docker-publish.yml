@@ -32,6 +32,13 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      - name: Load Version tag
+        run: |
+          VERSION=$(cat VERSION 2>/dev/null | tr -d '[:space:]')
+          if [ -n "$VERSION" ]; then
+            echo "VERSION_TAG=luisdasartimanhas/market-simulation-server:$VERSION" >> "$GITHUB_ENV"
+          fi
+
       - name: Build and push image
         uses: docker/build-push-action@v7
         with:
@@ -41,6 +48,7 @@ jobs:
           push: true
           tags: |
             luisdasartimanhas/market-simulation-server:latest
+            ${{ env.VERSION_TAG }}
             luisdasartimanhas/market-simulation-server:sha-${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
