@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Servidor independente de simulação e publicação de preços de mercado.",
   "engines": {
-    "node": ">=20.20.2"
+    "node": ">=26.15.0"
   },
   "scripts": {
     "start": "npm run autoUpdate && nodemon server.js",
