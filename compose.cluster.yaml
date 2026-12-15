@@ -41,7 +41,7 @@ services:
       master:
         condition: service_healthy
     ports:
-      - "0:3001"
+      - "3003:3001"
     environment:
       MARKET_SYNC_ROLE: node
       MARKET_SYNC_MASTER_URL: http://master:3001
@@ -75,7 +75,7 @@ services:
       master:
         condition: service_healthy
     ports:
-      - "0:3001"
+      - "3004:3001"
     environment:
       MARKET_SYNC_ROLE: node
       MARKET_SYNC_MASTER_URL: http://master:3001

@@ -13,7 +13,7 @@ services:
     restart: unless-stopped
     network_mode: bridge
     ports:
-      - "0:3001"
+      - "3003:3001"
     environment:
       TRUST_PROXY: ${TRUST_PROXY:-}
       MARKET_SYNC_ROLE: node
