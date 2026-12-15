@@ -19,6 +19,8 @@ services:
       MARKET_NODE_ID: ${MARKET_NODE_ID:-}
       MARKET_NODE_PUBLIC_URL: ${MARKET_NODE_PUBLIC_URL:-}
       MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-5}
+
+      #tokens de API AUTORIZADOS
       KEY_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-admin}
     volumes:
       - ./data:/app/data
