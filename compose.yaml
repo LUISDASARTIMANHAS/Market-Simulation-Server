@@ -21,7 +21,7 @@ services:
       MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-5}
 
       #tokens de API AUTORIZADOS
-      KEY_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-admin}
+      KEY_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-Bearer admin}
     volumes:
       - ./data:/app/data
     healthcheck:
