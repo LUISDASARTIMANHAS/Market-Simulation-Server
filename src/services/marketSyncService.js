@@ -268,6 +268,7 @@ export class MarketSyncService {
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer sync-service-client',
+          'User-Agent': `MarketSync/${this.nodeVersion}`,
           'X-Market-Sync-Token': this.token,
           'X-Market-Node-Id': this.nodeId,
           'X-Market-Node-Revision': String(this.localRevision),
