@@ -23,7 +23,7 @@ services:
       #tokens de API AUTORIZADOS
       KEY_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-Bearer admin}
     volumes:
-      - ./data:/app/data
+      - ./data:/app
     healthcheck:
       test:
         - CMD
@@ -54,7 +54,7 @@ services:
       #tokens de API AUTORIZADOS
       KEY_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-Bearer admin}
     volumes:
-      - shard-1-data:/app/data
+      - shard-1-data:/app
     healthcheck:
       test:
         - CMD
@@ -89,7 +89,7 @@ services:
       #tokens de API AUTORIZADOS
       KEY_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-Bearer admin}
     volumes:
-      - shard-2-data:/app/data
+      - shard-2-data:/app
     healthcheck:
       test:
         - CMD

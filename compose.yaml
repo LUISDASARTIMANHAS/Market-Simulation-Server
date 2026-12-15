@@ -23,7 +23,7 @@ services:
       #tokens de API AUTORIZADOS
       KEY_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-Bearer admin}
     volumes:
-      - ./data:/app/data
+      - ./data:/app
     healthcheck:
       test:
         - CMD
