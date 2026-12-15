@@ -14,12 +14,12 @@ services:
     environment:
       MARKET_STATE_FILE: ${MARKET_STATE_FILE:-/app/data/market-state.json}
       MARKET_DATA_DIR: ${MARKET_DATA_DIR:-/app/data}
-      MARKET_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN}
+      MARKET_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-admin}
       TRUST_PROXY: ${TRUST_PROXY:-}
       MARKET_NODE_ID: ${MARKET_NODE_ID:-}
       MARKET_NODE_PUBLIC_URL: ${MARKET_NODE_PUBLIC_URL:-}
       MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-5}
-      KEY_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN}
+      KEY_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-admin}
     volumes:
       - ./data:/app/data
     healthcheck:

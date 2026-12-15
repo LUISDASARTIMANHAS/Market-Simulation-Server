@@ -15,10 +15,11 @@ services:
     ports:
       - "3001:3001"
     environment:
-      MARKET_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-}
+      MARKET_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-admin}
       MARKET_SYNC_ROLE: master
       MARKET_SYNC_TOKEN: ${MARKET_SYNC_TOKEN:-2026}
       MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-10}
+      KEY_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-admin}
     volumes:
       - ./data:/app/data
     healthcheck:
@@ -43,9 +44,11 @@ services:
       MARKET_SYNC_ROLE: node
       MARKET_SYNC_MASTER_URL: http://localhost:3001
       MARKET_SYNC_TOKEN: ${MARKET_SYNC_TOKEN:-2026}
+      MARKET_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-admin}
       MARKET_NODE_ID: shard-1
       MARKET_NODE_PUBLIC_URL: ${MARKET_NODE_PUBLIC_URL_NODE_1:-}
       MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-10}
+      KEY_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-admin}
     volumes:
       - shard-1-data:/app/data
     healthcheck:
@@ -74,9 +77,11 @@ services:
       MARKET_SYNC_ROLE: node
       MARKET_SYNC_MASTER_URL: http://localhost:3001
       MARKET_SYNC_TOKEN: ${MARKET_SYNC_TOKEN:-2026}
+      MARKET_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-admin}
       MARKET_NODE_ID: shard-2
       MARKET_NODE_PUBLIC_URL: ${MARKET_NODE_PUBLIC_URL_NODE_2:-}
       MARKET_SYNC_INTERVAL_SECONDS: ${MARKET_SYNC_INTERVAL_SECONDS:-10}
+      KEY_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-admin}
     volumes:
       - shard-2-data:/app/data
     healthcheck:
