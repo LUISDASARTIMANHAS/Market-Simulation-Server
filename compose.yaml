@@ -10,7 +10,7 @@ services:
     restart: unless-stopped
     network_mode: bridge
     ports:
-      - "0:3001"
+      - "0:3006"
     environment:
       MARKET_STATE_FILE: ${MARKET_STATE_FILE:-/app/data/market-state.json}
       MARKET_DATA_DIR: ${MARKET_DATA_DIR:-/app/data}
@@ -29,7 +29,7 @@ services:
         - CMD
         - node
         - -e
-        - "fetch('http://127.0.0.1:3001/status', { headers: { 'X-Nonce': String(Math.floor(Math.random() * Number.MAX_SAFE_INTEGER)), 'X-Timestamp': String(Date.now()) } }).then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
+        - "fetch('http://127.0.0.1:3006/status', { headers: { 'X-Nonce': String(Math.floor(Math.random() * Number.MAX_SAFE_INTEGER)), 'X-Timestamp': String(Date.now()) } }).then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
     deploy:
       resources:
         limits:
