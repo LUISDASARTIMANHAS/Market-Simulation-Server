@@ -13,7 +13,7 @@ services:
     restart: unless-stopped
     network_mode: bridge
     ports:
-      - "3001:3001"
+      - "0:3001"
     environment:
       MARKET_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-admin}
       MARKET_SYNC_ROLE: master
@@ -41,7 +41,7 @@ services:
     restart: unless-stopped
     network_mode: bridge
     ports:
-      - "3003:3001"
+      - "0:3002"
     environment:
       MARKET_SYNC_ROLE: node
       MARKET_SYNC_MASTER_URL: http://localhost:3001
@@ -60,7 +60,7 @@ services:
         - CMD
         - node
         - -e
-        - "fetch('http://127.0.0.1:3001/status', { headers: { 'X-Nonce': String(Math.floor(Math.random() * Number.MAX_SAFE_INTEGER)), 'X-Timestamp': String(Date.now()) } }).then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
+        - "fetch('http://127.0.0.1:3002/status', { headers: { 'X-Nonce': String(Math.floor(Math.random() * Number.MAX_SAFE_INTEGER)), 'X-Timestamp': String(Date.now()) } }).then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
     deploy:
       resources:
         limits:
@@ -76,7 +76,7 @@ services:
     restart: unless-stopped
     network_mode: bridge
     ports:
-      - "3004:3001"
+      - "0:3003"
     environment:
       MARKET_SYNC_ROLE: node
       MARKET_SYNC_MASTER_URL: http://localhost:3001
@@ -95,7 +95,7 @@ services:
         - CMD
         - node
         - -e
-        - "fetch('http://127.0.0.1:3001/status', { headers: { 'X-Nonce': String(Math.floor(Math.random() * Number.MAX_SAFE_INTEGER)), 'X-Timestamp': String(Date.now()) } }).then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
+        - "fetch('http://127.0.0.1:3003/status', { headers: { 'X-Nonce': String(Math.floor(Math.random() * Number.MAX_SAFE_INTEGER)), 'X-Timestamp': String(Date.now()) } }).then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
     deploy:
       resources:
         limits:
