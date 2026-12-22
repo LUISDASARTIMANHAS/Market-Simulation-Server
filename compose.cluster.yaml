@@ -13,6 +13,7 @@ services:
     restart: unless-stopped
     network_mode: bridge
     ports:
+      # host:container
       - "0:3001"
     environment:
       MARKET_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-admin}
@@ -41,7 +42,8 @@ services:
     restart: unless-stopped
     network_mode: bridge
     ports:
-      - "0:3002"
+      # host:container
+      - "0:3001"
     environment:
       MARKET_SYNC_ROLE: node
       MARKET_SYNC_MASTER_URL: http://localhost:3001
@@ -76,7 +78,8 @@ services:
     restart: unless-stopped
     network_mode: bridge
     ports:
-      - "0:3003"
+      # host:container
+      - "0:3001"
     environment:
       MARKET_SYNC_ROLE: node
       MARKET_SYNC_MASTER_URL: http://localhost:3001

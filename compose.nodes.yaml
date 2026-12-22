@@ -13,7 +13,8 @@ services:
     restart: unless-stopped
     network_mode: bridge
     ports:
-      - "0:3004"
+      # host:container
+      - "0:3001"
     environment:
       TRUST_PROXY: ${TRUST_PROXY:-}
       MARKET_SYNC_ROLE: node
@@ -50,7 +51,8 @@ services:
     restart: unless-stopped
     network_mode: bridge
     ports:
-      - "0:3005"
+      # host:container
+      - "0:3001"
     environment:
       TRUST_PROXY: ${TRUST_PROXY:-}
       MARKET_SYNC_ROLE: node
