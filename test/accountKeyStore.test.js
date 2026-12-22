@@ -10,6 +10,7 @@ import {
   restoreAccountApiKey,
   unregisterAccountApiKey,
 } from '../src/services/apiKeyService.js';
+import { extractApiKeyFromAuthorization } from '../src/routes/routeMiddleware.js';
 
 describe('Integração do cadastro e rotação de contas com apiKeyStore', () => {
   let tempDir;
@@ -82,5 +83,13 @@ describe('Integração do cadastro e rotação de contas com apiKeyStore', () =>
 
     assert.equal(unregisterAccountApiKey(initialKey), true);
     assert.equal(findApiKey(initialKey), null);
+  });
+
+  test('extractApiKeyFromAuthorization aceita chave pura e com prefixo Bearer', () => {
+    const rawKey = '6j-L_e8R8W4RaLLvqySAHotftLax5KijG3D_ydoYgtQ';
+    assert.equal(extractApiKeyFromAuthorization(rawKey), rawKey);
+    assert.equal(extractApiKeyFromAuthorization(`Bearer ${rawKey}`), rawKey);
+    assert.equal(extractApiKeyFromAuthorization(`bearer  ${rawKey} `), rawKey);
+    assert.equal(extractApiKeyFromAuthorization(''), null);
   });
 });

@@ -47,11 +47,19 @@ export const keyRotationLimit = rateLimit({
   handler: (req, res) => httpTooManyRequests(res, `Limite de rotação de chave atingido. Tente novamente em ${1000*KEY_ROTATION_RATE_LIMIT_WINDOW_SECONDS} segundos depois.`),
 });
 
-/** Autentica uma conta por chave API enviada no cabeçalho Bearer. */
+/** Extrai a chave de API do cabeçalho Authorization (com ou sem prefixo Bearer). */
+export function extractApiKeyFromAuthorization(authorization) {
+  if (typeof authorization !== 'string') {
+    return null;
+  }
+  const match = /^(?:Bearer\s+)?([A-Za-z0-9_-]+)$/i.exec(authorization.trim());
+  return match ? match[1] : null;
+}
+
+/** Autentica uma conta por chave API enviada no cabeçalho Authorization (com ou sem Bearer). */
 export function requireApiAccount(req, res, next) {
-  const authorization = req.get('authorization') || '';
-  const match = /^Bearer ([A-Za-z0-9_-]+)$/.exec(authorization);
-  const accountId = match ? marketSimulator.authenticateApiKey(match[1]) : null;
+  const token = extractApiKeyFromAuthorization(req.get('authorization') || '');
+  const accountId = token ? marketSimulator.authenticateApiKey(token) : null;
   if (!accountId) {
     logger.warn('auth.failed', { method: req.method, path: req.path });
     return httpUnauthorized(res, 'Chave de API ausente ou Conta não encontrada.');
