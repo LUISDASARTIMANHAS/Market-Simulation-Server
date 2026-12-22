@@ -1,13 +1,14 @@
-import { randomBytes, randomUUID } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import { INITIAL_VIRTUAL_BALANCE } from "../config/constants.js";
 import { hashApiKey } from "./authenticationService.js";
 import {
 	normalizeUsername,
 	assertUsernameAvailable,
 } from "./accountService.js";
+import { generateApiKey, registerAccountApiKey } from "./apiKeyService.js";
 
 export const createAccountRecord = (accounts, input = {}, isAdmin = false) => {
-	const apiKey = randomBytes(32).toString("base64url");
+	const apiKey = generateApiKey();
 	const accountId = randomUUID();
 
 	const providedUsername =
@@ -36,6 +37,8 @@ export const createAccountRecord = (accounts, input = {}, isAdmin = false) => {
 		history: [],
 		createdAt: new Date().toISOString(),
 	};
+
+	registerAccountApiKey(account, apiKey);
 
 	return { account, apiKey };
 };

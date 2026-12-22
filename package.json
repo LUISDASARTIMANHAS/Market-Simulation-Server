@@ -1,6 +1,6 @@
 {
   "name": "market-simulation-server",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "private": true,
   "type": "module",
   "description": "Servidor independente de simulação e publicação de preços de mercado.",
@@ -20,7 +20,7 @@
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
     "nodemon": "^3.1.14",
-    "npm-package-nodejs-utils-lda": "^1.0.103"
+    "npm-package-nodejs-utils-lda": "^1.0.104"
   },
   "allowScripts": {
     "protobufjs@7.6.6": true

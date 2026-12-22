@@ -41,12 +41,26 @@ registerSyncService(syncService);
 
 if (process.env.TRUST_PROXY) app.set("trust proxy", process.env.TRUST_PROXY);
 
+function normalizeAuthorizationHeader(req, _res, next) {
+  const authorization = req.headers.authorization;
+  if (typeof authorization === "string") {
+    const trimmed = authorization.trim();
+    if (/^[A-Za-z0-9_-]{40,100}$/.test(trimmed)) {
+      req.headers.authorization = `Bearer ${trimmed}`;
+    } else if (/^bearer\s+([A-Za-z0-9_-]+)$/i.test(trimmed)) {
+      req.headers.authorization = trimmed.replace(/^bearer\s+/i, "Bearer ");
+    }
+  }
+  next();
+}
+
 function configureApp() {
 
   app.use(createHttpRequestLogger());
   // The library owns "/", so register the application homepage first.
 	app.use(pagesManager);
 
+  app.use(normalizeAuthorizationHeader);
   applyAutoMiddlewares(app);
   app.use("/api", createApiResponseMiddleware({ getRole: () => syncService.role }));
   app.use("/api", rejectOversizedJsonRequest);

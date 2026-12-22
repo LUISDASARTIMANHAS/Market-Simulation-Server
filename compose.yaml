@@ -13,8 +13,6 @@ services:
       # host:imagem
       - "0:3001"
     environment:
-      MARKET_STATE_FILE: ${MARKET_STATE_FILE:-/app/data/market-state.json}
-      MARKET_DATA_DIR: ${MARKET_DATA_DIR:-/app/data}
       MARKET_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-admin}
       TRUST_PROXY: ${TRUST_PROXY:-}
       MARKET_NODE_ID: ${MARKET_NODE_ID:-}
@@ -24,7 +22,7 @@ services:
       #tokens de API AUTORIZADOS
       KEY_ADMIN_TOKEN: ${MARKET_ADMIN_TOKEN:-Bearer admin}
     volumes:
-      - ./data:/app
+      - standalone-data:/app
     healthcheck:
       test:
         - CMD
@@ -39,3 +37,7 @@ services:
         reservations:
           cpus: '0.20'
           memory: 256M
+
+volumes:
+  standalone-data:
+    name: standalone-data
