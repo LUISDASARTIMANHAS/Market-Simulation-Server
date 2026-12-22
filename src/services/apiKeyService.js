@@ -1,4 +1,11 @@
 import { randomBytes } from "node:crypto";
+import {
+	deleteApiKey,
+	getUserApiKeys,
+	registerApiKey,
+	setUserApiKeysActive,
+	updateApiKey,
+} from "npm-package-nodejs-utils-lda";
 import { hashApiKey } from "./authenticationService.js";
 
 /**
@@ -7,24 +14,70 @@ import { hashApiKey } from "./authenticationService.js";
 export const generateApiKey = () => randomBytes(32).toString("base64url");
 
 /**
+ * Registra a chave de API de uma conta no armazenamento criptografado da biblioteca.
+ */
+export const registerAccountApiKey = (account, apiKey) => {
+	const isAdmin = account.isAdmin === true;
+
+	return registerApiKey({
+		key: apiKey,
+		userId: account.accountId,
+		label: `account:${account.username}`,
+		allowedRoutes: isAdmin ? null : ["/api/account/*", "/api/orders/*"],
+		metadata: {
+			username: account.username,
+			isAdmin,
+		},
+	});
+};
+
+/**
+ * Remove uma chave de API registrada no armazenamento criptografado da biblioteca.
+ */
+export const unregisterAccountApiKey = (apiKey) => deleteApiKey(apiKey);
+
+/**
  * Atualiza a chave de API de uma conta e retorna os dados
  * necessários para permitir a reversão em caso de falha.
  */
 export const rotateAccountApiKey = (account) => {
 	const previousHash = account.keyHash;
+	const previousActiveKeyIds = getUserApiKeys(account.accountId)
+		.filter((entry) => entry.active !== false)
+		.map((entry) => entry.id);
 	const apiKey = generateApiKey();
+
+	setUserApiKeysActive(account.accountId, false);
+	try {
+		registerAccountApiKey(account, apiKey);
+	} catch (error) {
+		for (const keyId of previousActiveKeyIds) {
+			updateApiKey(keyId, { active: true });
+		}
+		throw error;
+	}
 
 	account.keyHash = hashApiKey(apiKey);
 
 	return {
 		apiKey,
 		previousHash,
+		previousActiveKeyIds,
 	};
 };
 
 /**
- * Restaura o hash anterior da chave de API.
+ * Restaura o hash anterior da chave de API e reverte alterações no key store.
  */
-export const restoreAccountApiKey = (account, previousHash) => {
+export const restoreAccountApiKey = (account, previousHash, rollback = {}) => {
 	account.keyHash = previousHash;
+
+	if (rollback.newApiKey) {
+		deleteApiKey(rollback.newApiKey);
+	}
+	if (Array.isArray(rollback.previousActiveKeyIds)) {
+		for (const keyId of rollback.previousActiveKeyIds) {
+			updateApiKey(keyId, { active: true });
+		}
+	}
 };

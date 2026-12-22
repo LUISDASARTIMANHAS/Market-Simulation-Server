@@ -54,7 +54,11 @@ import {
   calculateMarketEvent,
 } from "./marketEventService.js";
 
-import { rotateAccountApiKey, restoreAccountApiKey } from "./apiKeyService.js";
+import {
+  rotateAccountApiKey,
+  restoreAccountApiKey,
+  unregisterAccountApiKey,
+} from "./apiKeyService.js";
 
 import { createAccountRecord } from "./accountCreationService.js";
 import { computeMarketIndicators } from "../utils/marketIndicators.js";
@@ -407,6 +411,7 @@ class MarketSimulator {
         await this.persist();
       } catch (error) {
         this.accounts.delete(account.accountId);
+        unregisterAccountApiKey(apiKey);
         throw error;
       }
 
@@ -436,12 +441,16 @@ class MarketSimulator {
           statusCode: 404,
         });
 
-      const { apiKey, previousHash } = rotateAccountApiKey(account);
+      const { apiKey, previousHash, previousActiveKeyIds } =
+        rotateAccountApiKey(account);
 
       try {
         await this.persist();
       } catch (error) {
-        restoreAccountApiKey(account, previousHash);
+        restoreAccountApiKey(account, previousHash, {
+          newApiKey: apiKey,
+          previousActiveKeyIds,
+        });
         throw error;
       }
 
