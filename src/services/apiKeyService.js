@@ -14,13 +14,21 @@ import { hashApiKey } from "./authenticationService.js";
 export const generateApiKey = () => randomBytes(32).toString("base64url");
 
 /**
+ * Formata a chave de API no template padrão `Bearer <key>`.
+ */
+export const formatBearerApiKey = (apiKey) =>
+	typeof apiKey === "string" && /^Bearer\s+/i.test(apiKey)
+		? apiKey.replace(/^Bearer\s+/i, "Bearer ")
+		: `Bearer ${apiKey}`;
+
+/**
  * Registra a chave de API de uma conta no armazenamento criptografado da biblioteca.
  */
 export const registerAccountApiKey = (account, apiKey) => {
 	const isAdmin = account.isAdmin === true;
 
 	return registerApiKey({
-		key: apiKey,
+		key: formatBearerApiKey(apiKey),
 		userId: account.accountId,
 		label: `account:${account.username}`,
 		allowedRoutes: isAdmin ? null : ["/api/account/*", "/api/orders/*"],
@@ -34,7 +42,8 @@ export const registerAccountApiKey = (account, apiKey) => {
 /**
  * Remove uma chave de API registrada no armazenamento criptografado da biblioteca.
  */
-export const unregisterAccountApiKey = (apiKey) => deleteApiKey(apiKey);
+export const unregisterAccountApiKey = (apiKey) =>
+	deleteApiKey(formatBearerApiKey(apiKey)) || deleteApiKey(apiKey);
 
 /**
  * Atualiza a chave de API de uma conta e retorna os dados
@@ -73,7 +82,7 @@ export const restoreAccountApiKey = (account, previousHash, rollback = {}) => {
 	account.keyHash = previousHash;
 
 	if (rollback.newApiKey) {
-		deleteApiKey(rollback.newApiKey);
+		unregisterAccountApiKey(rollback.newApiKey);
 	}
 	if (Array.isArray(rollback.previousActiveKeyIds)) {
 		for (const keyId of rollback.previousActiveKeyIds) {

@@ -6,6 +6,7 @@ import path from 'node:path';
 import { findApiKey, validateStoredApiKey } from 'npm-package-nodejs-utils-lda';
 import { createAccountRecord } from '../src/services/accountCreationService.js';
 import {
+  formatBearerApiKey,
   rotateAccountApiKey,
   restoreAccountApiKey,
   unregisterAccountApiKey,
@@ -37,26 +38,26 @@ describe('Integração do cadastro e rotação de contas com apiKeyStore', () =>
     const accounts = new Map();
     const { account, apiKey } = createAccountRecord(accounts, { username: 'trader_store_1' });
 
-    const stored = findApiKey(apiKey);
+    const stored = findApiKey(formatBearerApiKey(apiKey));
     assert.ok(stored);
     assert.equal(stored.userId, account.accountId);
     assert.equal(stored.label, 'account:trader_store_1');
     assert.deepEqual(stored.allowedRoutes, ['/api/account/*', '/api/orders/*']);
     assert.deepEqual(stored.metadata, { username: 'trader_store_1', isAdmin: false });
-    assert.equal(validateStoredApiKey(apiKey).valid, true);
+    assert.equal(validateStoredApiKey(formatBearerApiKey(apiKey)).valid, true);
   });
 
   test('createAccountRecord registra chave de administrador com allowedRoutes null', () => {
     const accounts = new Map();
     const { account, apiKey } = createAccountRecord(accounts, { username: 'admin_store_1' }, true);
 
-    const stored = findApiKey(apiKey);
+    const stored = findApiKey(formatBearerApiKey(apiKey));
     assert.ok(stored);
     assert.equal(stored.userId, account.accountId);
     assert.equal(stored.label, 'account:admin_store_1');
     assert.equal(stored.allowedRoutes, null);
     assert.deepEqual(stored.metadata, { username: 'admin_store_1', isAdmin: true });
-    assert.equal(validateStoredApiKey(apiKey).valid, true);
+    assert.equal(validateStoredApiKey(formatBearerApiKey(apiKey)).valid, true);
   });
 
   test('rotateAccountApiKey desativa chave antiga, registra nova e restoreAccountApiKey reverte', () => {
@@ -69,8 +70,8 @@ describe('Integração do cadastro e rotação de contas com apiKeyStore', () =>
 
     assert.notEqual(rotatedKey, initialKey);
     assert.equal(previousHash, initialHash);
-    assert.equal(validateStoredApiKey(initialKey).valid, false);
-    assert.equal(validateStoredApiKey(rotatedKey).valid, true);
+    assert.equal(validateStoredApiKey(formatBearerApiKey(initialKey)).valid, false);
+    assert.equal(validateStoredApiKey(formatBearerApiKey(rotatedKey)).valid, true);
 
     restoreAccountApiKey(account, previousHash, {
       newApiKey: rotatedKey,
@@ -78,11 +79,11 @@ describe('Integração do cadastro e rotação de contas com apiKeyStore', () =>
     });
 
     assert.equal(account.keyHash, initialHash);
-    assert.equal(findApiKey(rotatedKey), null);
-    assert.equal(validateStoredApiKey(initialKey).valid, true);
+    assert.equal(findApiKey(formatBearerApiKey(rotatedKey)), null);
+    assert.equal(validateStoredApiKey(formatBearerApiKey(initialKey)).valid, true);
 
     assert.equal(unregisterAccountApiKey(initialKey), true);
-    assert.equal(findApiKey(initialKey), null);
+    assert.equal(findApiKey(formatBearerApiKey(initialKey)), null);
   });
 
   test('extractApiKeyFromAuthorization aceita chave pura e com prefixo Bearer', () => {

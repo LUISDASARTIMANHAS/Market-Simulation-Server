@@ -44,9 +44,11 @@ if (process.env.TRUST_PROXY) app.set("trust proxy", process.env.TRUST_PROXY);
 function normalizeAuthorizationHeader(req, _res, next) {
   const authorization = req.headers.authorization;
   if (typeof authorization === "string") {
-    const match = /^Bearer\s+(.+)$/i.exec(authorization.trim());
-    if (match) {
-      req.headers.authorization = match[1].trim();
+    const trimmed = authorization.trim();
+    if (/^[A-Za-z0-9_-]{40,100}$/.test(trimmed)) {
+      req.headers.authorization = `Bearer ${trimmed}`;
+    } else if (/^bearer\s+([A-Za-z0-9_-]+)$/i.test(trimmed)) {
+      req.headers.authorization = trimmed.replace(/^bearer\s+/i, "Bearer ");
     }
   }
   next();
