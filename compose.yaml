@@ -10,6 +10,7 @@ services:
     restart: unless-stopped
     network_mode: bridge
     ports:
+      # host:imagem
       - "0:3001"
     environment:
       MARKET_STATE_FILE: ${MARKET_STATE_FILE:-/app/data/market-state.json}
