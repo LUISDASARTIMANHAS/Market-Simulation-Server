@@ -234,6 +234,7 @@ async function startServer() {
 }
 
 function apiErrorHandler(error, req, res, next) {
+  console.error("API Error:", error);
   if (res.headersSent) return next(error);
 
   const statusCode = Number(error.statusCode || error.status);
