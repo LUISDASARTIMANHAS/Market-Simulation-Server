@@ -57,8 +57,8 @@ export function apiErrorHandler(error, req, res, next) {
   const status = statusCode >= 400 && statusCode <= 599 ? statusCode : 500;
   const requestBytes = Number(req.get('content-length'));
   const message = status < 500
-    ? error.message || 'Requisição inválida.'
-    : 'Erro interno do servidor.';
+    ? `[apiErrorHandler] ${error.message}` || '[apiErrorHandler] Requisição inválida.'
+    : '[apiErrorHandler] Erro interno do servidor.';
 
   logger.error('api.request_failed', {
     method: req.method,

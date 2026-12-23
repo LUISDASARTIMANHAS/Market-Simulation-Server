@@ -55,22 +55,22 @@ function normalizeAuthorizationHeader(req, _res, next) {
 }
 
 function configureApp() {
-
   app.use(createHttpRequestLogger());
   // The library owns "/", so register the application homepage first.
-	app.use(pagesManager);
+  app.use(pagesManager);
 
   app.use(normalizeAuthorizationHeader);
   applyAutoMiddlewares(app);
-  app.use("/api", createApiResponseMiddleware({ getRole: () => syncService.role }));
+  app.use(
+    "/api",
+    createApiResponseMiddleware({ getRole: () => syncService.role }),
+  );
   app.use("/api", rejectOversizedJsonRequest);
   app.use(compressSyncSnapshot);
   app.use(express.urlencoded({ extended: true }));
   app.use(express.json({ limit: MAX_HTTP_TRANSFER_BYTES }));
   app.use(rotasManager);
   app.use("/api", apiErrorHandler);
-
-
 }
 
 function formatInitialConfiguration(configuration) {
@@ -233,23 +233,6 @@ async function startServer() {
   }
 }
 
-
-function sendLibraryException(res, exceptionHandler) {
-  const sendJson = res.json.bind(res);
-  res.json = (payload) =>
-    sendJson({
-      success: false,
-      message: payload?.error || "Erro interno do servidor.",
-    });
-
-  try {
-    exceptionHandler();
-  } finally {
-    res.json = sendJson;
-  }
-}
-
-
 function apiErrorHandler(error, req, res, next) {
   if (res.headersSent) return next(error);
 
@@ -277,11 +260,9 @@ function apiErrorHandler(error, req, res, next) {
   });
 
   if (status === 413) res.set("Connection", "close");
-  sendLibraryException(res, () => {
-    if (status === 404) return notfound(res);
-    if (status >= 500) return httpInternalServerError(res, message);
-    return sendAPIError(res, status, message);
-  });
+  if (status === 404) return notfound(res);
+  if (status >= 500) return httpInternalServerError(res, error.message);
+  return sendAPIError(res, status, error.message);
 }
 
 const initialConfiguration = getInitialConfiguration();
