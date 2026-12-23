@@ -45,7 +45,7 @@ export function httpTooManyRequests(res, message) {
   return httpError(res, 429, message);
 }
 
-export function httpInternalServerError(res, error, message = 'Erro interno do servidor.') {
+export function httpInternalServerError(res, error, message = '[httpInternalServerError] Erro interno do servidor.') {
   return httpError(res, 500, error?.publicMessage || message);
 }
 
