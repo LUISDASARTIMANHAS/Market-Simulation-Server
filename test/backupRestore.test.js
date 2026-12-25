@@ -9,6 +9,8 @@ import { MarketSimulator } from '../src/services/marketSimulator.js';
 
 test('restauração substitui todas as coleções e remove atividade posterior ao backup', async () => {
   const dataDir = await mkdtemp(path.join(tmpdir(), 'market-backup-'));
+  const previousKeyStorePath = process.env.KEY_STORE_PATH;
+  process.env.KEY_STORE_PATH = path.join(dataDir, 'key.bin');
   try {
     const repository = new MarketRepository(dataDir);
     const stateStore = new JsonStateStore(path.join(dataDir, 'market-state.json'));
@@ -27,15 +29,18 @@ test('restauração substitui todas as coleções e remove atividade posterior a
     await simulator.persist();
     const admin = await simulator.ensureAdministrator();
     assert.ok(admin.apiKey);
+    assert.equal(admin.created, true);
     assert.notEqual(admin.accountId, personalAdmin.account.accountId, 'O admin de sistema não deve reutilizar uma conta admin pessoal');
     assert.equal(simulator.authenticateApiKey(admin.apiKey), admin.accountId);
     assert.equal(simulator.isAdministrator(admin.accountId), true);
     assert.equal(simulator.accounts.get(admin.accountId).isSystemAdmin, true);
     const persistedAdmin = (await repository.getAccounts()).find((account) => account.accountId === admin.accountId);
     assert.notEqual(persistedAdmin.keyHash, admin.apiKey, 'O token administrativo não pode ser salvo em texto puro');
-    const rotatedAdmin = await simulator.ensureAdministrator();
-    assert.equal(simulator.authenticateApiKey(admin.apiKey), null, 'O token anterior deve ser revogado na nova inicialização');
-    assert.equal(simulator.authenticateApiKey(rotatedAdmin.apiKey), admin.accountId);
+    const existingAdmin = await simulator.ensureAdministrator();
+    assert.equal(existingAdmin.accountId, admin.accountId, 'O admin de sistema não deve ser recriado na reinicialização');
+    assert.equal(existingAdmin.created, false);
+    assert.equal(existingAdmin.apiKey, null, 'A chave existente não deve ser regenerada na reinicialização');
+    assert.equal(simulator.authenticateApiKey(admin.apiKey), admin.accountId, 'O token anterior deve permanecer válido');
     const preserved = await simulator.createAccount({ username: 'preserved_user' });
     const backup = await simulator.getBackupSnapshot();
 
@@ -52,6 +57,8 @@ test('restauração substitui todas as coleções e remove atividade posterior a
     assert.deepEqual(await repository.getMarketEvents(Infinity), backup.marketEvents);
     assert.deepEqual(await repository.getAccounts(), backup.accounts);
   } finally {
+    if (previousKeyStorePath === undefined) delete process.env.KEY_STORE_PATH;
+    else process.env.KEY_STORE_PATH = previousKeyStorePath;
     await rm(dataDir, { recursive: true, force: true });
   }
 });

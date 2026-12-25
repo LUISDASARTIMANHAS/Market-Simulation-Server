@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import {
 	deleteApiKey,
+	findApiKey,
 	getUserApiKeys,
 	registerApiKey,
 	setUserApiKeysActive,
@@ -46,15 +47,31 @@ export const unregisterAccountApiKey = (apiKey) =>
 	deleteApiKey(formatBearerApiKey(apiKey)) || deleteApiKey(apiKey);
 
 /**
+ * Garante que uma chave de API específica esteja registrada no armazenamento
+ * criptografado da biblioteca sem duplicar registros existentes.
+ */
+export const ensureAccountApiKeyRegistered = (account, apiKey) => {
+	const existing = findApiKey(formatBearerApiKey(apiKey));
+	if (existing) {
+		return existing;
+	}
+
+	return registerAccountApiKey(account, apiKey);
+};
+
+/**
  * Atualiza a chave de API de uma conta e retorna os dados
  * necessários para permitir a reversão em caso de falha.
  */
-export const rotateAccountApiKey = (account) => {
+export const rotateAccountApiKey = (account, providedApiKey = null) => {
 	const previousHash = account.keyHash;
 	const previousActiveKeyIds = getUserApiKeys(account.accountId)
 		.filter((entry) => entry.active !== false)
 		.map((entry) => entry.id);
-	const apiKey = generateApiKey();
+	const apiKey =
+		typeof providedApiKey === "string" && providedApiKey.length > 0
+			? providedApiKey
+			: generateApiKey();
 
 	setUserApiKeysActive(account.accountId, false);
 	try {

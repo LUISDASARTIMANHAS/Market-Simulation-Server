@@ -188,9 +188,11 @@ async function startServer() {
     const displayHost = host.includes(":") ? `[${host}]` : host;
 
     if (adminSetup) {
-      console.log(
-        `ADMIN API TOKEN (guarde em local seguro): ${adminSetup.apiKey}`,
-      );
+      if (adminSetup.apiKey) {
+        console.log(
+          `ADMIN API TOKEN (guarde em local seguro): ${adminSetup.apiKey}`,
+        );
+      }
       console.log(
         `Administrador pronto: ${adminSetup.accountId}. O token não é armazenado em texto puro.`,
       );
