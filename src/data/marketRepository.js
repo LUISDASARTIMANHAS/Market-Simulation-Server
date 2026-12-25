@@ -3,6 +3,8 @@ import { fileURLToPath } from 'node:url';
 import { readJson, writeJson } from './atomicJsonStore.js';
 import { roundMoney, roundAsset } from '../utils/money.js';
 import { logger } from '../utils/logger.js';
+import { DEFAULT_TICKERS } from '../config/defaultTickers.js';
+import { inferTickerMetadata } from '../utils/tickerClassifier.js';
 
 const DATA_DIRECTORY = process.env.MARKET_DATA_DIR
   ? path.resolve(process.env.MARKET_DATA_DIR)
@@ -345,6 +347,24 @@ export class MarketRepository {
     if (duplicate) {
       throw new Error(`Já existe o símbolo "${assetData.symbol}" na fonte "${dataSource}".`);
     }
+    const metadata = inferTickerMetadata({
+      ...existing,
+      ...assetData,
+      market: assetData.market ?? existing?.market,
+      instrumentClass: assetData.instrumentClass ?? existing?.instrumentClass,
+      categorySlug: assetData.categorySlug ?? existing?.categorySlug,
+      quoteCurrency: assetData.quoteCurrency ?? existing?.quoteCurrency,
+      underlyingAsset: assetData.underlyingAsset ?? existing?.underlyingAsset,
+      optionDetails: assetData.optionDetails ?? existing?.optionDetails,
+    });
+    const rawReferencePrice = assetData.referencePrice ?? existing?.referencePrice ?? assetData.currentPrice;
+    const referencePrice = Number.isFinite(rawReferencePrice) && rawReferencePrice > 0
+      ? roundMoney(rawReferencePrice)
+      : roundMoney(assetData.currentPrice);
+    const rawVolatility = assetData.volatility ?? existing?.volatility;
+    const volatility = Number.isFinite(rawVolatility) && rawVolatility > 0
+      ? Number(rawVolatility)
+      : undefined;
     const updated = {
       assetId: assetData.assetId,
       symbol: assetData.symbol,
@@ -352,12 +372,18 @@ export class MarketRepository {
       description: typeof assetData.description === 'string'
         ? assetData.description
         : existing?.description || '',
-      categorySlug: assetData.categorySlug || existing?.categorySlug || DEFAULT_ASSET_CATEGORY_SLUG,
+      categorySlug: metadata.categorySlug || DEFAULT_ASSET_CATEGORY_SLUG,
       assetType: assetData.assetType || existing?.assetType || 'simulated',
-      quoteCurrency: assetData.quoteCurrency || existing?.quoteCurrency || 'USD',
+      market: metadata.market,
+      instrumentClass: metadata.instrumentClass,
+      quoteCurrency: metadata.quoteCurrency || 'USD',
+      ...(metadata.underlyingAsset ? { underlyingAsset: metadata.underlyingAsset } : {}),
+      ...(metadata.optionDetails ? { optionDetails: metadata.optionDetails } : {}),
       dataSource: assetData.dataSource || existing?.dataSource || 'simulated',
       operationalStatus: assetData.operationalStatus || existing?.operationalStatus || 'active',
       currentPrice: roundMoney(assetData.currentPrice),
+      referencePrice,
+      ...(volatility !== undefined ? { volatility } : {}),
       createdAt: assetData.createdAt || existing?.createdAt || assetData.updatedAt || new Date().toISOString(),
       updatedAt: assetData.updatedAt || new Date().toISOString(),
     };
@@ -368,6 +394,43 @@ export class MarketRepository {
     }
     await writeJson(this.paths.assets, assets, validators.assets);
     return { ...updated };
+  }
+
+  /**
+   * Garante que os tickers padrão existam sem sobrescrever preços/estados de ativos já cadastrados.
+   * @param {Array<object>} [defaults=DEFAULT_TICKERS]
+   * @returns {Promise<{ added: Array<string>, total: number }>}
+   */
+  async seedDefaultAssets(defaults = DEFAULT_TICKERS) {
+    const assets = await this.getAssets();
+    const existingIds = new Set(assets.map((asset) => asset.assetId));
+    const added = [];
+    const now = new Date().toISOString();
+
+    for (const ticker of defaults) {
+      if (existingIds.has(ticker.assetId)) continue;
+      const metadata = inferTickerMetadata(ticker);
+      assets.push({
+        ...ticker,
+        categorySlug: metadata.categorySlug || ticker.categorySlug || DEFAULT_ASSET_CATEGORY_SLUG,
+        market: metadata.market,
+        instrumentClass: metadata.instrumentClass,
+        quoteCurrency: metadata.quoteCurrency,
+        ...(metadata.underlyingAsset ? { underlyingAsset: metadata.underlyingAsset } : {}),
+        ...(metadata.optionDetails ? { optionDetails: metadata.optionDetails } : {}),
+        currentPrice: roundMoney(ticker.currentPrice),
+        referencePrice: roundMoney(ticker.referencePrice ?? ticker.currentPrice),
+        createdAt: now,
+        updatedAt: now,
+      });
+      existingIds.add(ticker.assetId);
+      added.push(ticker.assetId);
+    }
+
+    if (added.length > 0) {
+      await writeJson(this.paths.assets, assets, validators.assets);
+    }
+    return { added, total: assets.length };
   }
 
   /**
