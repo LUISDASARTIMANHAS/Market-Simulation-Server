@@ -31,12 +31,16 @@ router.get('/tickers', async (req, res) => {
   const assets = await marketRepository.getAssets();
   const categorySlug = typeof req.query.category === 'string' ? req.query.category.trim().toLowerCase() : '';
   const status = typeof req.query.status === 'string' ? req.query.status.trim().toLowerCase() : '';
+  const market = typeof req.query.market === 'string' ? req.query.market.trim().toUpperCase() : '';
+  const instrumentClass = typeof req.query.instrumentClass === 'string' ? req.query.instrumentClass.trim().toUpperCase() : '';
   const search = typeof req.query.search === 'string' ? req.query.search.trim().toLowerCase() : '';
   const filtered = assets.filter((asset) => {
     if (categorySlug && (asset.categorySlug || 'stocks') !== categorySlug) return false;
     if (status && (asset.operationalStatus || 'active') !== status) return false;
+    if (market && String(asset.market || '').toUpperCase() !== market) return false;
+    if (instrumentClass && String(asset.instrumentClass || '').toUpperCase() !== instrumentClass) return false;
     if (search) {
-      const haystack = `${asset.symbol} ${asset.name} ${asset.description || ''}`.toLowerCase();
+      const haystack = `${asset.symbol} ${asset.name} ${asset.description || ''} ${asset.instrumentClass || ''} ${asset.market || ''}`.toLowerCase();
       if (!haystack.includes(search)) return false;
     }
     return true;

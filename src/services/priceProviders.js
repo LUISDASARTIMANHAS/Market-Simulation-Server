@@ -29,12 +29,16 @@ export class SimulatedPriceProvider extends PriceProvider {
   async update(context) {
     const previous = context.history.at(-1) || {
       sequence: 0,
-      price: context.currentPrice,
+      price: context.currentPrice ?? context.asset?.currentPrice ?? 100,
       updatedAt: new Date().toISOString(),
     };
     const sequence = previous.sequence + 1;
-    const drift = (Math.random() - 0.5) * 0.012;
-    const meanReversion = (100 - previous.price) * 0.01;
+    const rawAnchor = context.asset?.referencePrice ?? context.history?.[0]?.price ?? previous.price;
+    const anchorPrice = Number.isFinite(rawAnchor) && rawAnchor > 0 ? rawAnchor : 100;
+    const rawVolatility = context.asset?.volatility;
+    const volatility = Number.isFinite(rawVolatility) && rawVolatility > 0 ? rawVolatility : 0.012;
+    const drift = (Math.random() - 0.5) * volatility;
+    const meanReversion = (anchorPrice - previous.price) * 0.01;
     const price = roundMoney(Math.max(0.01, previous.price * (1 + drift) + meanReversion));
     return {
       tick: {

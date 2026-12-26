@@ -55,6 +55,9 @@ import {
 } from "./marketEventService.js";
 
 import {
+  generateApiKey,
+  registerAccountApiKey,
+  ensureAccountApiKeyRegistered,
   rotateAccountApiKey,
   restoreAccountApiKey,
   unregisterAccountApiKey,
@@ -494,10 +497,12 @@ class MarketSimulator {
   }
 
   /**
-   * Cria ou recupera a conta administrativa e prepara sua chave de acesso.
+   * Cria ou recupera a conta administrativa do sistema.
    *
-   * Quando não existe uma chave fornecida pelo ambiente, uma nova credencial
-   * pode ser gerada durante a inicialização.
+   * A conta administrativa é criada apenas uma vez e preservada entre
+   * reinicializações. A chave de API é registrada no armazenamento
+   * criptografado (`apiKeyStore`) da biblioteca apenas quando a conta é
+   * criada ou quando um novo token válido é fornecido explicitamente.
    *
    * @param {string | undefined} apiKey - Credencial opcional de implantação.
    * @returns {Promise<{ accountId: string, created: boolean, apiKey: string | null }>}
@@ -510,22 +515,26 @@ class MarketSimulator {
     const keyHash = suppliedToken ? hashApiKey(suppliedToken) : null;
 
     // Primeiro procura uma conta que corresponda à chave configurada.
-    // Sem chave configurada, procura uma conta administrativa do sistema.
-    let account = keyHash
-      ? [...this.accounts.values()].find(
-          (candidate) => candidate.keyHash === keyHash,
-        )
-      : [...this.accounts.values()].find(
-          (candidate) => candidate.isSystemAdmin === true,
-        );
+    // Caso não encontre (ou não haja chave configurada), reutiliza a
+    // conta administrativa do sistema existente para evitar recriação.
+    let account =
+      (keyHash
+        ? [...this.accounts.values()].find(
+            (candidate) => candidate.keyHash === keyHash,
+          )
+        : null) ||
+      [...this.accounts.values()].find(
+        (candidate) => candidate.isSystemAdmin === true,
+      );
 
     let created = false;
     let changed = false;
+    let resolvedApiKey = null;
+    let rotationRollback = null;
 
     if (!account) {
       // Reutiliza a chave configurada ou gera uma nova chave aleatória.
-      const generatedToken =
-        suppliedToken || randomBytes(32).toString("base64url");
+      const generatedToken = suppliedToken || generateApiKey();
 
       // Evita conflitos com nomes de usuários já cadastrados.
       let username = "system_admin";
@@ -557,31 +566,58 @@ class MarketSimulator {
         createdAt: new Date().toISOString(),
       };
 
+      registerAccountApiKey(account, generatedToken);
       this.accounts.set(account.accountId, account);
       created = true;
-      apiKey = generatedToken;
-    } else if (!account.isAdmin) {
-      // Corrige o papel caso a conta localizada ainda não seja administradora.
-      account.isAdmin = true;
-      changed = true;
-    }
+      resolvedApiKey = generatedToken;
+    } else {
+      if (!account.isAdmin) {
+        // Corrige o papel caso a conta localizada ainda não seja administradora.
+        account.isAdmin = true;
+        changed = true;
+      }
 
-    // Marca a conta como administradora gerenciada pelo sistema.
-    if (!account.isSystemAdmin) {
-      account.isSystemAdmin = true;
-      changed = true;
-    }
+      // Marca a conta como administradora gerenciada pelo sistema.
+      if (!account.isSystemAdmin) {
+        account.isSystemAdmin = true;
+        changed = true;
+      }
 
-    // Sem token configurado externamente, gera uma chave válida durante
-    // a inicialização, inclusive quando a conta já existia.
-    if (!suppliedToken && !created) {
-      apiKey = randomBytes(32).toString("base64url");
-      account.keyHash = hashApiKey(apiKey);
-      changed = true;
+      if (suppliedToken) {
+        if (account.keyHash !== keyHash) {
+          // Atualiza a chave apenas quando um novo token válido é informado explicitamente.
+          const rotated = rotateAccountApiKey(account, suppliedToken);
+          rotationRollback = {
+            previousHash: rotated.previousHash,
+            newApiKey: rotated.apiKey,
+            previousActiveKeyIds: rotated.previousActiveKeyIds,
+          };
+          resolvedApiKey = rotated.apiKey;
+          changed = true;
+        } else {
+          // Garante que a chave já configurada também exista no apiKeyStore.
+          ensureAccountApiKeyRegistered(account, suppliedToken);
+        }
+      }
     }
 
     // Evita gravações desnecessárias quando nenhum dado foi alterado.
-    if (created || changed) await this.persist();
+    if (created || changed) {
+      try {
+        await this.persist();
+      } catch (error) {
+        if (created) {
+          this.accounts.delete(account.accountId);
+          unregisterAccountApiKey(resolvedApiKey);
+        } else if (rotationRollback) {
+          restoreAccountApiKey(account, rotationRollback.previousHash, {
+            newApiKey: rotationRollback.newApiKey,
+            previousActiveKeyIds: rotationRollback.previousActiveKeyIds,
+          });
+        }
+        throw error;
+      }
+    }
 
     // Guarda uma cópia em memória para permitir recuperar a conta administrativa
     // caso uma restauração de backup remova o registro do sistema.
@@ -592,7 +628,7 @@ class MarketSimulator {
 
     logger.info("admin.ready", { accountId: account.accountId, created });
 
-    return { accountId: account.accountId, created, apiKey };
+    return { accountId: account.accountId, created, apiKey: resolvedApiKey };
   }
   /**
    * Retorna os dados públicos de uma conta, incluindo saldo, posições,

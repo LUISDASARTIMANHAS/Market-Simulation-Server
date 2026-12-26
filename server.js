@@ -14,6 +14,7 @@ import { marketStateStore } from "./src/services/stateStore.js";
 import { MarketSyncService } from "./src/services/marketSyncService.js";
 import { registerSyncService } from "./src/services/clusterRegistry.js";
 import { multiTickerManager } from "./src/services/multiTickerRuntime.js";
+import { marketRepository } from "./src/data/marketRepository.js";
 
 import { MAX_HTTP_TRANSFER_BYTES } from "./src/utils/httpLimits.js";
 import { logger } from "./src/utils/logger.js";
@@ -144,6 +145,7 @@ async function startServer() {
   configureApp();
   const savedState = await marketStateStore.load();
   marketSimulator.initialize(savedState);
+  await marketRepository.seedDefaultAssets();
   await multiTickerManager.initialize();
   await syncService.start();
 
@@ -188,9 +190,11 @@ async function startServer() {
     const displayHost = host.includes(":") ? `[${host}]` : host;
 
     if (adminSetup) {
-      console.log(
-        `ADMIN API TOKEN (guarde em local seguro): ${adminSetup.apiKey}`,
-      );
+      if (adminSetup.apiKey) {
+        console.log(
+          `ADMIN API TOKEN (guarde em local seguro): ${adminSetup.apiKey}`,
+        );
+      }
       console.log(
         `Administrador pronto: ${adminSetup.accountId}. O token não é armazenado em texto puro.`,
       );
