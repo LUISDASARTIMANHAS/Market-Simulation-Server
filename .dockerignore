@@ -1,7 +1,11 @@
+/node_modules
 node_modules
+/docs
 .git
 npm-debug.log
 .env
 key.bin
 /logs
 /test
+.github
+.vscode
