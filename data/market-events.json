@@ -1,5 +1,23 @@
 [
   {
+    "eventId": "dc5e2771-a6d7-4a1d-960f-d7ddcd3243c6",
+    "assetId": "SIM",
+    "category": "Juros",
+    "title": "Alta inesperada de juros",
+    "description": "Juros maiores pressionam os ativos de risco.",
+    "impactPercent": 10.0861,
+    "occurredAt": "2026-12-26T02:03:58.569Z"
+  },
+  {
+    "eventId": "03c9e5e4-9f52-456a-ad4d-9a0fc96b5915",
+    "assetId": "SIM",
+    "category": "Juros",
+    "title": "Alta inesperada de juros",
+    "description": "Juros maiores pressionam os ativos de risco.",
+    "impactPercent": 10.5529,
+    "occurredAt": "2026-12-26T02:02:24.749Z"
+  },
+  {
     "eventId": "3bde6d04-da1b-4882-bb20-5383c923ba4b",
     "assetId": "SIM",
     "category": "Tecnologia",

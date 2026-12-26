@@ -12,7 +12,8 @@
     "autoUpdate": "npm install && npm update",
     "dev": "node --watch server.js",
     "test": "node --test --test-concurrency=1 --test-force-exit test/*.test.js",
-    "migrate": "node src/scripts/migrateDatabase.js"
+    "migrate": "node src/scripts/migrateDatabase.js",
+    "migrate:keys": "node src/scripts/migrateApiKeys.js"
   },
   "dependencies": {
     "cors": "^2.8.6",

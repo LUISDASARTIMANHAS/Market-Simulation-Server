@@ -1,20 +1,20 @@
 {
   "assetId": "SIM",
-  "currentPrice": 93.55,
-  "sequence": 8264,
+  "currentPrice": 15.33,
+  "sequence": 47,
   "totalVolume": 22764160.06,
   "buyVolume": 11364327.16,
   "sellVolume": 11399832.9,
   "latestMarketEvent": {
-    "eventId": "3bde6d04-da1b-4882-bb20-5383c923ba4b",
+    "eventId": "dc5e2771-a6d7-4a1d-960f-d7ddcd3243c6",
     "assetId": "SIM",
-    "category": "Tecnologia",
-    "title": "Recuo tecnológico",
-    "description": "Um atraso relevante reduz as perspectivas do mercado.",
-    "impactPercent": -0.3829,
-    "occurredAt": "2026-11-20T12:46:06.049Z"
+    "category": "Juros",
+    "title": "Alta inesperada de juros",
+    "description": "Juros maiores pressionam os ativos de risco.",
+    "impactPercent": 10.0861,
+    "occurredAt": "2026-12-26T02:03:58.569Z"
   },
-  "nextMarketEventAt": "2026-11-20T12:47:45.455Z",
-  "syncRevision": 7216,
-  "updatedAt": "2026-11-20T12:46:06.049Z"
+  "nextMarketEventAt": "2026-12-26T02:05:20.490Z",
+  "syncRevision": 7219,
+  "updatedAt": "2026-12-26T02:03:58.569Z"
 }

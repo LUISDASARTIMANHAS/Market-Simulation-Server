@@ -14,8 +14,9 @@ O projeto é 100% autônomo, não se conecta a bolsas ou corretoras reais e pers
 https://hub.docker.com/r/luisdasartimanhas/market-simulation-server
 
 - **Simulação Realista de Mercado**: Formação contínua de preços com impacto proporcional ao volume das ordens de compra/venda, liquidez de referência e reversão à média (*mean reversion*).
+- **Catálogo Multiativos (B3 e EUA)**: Suporte simultâneo a múltiplos tickers seguindo convenções da B3 (`ON`, `PN`, `UNIT`, `FII`, `ETF`, `BDR`, fracionário e opções) e EUA (`NYSE`/`NASDAQ`), preservando o ticker legado `SIM`.
 - **Eventos Macroeconômicos Dinâmicos**: Choques periódicos de volatilidade cobrindo inflação, juros, política, guerra, tecnologia e emprego.
-- **API REST Completa e Segura**: Autenticação via tokens Bearer, hashes SHA-256 (chaves nunca salvas em texto puro) e controle de taxa de requisições (*rate limiting*).
+- **API REST Completa e Segura**: Autenticação via tokens Bearer, hashes SHA-256 em `accounts.json`, armazenamento criptografado em `data/key.bin` (`KEY_STORE_SECRET`), migração automática de chaves ausentes no startup e controle de taxa de requisições (*rate limiting*).
 - **Cluster Distribuído (Master / Node)**: Replicação em tempo real com controle de concorrência otimista baseado em revisões (`syncRevision`), detecção de conflitos (`HTTP 409`) e reconciliação automática.
 - **Persistência Atômica e Modular**: 8 arquivos JSON com serialização de gravações e proteção contra gravações parciais por renomeação temporária.
 - **Interface Web Integrada**:
@@ -78,6 +79,8 @@ A documentação detalhada do projeto está organizada no diretório [`docs/`](d
 | 🌐 [**Cluster e Sincronização**](docs/cluster-e-sincronizacao.md) | Topologia Master/Node, controle de concorrência por revisão (`syncRevision`), resolução de conflitos e orquestração. |
 | 💾 [**Arquivos de Dados JSON**](docs/arquivos-de-dados.md) | Estrutura modular dos 8 arquivos de persistência (`data/`), ciclo de escrita atômica e segurança. |
 | 📋 [**Logs, Auditoria e Backups**](docs/backups-e-logs.md) | Sistema de logs estruturados (JSON Lines), política de privacidade e exportação/restauração de snapshots. |
+| 🔐 [**Chaves de API e Migração**](docs/chaves-e-migracao.md) | Funcionamento de `key.bin` e `KEY_STORE_SECRET`, migração automática/manual de contas antigas e recuperação em cluster. |
+| 🏷️ [**Tickers e Classificação (B3 e EUA)**](docs/tickers-e-classificacao.md) | Regras de nomenclatura (`ON`, `PN`, `UNIT`, `FII`, `ETF`, `BDR`, fracionário, opções e EUA), catálogo padrão e filtros. |
 
 ---
 
@@ -88,6 +91,7 @@ Todas as rotas de API residem sob o prefixo `/api`:
 | Método | Endpoint | Autenticação | Descrição |
 | --- | --- | --- | --- |
 | `GET` | `/api/market/status` | Pública | Retorna preço atual, sequência, histórico e eventos recentes. |
+| `GET` | `/api/market/tickers` | Pública | Lista tickers com filtros por `category`, `status`, `market`, `instrumentClass` e `search`. |
 | `GET` | `/api/market/events` | Pública | Lista histórico de eventos macroeconômicos simulados. |
 | `POST` | `/api/accounts` | Pública | Cria carteira virtual com US$ 1.000 e gera a chave de API. |
 | `GET` | `/api/account` | `Bearer <KEY>` | Consulta saldo e custódia de ativos da conta autenticada. |
@@ -118,6 +122,12 @@ npm test
 
 # Executa/valida a migração de banco de dados para o padrão modular
 npm run migrate
+
+# Pré-visualiza contas sem chave cadastrada no key.bin (não altera nada)
+npm run migrate:keys -- --dry-run
+
+# Executa manualmente a migração de chaves ausentes no key.bin
+npm run migrate:keys
 ```
 
 ---

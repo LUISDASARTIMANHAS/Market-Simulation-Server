@@ -15,6 +15,7 @@
         "createdAt": "2026-10-08T12:32:57.987Z"
       }
     ],
+    "realizedProfit": 0,
     "updatedAt": "2026-10-08T12:32:57.987Z"
   },
   {
@@ -33,6 +34,7 @@
         "createdAt": "2026-10-08T12:42:24.315Z"
       }
     ],
+    "realizedProfit": 0,
     "updatedAt": "2026-10-08T12:42:24.315Z"
   },
   {
@@ -51,6 +53,7 @@
         "createdAt": "2026-10-08T12:45:17.983Z"
       }
     ],
+    "realizedProfit": 0,
     "updatedAt": "2026-10-08T12:45:17.983Z"
   },
   {
@@ -59,6 +62,7 @@
     "quantity": 0,
     "averagePrice": 0,
     "positions": [],
+    "realizedProfit": 0,
     "updatedAt": "2026-10-09T02:16:01.776Z"
   },
   {
@@ -67,6 +71,7 @@
     "quantity": 0,
     "averagePrice": 0,
     "positions": [],
+    "realizedProfit": 0,
     "updatedAt": "2026-10-15T16:54:00.585Z"
   },
   {
@@ -75,6 +80,7 @@
     "quantity": 0,
     "averagePrice": 0,
     "positions": [],
+    "realizedProfit": 0,
     "updatedAt": "2026-10-20T19:15:49.374Z"
   },
   {
@@ -372,6 +378,7 @@
         "createdAt": "2026-11-20T12:33:30.132Z"
       }
     ],
+    "realizedProfit": 0,
     "updatedAt": "2026-11-20T01:57:11.444Z"
   },
   {
@@ -516,6 +523,7 @@
         "createdAt": "2026-11-20T12:33:27.155Z"
       }
     ],
+    "realizedProfit": 0,
     "updatedAt": "2026-11-20T01:57:11.444Z"
   },
   {
@@ -651,6 +659,7 @@
         "createdAt": "2026-11-20T12:33:29.652Z"
       }
     ],
+    "realizedProfit": 0,
     "updatedAt": "2026-11-20T01:57:11.444Z"
   },
   {
@@ -723,6 +732,7 @@
         "createdAt": "2026-11-20T12:33:30.357Z"
       }
     ],
+    "realizedProfit": 0,
     "updatedAt": "2026-11-20T01:57:11.444Z"
   },
   {
@@ -813,6 +823,7 @@
         "createdAt": "2026-11-20T12:33:29.254Z"
       }
     ],
+    "realizedProfit": 0,
     "updatedAt": "2026-11-20T01:57:11.444Z"
   },
   {
@@ -821,6 +832,7 @@
     "quantity": 0,
     "averagePrice": 0,
     "positions": [],
+    "realizedProfit": 0,
     "updatedAt": "2026-11-20T01:57:11.444Z"
   },
   {
@@ -829,6 +841,7 @@
     "quantity": 0,
     "averagePrice": 0,
     "positions": [],
+    "realizedProfit": 0,
     "updatedAt": "2026-11-20T01:57:11.444Z"
   },
   {
@@ -837,6 +850,7 @@
     "quantity": 0,
     "averagePrice": 0,
     "positions": [],
+    "realizedProfit": 0,
     "updatedAt": "2026-11-20T01:57:11.444Z"
   },
   {
@@ -845,6 +859,7 @@
     "quantity": 0,
     "averagePrice": 0,
     "positions": [],
+    "realizedProfit": 0,
     "updatedAt": "2026-11-20T01:57:11.444Z"
   },
   {
@@ -863,6 +878,7 @@
         "createdAt": "2026-11-20T11:19:20.163Z"
       }
     ],
+    "realizedProfit": 0,
     "updatedAt": "2026-11-20T01:57:11.444Z"
   }
 ]

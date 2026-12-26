@@ -15,6 +15,7 @@ import { MarketSyncService } from "./src/services/marketSyncService.js";
 import { registerSyncService } from "./src/services/clusterRegistry.js";
 import { multiTickerManager } from "./src/services/multiTickerRuntime.js";
 import { marketRepository } from "./src/data/marketRepository.js";
+import { migrateMissingApiKeys } from "./src/services/apiKeyMigrationService.js";
 
 import { MAX_HTTP_TRANSFER_BYTES } from "./src/utils/httpLimits.js";
 import { logger } from "./src/utils/logger.js";
@@ -155,6 +156,28 @@ async function startServer() {
       : await marketSimulator.ensureAdministrator(
           process.env.MARKET_ADMIN_TOKEN,
         );
+  const keyMigrationReport =
+    syncService.role === "node"
+      ? null
+      : await migrateMissingApiKeys({
+          repository: marketRepository,
+          adminToken: process.env.MARKET_ADMIN_TOKEN || null,
+          skipSystemAdmin: true,
+        });
+  if (keyMigrationReport && keyMigrationReport.migrated.length > 0) {
+    for (const item of keyMigrationReport.migrated) {
+      const updated = await marketRepository.getAccount(item.accountId);
+      const inMemory = marketSimulator.accounts.get(item.accountId);
+      if (updated && inMemory) {
+        inMemory.keyHash = updated.keyHash;
+      }
+    }
+    logger.info("account.api_keys_migrated_on_startup", {
+      totalAccounts: keyMigrationReport.totalAccounts,
+      migratedCount: keyMigrationReport.migratedCount,
+      failedCount: keyMigrationReport.failedCount,
+    });
+  }
   marketSimulator.start();
 
   logger.info("market.state_restored", {
@@ -200,6 +223,18 @@ async function startServer() {
       );
     } else {
       logger.info("server.node_mode", { masterUrl: syncService.masterUrl });
+    }
+
+    if (keyMigrationReport && keyMigrationReport.migrated.length > 0) {
+      console.log(
+        `\nMIGRAÇÃO DE CHAVES: ${keyMigrationReport.migratedCount} conta(s) antiga(s) receberam novas chaves (exibidas apenas uma vez):`,
+      );
+      for (const item of keyMigrationReport.migrated) {
+        const role = item.isAdmin ? "admin" : "user";
+        console.log(
+          `- ${item.username} (${item.accountId}) [${role}]: Bearer ${item.apiKey}`,
+        );
+      }
     }
 
     logger.info("server.started", {
