@@ -2,30 +2,48 @@
   {
     "accountId": "ab74ab24-d6e3-467f-8b3e-94a57f7e3e7d",
     "username": "LUISDASARTIMANHAS",
-    "keyHash": "4b4b90d2b82df0d780281429f7003b951609940884fabe1b57d8d85bee54ca34",
+    "keyHash": "6bb17363fe7d35d1ade07cbd4816f271fe4f2571e461268c5ad1406c70dfca0a",
     "isAdmin": true,
     "isSystemAdmin": false,
     "balance": 444.3,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
     "createdAt": "2026-10-08T02:26:18.999Z",
     "updatedAt": "2026-10-08T12:32:57.987Z"
   },
   {
     "accountId": "3ddb7b99-64e7-40c3-b6bd-2c68eccc8c31",
     "username": "LDASKYNETIA",
-    "keyHash": "0942f0186ba2c5e62a6a83fe1febe6b999530834b2ad58985e686f4c69c6514c",
+    "keyHash": "47e2c7c398e90f49c4cb300a75b2f450f51c53ddeac87c3e16fd1884b6a422cf",
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 0,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
     "createdAt": "2026-10-08T02:57:13.787Z",
     "updatedAt": "2026-10-08T12:42:24.315Z"
   },
   {
     "accountId": "b7fb415a-6524-446b-b0de-7deeb03149b6",
     "username": "red",
-    "keyHash": "124e07a9863eba0eac2150d790d2c839938752432363e68f9cd90cb4cf3e2890",
+    "keyHash": "97ef048bfc10f8a64786987e42629a525bec4a87df0301261ce1778752c8d959",
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 900,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
     "createdAt": "2026-10-08T12:44:45.382Z",
     "updatedAt": "2026-10-08T12:45:17.983Z"
   },
@@ -36,126 +54,204 @@
     "isAdmin": true,
     "isSystemAdmin": true,
     "balance": 1000,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
     "createdAt": "2026-10-09T02:16:01.775Z",
     "updatedAt": "2026-10-09T02:16:01.776Z"
   },
   {
     "accountId": "d207e449-cec9-4828-939f-2ea267e5cb86",
     "username": "PENTIUMSERVER",
-    "keyHash": "8c1291d042a29535cfe3c1a94b1c67b3306c0b87b463044feb50c71d20410d5d",
+    "keyHash": "ce6f17568b39b34544b35ea80b2c99a391cc095e950fe69401c5f1db84781341",
     "isAdmin": true,
     "isSystemAdmin": false,
     "balance": 1000,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
     "createdAt": "2026-10-15T16:53:10.775Z",
     "updatedAt": "2026-10-15T16:54:00.585Z"
   },
   {
     "accountId": "95344d2a-ec64-4c09-86b3-734498cf06b6",
     "username": "luisgomestugabha",
-    "keyHash": "2d063630c3746872eca548ddf2ed091fb19d96e53bb40fb14efee64fbaf483f6",
+    "keyHash": "5d7a6f95d652ce683d8c3ad671b9eb3fda610a44011a8ca564512601e5490872",
     "isAdmin": true,
     "isSystemAdmin": false,
     "balance": 1000,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
     "createdAt": "2026-10-20T19:15:14.450Z",
     "updatedAt": "2026-10-20T19:15:49.374Z"
   },
   {
     "accountId": "e8f67bc9-0913-4c42-aa60-8d5c2c52d3cb",
     "username": "LDASKYNETIA_1",
-    "keyHash": "70202016d1ed1ac191dd7dfa83b43b0db5e1a52582e01902dedde4d4df824771",
+    "keyHash": "398442672efc917f2f7fcd7741ad5c7828e1bfede554a5205cec01b59baaff45",
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 10000,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
     "createdAt": "2026-11-20T01:55:48.578Z",
     "updatedAt": "2026-11-20T01:57:11.444Z"
   },
   {
     "accountId": "06be2985-19d4-48cc-8cb7-524c8ec1df51",
     "username": "LDASKYNETIA_2",
-    "keyHash": "b44fecd228f734e34e2a4251ad8468645fae2146cc7f008f491937e1cfa84897",
+    "keyHash": "d4ff37cbda5316c591bdda3ac4abd2308c1b35d806320d3f4a7eb93a38aa12ba",
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 8623.26,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
     "createdAt": "2026-11-20T01:55:57.738Z",
     "updatedAt": "2026-11-20T01:57:11.444Z"
   },
   {
     "accountId": "2a863698-c68c-4ec4-b615-b90be89628a2",
     "username": "LDASKYNETIA_3",
-    "keyHash": "83f018ac69afb0c2291e10dccd259b9fe5a78c86dd5eceb59db35b1de63dd64d",
+    "keyHash": "2106c2b8ad3e5c2244555074d0590e222b6f9f22f69c3e16556ec983dd25f056",
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 9799.83,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
     "createdAt": "2026-11-20T01:56:06.944Z",
     "updatedAt": "2026-11-20T01:57:11.444Z"
   },
   {
     "accountId": "b1847fa0-1361-4737-95ad-e165aade13b0",
     "username": "LDASKYNETIA_4",
-    "keyHash": "4c008c589aab0301431bf1dcaa2a61759d5a729b6f7ad5e3677288feee4d6e12",
+    "keyHash": "b8daf99a8a74359f794e052c8477deeca33a34bfde2c9feffe044fe557498272",
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 4801.64,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
     "createdAt": "2026-11-20T01:56:16.098Z",
     "updatedAt": "2026-11-20T01:57:11.444Z"
   },
   {
     "accountId": "c68555a8-030c-4b1b-8a27-2afb5a6b4543",
     "username": "LDASKYNETIA_5",
-    "keyHash": "2befe224f394622732d7542ccb4881cca877f61c1ff0e703a8182082d5eaa016",
+    "keyHash": "8008cdc9bd833bc3c5bbf17be136b7973c5ed84bc8f4c32396b7474ecb0d7b43",
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 9507.17,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
     "createdAt": "2026-11-20T01:56:25.351Z",
     "updatedAt": "2026-11-20T01:57:11.444Z"
   },
   {
     "accountId": "b2831901-2d78-4772-89fe-0a1e932609a1",
     "username": "LDASKYNETIA_6",
-    "keyHash": "cad3dd91f1cfb64a512715d83e4d4a4887cad4c68a75e1b9640f690b1b0fe549",
+    "keyHash": "463845f152c7063c780e2ba991a36299ae6cc00f1f50274a1215894108b9424b",
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 3157.31,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
     "createdAt": "2026-11-20T01:56:34.765Z",
     "updatedAt": "2026-11-20T01:57:11.444Z"
   },
   {
     "accountId": "c1ff0cd6-85a1-4fbb-a503-9a990f028e1d",
     "username": "LDASKYNETIA_7",
-    "keyHash": "3edd412cdf9d1e087694c2f53ec84ecc06cdfb1751695a4852e8cd43ef274f8b",
+    "keyHash": "0f1277e986def23e4f4996fe2316ac058cc68e928da27c657024adf24cfa6900",
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 1105.88,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
     "createdAt": "2026-11-20T01:56:43.920Z",
     "updatedAt": "2026-11-20T01:57:11.444Z"
   },
   {
     "accountId": "cad37905-2a2c-4ee3-98e2-419fb4dd7a40",
     "username": "LDASKYNETIA_8",
-    "keyHash": "0a7748acf15738f942b343d32453e3d745c6e525f241c123644961ba19d62ca7",
+    "keyHash": "0f585140f0191ea8fa725804120eb372e29553e6b9f95c0548456b17051a2823",
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 1179.94,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
     "createdAt": "2026-11-20T01:56:53.085Z",
     "updatedAt": "2026-11-20T01:57:11.444Z"
   },
   {
     "accountId": "69b798e0-fab4-42a6-bb13-d67871c5ecf0",
     "username": "LDASKYNETIA_9",
-    "keyHash": "cb2c354ecc5318341b84c78edcf6a24ee60ef8aa7fabc89295507f28e4436218",
+    "keyHash": "17b0e125dcdbfb5ca0d8a643e28c85b3523dd147e838287d44f9493cb6585f55",
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 59.06,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
     "createdAt": "2026-11-20T01:57:02.244Z",
     "updatedAt": "2026-11-20T01:57:11.444Z"
   },
   {
     "accountId": "fda6c595-e471-4412-ad68-8f89a11ee6a4",
     "username": "LDASKYNETIA_10",
-    "keyHash": "5e3ee0fb8c51eed1da6f99b0d5714d5e02e6721a76a9fb7d37aaa7a400d23a75",
+    "keyHash": "ee215254e3cebae80160f29be88c4b81caf653e148dcb95244ad203b5ab12365",
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 0,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
     "createdAt": "2026-11-20T01:57:11.444Z",
     "updatedAt": "2026-11-20T01:57:11.444Z"
   }
