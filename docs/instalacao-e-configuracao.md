@@ -65,6 +65,24 @@ No terminal, a inicialização exibe um resumo em colunas com porta, papel do se
 
 ---
 
+### 2.4 Preparar o banco PostgreSQL
+
+O conector PostgreSQL do projeto usa o banco `market-simulation-server`. Crie o banco e depois as tabelas usando os arquivos [`sql/postgres-create-database.sql`](../sql/postgres-create-database.sql) e [`sql/postgres-init.sql`](../sql/postgres-init.sql), respectivamente.
+
+No pgAdmin/Query Tool:
+
+1. Conecte ao banco administrativo `postgres` e execute `postgres-create-database.sql`.
+2. Conecte-se ao novo banco `market-simulation-server` e execute `postgres-init.sql`.
+
+Pelo terminal, os comandos equivalentes são:
+
+```bash
+psql -d postgres -v ON_ERROR_STOP=1 -f sql/postgres-create-database.sql
+psql -d market-simulation-server -v ON_ERROR_STOP=1 -f sql/postgres-init.sql
+```
+
+O usuário PostgreSQL precisa ter permissão para criar o banco. Execute o script de criação do banco apenas uma vez; o script das tabelas pode ser executado novamente. Os scripts não importam os registros dos arquivos JSON em `data/`; faça backup dos dados e trate qualquer migração separadamente.
+
 ## 3. Execução com Docker e Docker Compose
 
 O projeto já possui configuração pronta para execução conteinerizada.
