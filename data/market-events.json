@@ -1,5 +1,23 @@
 [
   {
+    "eventId": "f9f348ad-b7fe-47e7-a97a-a1cc24d56860",
+    "assetId": "SIM",
+    "category": "Emprego",
+    "title": "Emprego cresce acima do esperado",
+    "description": "A criação de empregos reforça a confiança dos investidores.",
+    "impactPercent": 0.4055,
+    "occurredAt": "2027-01-02T17:45:20.667Z"
+  },
+  {
+    "eventId": "6053fd96-dad2-4f4a-afab-a01738fded51",
+    "assetId": "SIM",
+    "category": "Política",
+    "title": "Acordo político",
+    "description": "Avanço em negociações reduz a incerteza.",
+    "impactPercent": 0.328,
+    "occurredAt": "2027-01-02T17:44:18.235Z"
+  },
+  {
     "eventId": "78ed1d5b-8c95-4788-97f2-9692301d1052",
     "assetId": "SIM",
     "category": "Política",
