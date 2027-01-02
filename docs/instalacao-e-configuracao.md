@@ -125,6 +125,7 @@ Crie um arquivo `.env` na raiz do projeto (use `env.example` como modelo) para p
 
 | Variável | Tipo | Padrão | Descrição |
 | --- | --- | --- | --- |
+| `MARKET_DATABASE_DRIVER` | String | `postgres` | Repositório do conector: `postgres` ou `mongo`. Se omitido ou vazio, usa PostgreSQL; qualquer outro valor encerra a inicialização com erro. |
 | `MARKET_PORT` | Inteiro | `3001` | Porta TCP na qual o servidor HTTP receberá conexões. |
 | `MARKET_SIMULATION_SERVER_PORT` | Inteiro | *(alternativa; usada somente se `MARKET_PORT` estiver ausente)* | Nome compatível com versões anteriores para configurar a porta HTTP. |
 | `DISCORD_LOGS_WEBHOOK_URL` | URL | *(desabilitado)* | Webhook opcional que recebe o host, o sistema operacional e os dados de inicialização, incluindo a resposta de `https://ifconfig.me/all`. |
