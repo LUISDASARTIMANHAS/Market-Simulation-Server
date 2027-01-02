@@ -113,6 +113,8 @@ export class JsonStateStore {
             .map((position) => [
               position.assetId,
               new DomainPortfolio({
+                accountId: acc.accountId,
+                assetId: position.assetId,
                 quantity: position.quantity,
                 averagePrice: position.averagePrice,
                 realizedProfit: position.realizedProfit || 0,

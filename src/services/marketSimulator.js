@@ -1283,6 +1283,8 @@ class MarketSimulator {
           positionsByAsset: {
             ...account.positionsByAsset,
             [requestedAssetId]: new DomainPortfolio({
+              accountId: account.accountId,
+              assetId: requestedAssetId,
               quantity: existing.quantity,
               averagePrice: existing.averagePrice,
               realizedProfit: existing.realizedProfit,

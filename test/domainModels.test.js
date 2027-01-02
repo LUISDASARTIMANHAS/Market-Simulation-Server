@@ -21,6 +21,8 @@ import {
   normalizeMarketAccounts,
   normalizeMarketHistory,
 } from '../src/services/marketStateService.js';
+import { MarketSimulator } from '../src/services/marketSimulator.js';
+import { JsonStateStore } from '../src/services/stateStore.js';
 
 test('repository restores persisted records as domain entities', async (t) => {
   const dataDir = await mkdtemp(path.join(os.tmpdir(), 'market-domain-models-'));
@@ -54,12 +56,27 @@ test('repository restores persisted records as domain entities', async (t) => {
       instrumentClass: 'SIMULATED',
       referencePrice: 100,
       volatility: 0.01,
+    }, {
+      assetId: 'TEST-A',
+      symbol: 'TEST-A',
+      name: 'Additional simulated asset',
+      currentPrice: 20,
+      market: 'SIMULATED',
+      instrumentClass: 'SIMULATED',
+      referencePrice: 20,
+      volatility: 0.02,
     }],
     portfolios: [{
       accountId: 'account-1',
       assetId: 'SIM',
       quantity: 1,
       positions: [{ positionId: 'position-1', quantity: 1 }],
+    }, {
+      accountId: 'account-1',
+      assetId: 'TEST-A',
+      quantity: 2,
+      averagePrice: 20,
+      positions: [{ positionId: 'position-2', quantity: 2 }],
     }],
     orders: [{
       orderId: 'order-1',
@@ -106,13 +123,20 @@ test('repository restores persisted records as domain entities', async (t) => {
   assert.ok(state.assets[0] instanceof asset);
   assert.equal(state.assets[0].market, 'SIMULATED');
   assert.equal(state.assets[0].referencePrice, 100);
-  assert.ok(state.portfolios[0] instanceof portifolio);
-  assert.ok(state.portfolios[0].positions[0] instanceof position);
+  const simPortfolio = state.portfolios.find((portfolio) => portfolio.assetId === 'SIM');
+  assert.ok(simPortfolio instanceof portifolio);
+  assert.ok(simPortfolio.positions[0] instanceof position);
   assert.ok(state.orders[0] instanceof order);
   assert.ok(state.trades[0] instanceof trade);
   assert.ok(state.marketHistory[0] instanceof history);
   assert.ok(state.marketEvents[0] instanceof event);
   assert.ok(state.marketState instanceof marketState);
+
+  const storedState = await new JsonStateStore(path.join(dataDir, 'market-state.json')).load();
+  const additionalPortfolio = storedState.accounts[0].positionsByAsset['TEST-A'];
+  assert.ok(additionalPortfolio instanceof portifolio);
+  assert.equal(additionalPortfolio.accountId, 'account-1');
+  assert.equal(additionalPortfolio.assetId, 'TEST-A');
 });
 
 test('market services keep normalized state and generated ticks as domain entities', () => {
@@ -186,4 +210,82 @@ test('market services keep normalized state and generated ticks as domain entiti
   assert.ok(tick instanceof history);
   assert.ok(generatedEvent instanceof event);
   assert.equal(generatedEvent.assetId, 'SIM');
+});
+
+test('simulator mutations keep account positions and orders as domain entities', async () => {
+  const simulator = new MarketSimulator({ save: async () => {} });
+  simulator.initialize({
+    marketHistory: [{
+      assetId: 'SIM',
+      sequence: 0,
+      price: 100,
+      updatedAt: new Date().toISOString(),
+    }],
+    accounts: [{
+      accountId: 'account-1',
+      username: 'trader',
+      keyHash: 'a'.repeat(64),
+      balance: 1000,
+      assetBalance: 0,
+      averagePrice: 0,
+      positions: [],
+      positionsByAsset: {},
+      history: [],
+    }],
+  });
+
+  await simulator.placeOrder('account-1', { side: 'BUY', quoteAmount: 100 });
+
+  const accountState = simulator.accounts.get('account-1');
+  assert.ok(accountState instanceof account);
+  assert.ok(accountState.positions[0] instanceof position);
+  assert.ok(accountState.history[0] instanceof order);
+});
+
+test('multi-asset simulator mutations retain complete portfolio domain entities', async (t) => {
+  const dataDir = await mkdtemp(path.join(os.tmpdir(), 'market-domain-trading-'));
+  t.after(async () => rm(dataDir, { recursive: true, force: true }));
+
+  const repository = new MarketRepository(dataDir);
+  await repository.upsertAsset({
+    assetId: 'TEST-A',
+    symbol: 'TEST-A',
+    name: 'Additional simulated asset',
+    dataSource: 'simulated',
+    operationalStatus: 'active',
+    currentPrice: 20,
+  });
+
+  const simulator = new MarketSimulator({ repository, save: async () => {} });
+  simulator.initialize({
+    marketHistory: [{
+      assetId: 'SIM',
+      sequence: 0,
+      price: 100,
+      updatedAt: new Date().toISOString(),
+    }],
+    accounts: [{
+      accountId: 'account-1',
+      username: 'trader',
+      keyHash: 'a'.repeat(64),
+      balance: 1000,
+      assetBalance: 0,
+      averagePrice: 0,
+      positions: [],
+      positionsByAsset: {},
+      history: [],
+    }],
+  });
+
+  await simulator.placeOrder('account-1', {
+    side: 'BUY',
+    assetId: 'TEST-A',
+    quoteAmount: 100,
+  });
+
+  const portfolioState = simulator.accounts.get('account-1').positionsByAsset['TEST-A'];
+  assert.ok(portfolioState instanceof portifolio);
+  assert.equal(portfolioState.accountId, 'account-1');
+  assert.equal(portfolioState.assetId, 'TEST-A');
+  assert.ok(portfolioState.positions[0] instanceof position);
 });
