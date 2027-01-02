@@ -1,5 +1,77 @@
 [
   {
+    "eventId": "6b718a6e-303a-4d25-a71e-e07544cbe070",
+    "assetId": "SIM",
+    "category": "Inflação",
+    "title": "Inflação desacelera",
+    "description": "Alívio inflacionário melhora o apetite por risco.",
+    "impactPercent": 0.6135,
+    "occurredAt": "2027-01-02T16:38:44.867Z"
+  },
+  {
+    "eventId": "fad9337f-e604-4fdb-987b-4d97c0f02a63",
+    "assetId": "SIM",
+    "category": "Tecnologia",
+    "title": "Recuo tecnológico",
+    "description": "Um atraso relevante reduz as perspectivas do mercado.",
+    "impactPercent": -0.4928,
+    "occurredAt": "2027-01-02T16:37:10.848Z"
+  },
+  {
+    "eventId": "1407035e-b95e-4699-ae05-f3b27b391335",
+    "assetId": "SIM",
+    "category": "Guerra",
+    "title": "Acordo de cessar-fogo",
+    "description": "Redução da tensão geopolítica favorece os ativos.",
+    "impactPercent": 1.0494,
+    "occurredAt": "2027-01-02T16:34:02.386Z"
+  },
+  {
+    "eventId": "4ec9969a-8be5-4861-940f-dff39dea3d8f",
+    "assetId": "SIM",
+    "category": "Juros",
+    "title": "Corte de juros",
+    "description": "Juros menores favorecem ativos de risco.",
+    "impactPercent": 0.7114,
+    "occurredAt": "2027-01-02T16:32:13.502Z"
+  },
+  {
+    "eventId": "5abdf6b1-6e4a-46ea-9a53-c84104a0327d",
+    "assetId": "SIM",
+    "category": "Tecnologia",
+    "title": "Recuo tecnológico",
+    "description": "Um atraso relevante reduz as perspectivas do mercado.",
+    "impactPercent": -0.7288,
+    "occurredAt": "2027-01-02T16:31:06.858Z"
+  },
+  {
+    "eventId": "ee3e58cc-9af4-4916-b4de-5d9c67de4e52",
+    "assetId": "SIM",
+    "category": "Política",
+    "title": "Instabilidade política",
+    "description": "Incerteza política aumenta a aversão ao risco.",
+    "impactPercent": -0.5405,
+    "occurredAt": "2027-01-02T16:29:23.837Z"
+  },
+  {
+    "eventId": "2e1e65f9-bd1e-4243-8a87-9cd4fcaff139",
+    "assetId": "SIM",
+    "category": "Inflação",
+    "title": "Inflação desacelera",
+    "description": "Alívio inflacionário melhora o apetite por risco.",
+    "impactPercent": 1.1279,
+    "occurredAt": "2027-01-02T16:28:18.579Z"
+  },
+  {
+    "eventId": "1622a7a7-6a2b-4c62-af5d-19b154281f33",
+    "assetId": "SIM",
+    "category": "Inflação",
+    "title": "Inflação desacelera",
+    "description": "Alívio inflacionário melhora o apetite por risco.",
+    "impactPercent": 1.0315,
+    "occurredAt": "2027-01-02T16:25:56.307Z"
+  },
+  {
     "eventId": "dc5e2771-a6d7-4a1d-960f-d7ddcd3243c6",
     "assetId": "SIM",
     "category": "Juros",

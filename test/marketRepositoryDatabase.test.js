@@ -37,9 +37,16 @@ function createFakeDatabase(driver, initialData = {}) {
 
   for (const name of collectionNames) {
     const repository = {
+      insertManyCalls: [],
+      findFilters: [],
       find: async (filter = {}) => {
         if (repository.failFind) throw new Error(`Injected ${name} read failure.`);
+        repository.findFilters.push(structuredClone(filter));
         return structuredClone(tables[name].filter((record) => matches(record, filter)));
+      },
+      insertMany: async (records) => {
+        repository.insertManyCalls.push(records.length);
+        tables[name].push(...structuredClone(records));
       },
       deleteMany: async (filter = {}) => {
         tables[name] = tables[name].filter((record) => !matches(record, filter));
@@ -121,6 +128,7 @@ for (const driver of ['postgres', 'mongo']) {
         ],
       );
       assert.equal(tables.account.length, 2);
+      assert.deepEqual(database.account.insertManyCalls, [1]);
 
       tables.account[0].username = 'updated-in-database';
       const updatedRead = await repository.getAccounts();
@@ -158,6 +166,8 @@ for (const driver of ['postgres', 'mongo']) {
       });
       const repository = new MarketRepository(dataDir);
       repository.configureDatabase(database, driver);
+      await repository.getMarketHistory('SIM', Infinity);
+      database.marketHistory.findFilters.length = 0;
 
       await repository.saveAssetMarketHistory('SIM', [
         { sequence: 2, price: 101, updatedAt: '2026-01-02T00:00:00.000Z' },
@@ -170,6 +180,32 @@ for (const driver of ['postgres', 'mongo']) {
           { assetId: 'SIM', sequence: 2 },
         ],
       );
+      assert.deepEqual(database.marketHistory.findFilters, [{ assetId: 'SIM' }]);
+    });
+  });
+
+  test(`${driver} updates an asset price without scanning the full asset table`, async () => {
+    await withTemporaryRepository(async (dataDir) => {
+      const { database, tables } = createFakeDatabase(driver, {
+        asset: [{
+          assetId: 'SIM',
+          symbol: 'SIM',
+          currentPrice: 100,
+          createdAt: '2026-01-01T00:00:00.000Z',
+          updatedAt: '2026-01-01T00:00:00.000Z',
+        }],
+      });
+      const repository = new MarketRepository(dataDir);
+      repository.configureDatabase(database, driver);
+      await repository.getAssets();
+      database.asset.findFilters.length = 0;
+
+      await repository.updateAssetPrice('SIM', 123, '2026-01-02T00:00:00.000Z');
+
+      assert.deepEqual(database.asset.findFilters, [{ assetId: 'SIM' }]);
+      assert.equal(tables.asset[0].currentPrice, 123);
+      const cache = JSON.parse(await readFile(path.join(dataDir, 'assets.json'), 'utf8'));
+      assert.equal(cache[0].currentPrice, 123);
     });
   });
 
@@ -206,6 +242,24 @@ for (const driver of ['postgres', 'mongo']) {
           { assetId: 'SIM', sequence: 2 },
         ],
       );
+    });
+  });
+
+  test(`${driver} imports large caches in bounded insert batches`, async () => {
+    await withTemporaryRepository(async (dataDir) => {
+      const cachedAccounts = Array.from({ length: 1201 }, (_, index) =>
+        accountRecord(`bulk-${index}`, `bulk-user-${index}`)
+      );
+      await writeFile(path.join(dataDir, 'accounts.json'), JSON.stringify(cachedAccounts));
+      const { database, tables } = createFakeDatabase(driver);
+      const repository = new MarketRepository(dataDir);
+      repository.configureDatabase(database, driver);
+
+      const importedAccounts = await repository.getAccounts();
+
+      assert.equal(importedAccounts.length, 1201);
+      assert.equal(tables.account.length, 1201);
+      assert.deepEqual(database.account.insertManyCalls, [500, 500, 201]);
     });
   });
 }
@@ -280,4 +334,52 @@ test('MARKET_DATA_DIR selects the JSON cache directory independently of the lega
     if (previousDataDir === undefined) delete process.env.MARKET_DATA_DIR;
     else process.env.MARKET_DATA_DIR = previousDataDir;
   }
+});
+
+test('state snapshots preserve imported orders instead of rebuilding them from trades', async () => {
+  await withTemporaryRepository(async (dataDir) => {
+    const updatedAt = '2026-01-01T00:00:00.000Z';
+    const account = accountRecord('account-1', 'user-1');
+    const existingOrder = {
+      orderId: 'order-1',
+      accountId: account.accountId,
+      assetId: 'SIM',
+      side: 'SELL',
+      quantity: 1,
+      price: 10,
+      limitPrice: null,
+      total: 10,
+      impactPercent: 0,
+      status: 'CANCELLED',
+      createdAt: updatedAt,
+      updatedAt,
+    };
+    const { database, tables } = createFakeDatabase('postgres', {
+      account: [account],
+      asset: [{ assetId: 'SIM', symbol: 'SIM', currentPrice: 100, createdAt: updatedAt, updatedAt }],
+      order: [existingOrder],
+    });
+    const store = new JsonStateStore(path.join(dataDir, 'market-state.json'));
+    store.repository.configureDatabase(database, 'postgres');
+    store.state = {
+      accounts: [{
+        ...account,
+        assetBalance: 0,
+        averagePrice: 0,
+        positions: [],
+        positionsByAsset: {},
+        history: [],
+      }],
+      marketHistory: [{ sequence: 1, price: 100, updatedAt }],
+      recentTrades: [],
+      totalVolume: 0,
+      buyVolume: 0,
+      sellVolume: 0,
+    };
+
+    await store.save({});
+
+    assert.equal(tables.order.length, 1);
+    assert.equal(tables.order[0].status, 'CANCELLED');
+  });
 });

@@ -339,20 +339,32 @@ export class JsonStateStore {
       Date.parse(b.createdAt) - Date.parse(a.createdAt)
     );
 
-    const ordersData = tradesData.map((t) => new DomainOrder({
-      orderId: t.orderId,
-      accountId: t.accountId,
-      assetId: t.assetId,
-      side: t.side,
-      quantity: t.quantity,
-      price: t.price,
-      limitPrice: null,
-      total: t.total,
-      impactPercent: t.impactPercent,
-      status: 'FILLED',
-      createdAt: t.createdAt,
-      updatedAt: t.createdAt,
-    }));
+    const ordersMap = new Map(
+      (await this.repository.getOrders())
+        .filter((order) => activeAccountIds.has(order.accountId))
+        .map((order) => [order.orderId, order]),
+    );
+    for (const trade of tradesData) {
+      if (!ordersMap.has(trade.orderId)) {
+        ordersMap.set(trade.orderId, new DomainOrder({
+          orderId: trade.orderId,
+          accountId: trade.accountId,
+          assetId: trade.assetId,
+          side: trade.side,
+          quantity: trade.quantity,
+          price: trade.price,
+          limitPrice: null,
+          total: trade.total,
+          impactPercent: trade.impactPercent,
+          status: 'FILLED',
+          createdAt: trade.createdAt,
+          updatedAt: trade.createdAt,
+        }));
+      }
+    }
+    const ordersData = [...ordersMap.values()].sort((left, right) =>
+      Date.parse(right.createdAt) - Date.parse(left.createdAt)
+    );
 
     // 5. Prepara market-history.json
     const marketHistoryData = history.map((tick) => new MarketHistory({

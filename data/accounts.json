@@ -13,71 +13,8 @@
       "SIM"
     ],
     "createdAt": "2026-10-08T02:26:18.999Z",
-    "updatedAt": "2026-10-08T12:32:57.987Z"
-  },
-  {
-    "accountId": "3ddb7b99-64e7-40c3-b6bd-2c68eccc8c31",
-    "username": "LDASKYNETIA",
-    "keyHash": "47e2c7c398e90f49c4cb300a75b2f450f51c53ddeac87c3e16fd1884b6a422cf",
-    "isAdmin": false,
-    "isSystemAdmin": false,
-    "balance": 0,
-    "watchedAssetIds": [
-      "SIM"
-    ],
-    "favoriteAssetIds": [
-      "SIM"
-    ],
-    "createdAt": "2026-10-08T02:57:13.787Z",
-    "updatedAt": "2026-10-08T12:42:24.315Z"
-  },
-  {
-    "accountId": "b7fb415a-6524-446b-b0de-7deeb03149b6",
-    "username": "red",
-    "keyHash": "97ef048bfc10f8a64786987e42629a525bec4a87df0301261ce1778752c8d959",
-    "isAdmin": false,
-    "isSystemAdmin": false,
-    "balance": 900,
-    "watchedAssetIds": [
-      "SIM"
-    ],
-    "favoriteAssetIds": [
-      "SIM"
-    ],
-    "createdAt": "2026-10-08T12:44:45.382Z",
-    "updatedAt": "2026-10-08T12:45:17.983Z"
-  },
-  {
-    "accountId": "e0c2bd18-9e98-41ee-8513-a263a491f41e",
-    "username": "system_admin",
-    "keyHash": "bb755434af4581b785fd999bac06cc19f763172596c3198adef9773fddc2feda",
-    "isAdmin": true,
-    "isSystemAdmin": true,
-    "balance": 1000,
-    "watchedAssetIds": [
-      "SIM"
-    ],
-    "favoriteAssetIds": [
-      "SIM"
-    ],
-    "createdAt": "2026-10-09T02:16:01.775Z",
-    "updatedAt": "2026-10-09T02:16:01.776Z"
-  },
-  {
-    "accountId": "d207e449-cec9-4828-939f-2ea267e5cb86",
-    "username": "PENTIUMSERVER",
-    "keyHash": "ce6f17568b39b34544b35ea80b2c99a391cc095e950fe69401c5f1db84781341",
-    "isAdmin": true,
-    "isSystemAdmin": false,
-    "balance": 1000,
-    "watchedAssetIds": [
-      "SIM"
-    ],
-    "favoriteAssetIds": [
-      "SIM"
-    ],
-    "createdAt": "2026-10-15T16:53:10.775Z",
-    "updatedAt": "2026-10-15T16:54:00.585Z"
+    "updatedAt": "2026-10-08T12:32:57.987Z",
+    "ativo": true
   },
   {
     "accountId": "95344d2a-ec64-4c09-86b3-734498cf06b6",
@@ -93,7 +30,8 @@
       "SIM"
     ],
     "createdAt": "2026-10-20T19:15:14.450Z",
-    "updatedAt": "2026-10-20T19:15:49.374Z"
+    "updatedAt": "2026-10-20T19:15:49.374Z",
+    "ativo": true
   },
   {
     "accountId": "e8f67bc9-0913-4c42-aa60-8d5c2c52d3cb",
@@ -109,7 +47,8 @@
       "SIM"
     ],
     "createdAt": "2026-11-20T01:55:48.578Z",
-    "updatedAt": "2026-11-20T01:57:11.444Z"
+    "updatedAt": "2026-11-20T01:57:11.444Z",
+    "ativo": true
   },
   {
     "accountId": "06be2985-19d4-48cc-8cb7-524c8ec1df51",
@@ -125,7 +64,8 @@
       "SIM"
     ],
     "createdAt": "2026-11-20T01:55:57.738Z",
-    "updatedAt": "2026-11-20T01:57:11.444Z"
+    "updatedAt": "2026-11-20T01:57:11.444Z",
+    "ativo": true
   },
   {
     "accountId": "2a863698-c68c-4ec4-b615-b90be89628a2",
@@ -141,7 +81,8 @@
       "SIM"
     ],
     "createdAt": "2026-11-20T01:56:06.944Z",
-    "updatedAt": "2026-11-20T01:57:11.444Z"
+    "updatedAt": "2026-11-20T01:57:11.444Z",
+    "ativo": true
   },
   {
     "accountId": "b1847fa0-1361-4737-95ad-e165aade13b0",
@@ -157,7 +98,8 @@
       "SIM"
     ],
     "createdAt": "2026-11-20T01:56:16.098Z",
-    "updatedAt": "2026-11-20T01:57:11.444Z"
+    "updatedAt": "2026-11-20T01:57:11.444Z",
+    "ativo": true
   },
   {
     "accountId": "c68555a8-030c-4b1b-8a27-2afb5a6b4543",
@@ -173,7 +115,8 @@
       "SIM"
     ],
     "createdAt": "2026-11-20T01:56:25.351Z",
-    "updatedAt": "2026-11-20T01:57:11.444Z"
+    "updatedAt": "2026-11-20T01:57:11.444Z",
+    "ativo": true
   },
   {
     "accountId": "b2831901-2d78-4772-89fe-0a1e932609a1",
@@ -189,7 +132,8 @@
       "SIM"
     ],
     "createdAt": "2026-11-20T01:56:34.765Z",
-    "updatedAt": "2026-11-20T01:57:11.444Z"
+    "updatedAt": "2026-11-20T01:57:11.444Z",
+    "ativo": true
   },
   {
     "accountId": "c1ff0cd6-85a1-4fbb-a503-9a990f028e1d",
@@ -205,7 +149,76 @@
       "SIM"
     ],
     "createdAt": "2026-11-20T01:56:43.920Z",
-    "updatedAt": "2026-11-20T01:57:11.444Z"
+    "updatedAt": "2026-11-20T01:57:11.444Z",
+    "ativo": true
+  },
+  {
+    "accountId": "3ddb7b99-64e7-40c3-b6bd-2c68eccc8c31",
+    "username": "LDASKYNETIA",
+    "keyHash": "47e2c7c398e90f49c4cb300a75b2f450f51c53ddeac87c3e16fd1884b6a422cf",
+    "isAdmin": false,
+    "isSystemAdmin": false,
+    "balance": 0,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
+    "createdAt": "2026-10-08T02:57:13.787Z",
+    "updatedAt": "2026-10-08T12:42:24.315Z",
+    "ativo": true
+  },
+  {
+    "accountId": "b7fb415a-6524-446b-b0de-7deeb03149b6",
+    "username": "red",
+    "keyHash": "97ef048bfc10f8a64786987e42629a525bec4a87df0301261ce1778752c8d959",
+    "isAdmin": false,
+    "isSystemAdmin": false,
+    "balance": 900,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
+    "createdAt": "2026-10-08T12:44:45.382Z",
+    "updatedAt": "2026-10-08T12:45:17.983Z",
+    "ativo": true
+  },
+  {
+    "accountId": "e0c2bd18-9e98-41ee-8513-a263a491f41e",
+    "username": "system_admin",
+    "keyHash": "bb755434af4581b785fd999bac06cc19f763172596c3198adef9773fddc2feda",
+    "isAdmin": true,
+    "isSystemAdmin": true,
+    "balance": 1000,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
+    "createdAt": "2026-10-09T02:16:01.775Z",
+    "updatedAt": "2026-10-09T02:16:01.776Z",
+    "ativo": true
+  },
+  {
+    "accountId": "d207e449-cec9-4828-939f-2ea267e5cb86",
+    "username": "PENTIUMSERVER",
+    "keyHash": "ce6f17568b39b34544b35ea80b2c99a391cc095e950fe69401c5f1db84781341",
+    "isAdmin": true,
+    "isSystemAdmin": false,
+    "balance": 1000,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
+    "createdAt": "2026-10-15T16:53:10.775Z",
+    "updatedAt": "2026-10-15T16:54:00.585Z",
+    "ativo": true
   },
   {
     "accountId": "cad37905-2a2c-4ee3-98e2-419fb4dd7a40",
@@ -221,7 +234,8 @@
       "SIM"
     ],
     "createdAt": "2026-11-20T01:56:53.085Z",
-    "updatedAt": "2026-11-20T01:57:11.444Z"
+    "updatedAt": "2026-11-20T01:57:11.444Z",
+    "ativo": true
   },
   {
     "accountId": "69b798e0-fab4-42a6-bb13-d67871c5ecf0",
@@ -237,7 +251,8 @@
       "SIM"
     ],
     "createdAt": "2026-11-20T01:57:02.244Z",
-    "updatedAt": "2026-11-20T01:57:11.444Z"
+    "updatedAt": "2026-11-20T01:57:11.444Z",
+    "ativo": true
   },
   {
     "accountId": "fda6c595-e471-4412-ad68-8f89a11ee6a4",
@@ -253,6 +268,7 @@
       "SIM"
     ],
     "createdAt": "2026-11-20T01:57:11.444Z",
-    "updatedAt": "2026-11-20T01:57:11.444Z"
+    "updatedAt": "2026-11-20T01:57:11.444Z",
+    "ativo": true
   }
 ]

@@ -1,20 +1,20 @@
 {
   "assetId": "SIM",
-  "currentPrice": 15.33,
-  "sequence": 47,
+  "currentPrice": 96.17,
+  "sequence": 8272,
   "totalVolume": 22764160.06,
   "buyVolume": 11364327.16,
   "sellVolume": 11399832.9,
   "latestMarketEvent": {
-    "eventId": "dc5e2771-a6d7-4a1d-960f-d7ddcd3243c6",
+    "eventId": "6b718a6e-303a-4d25-a71e-e07544cbe070",
     "assetId": "SIM",
-    "category": "Juros",
-    "title": "Alta inesperada de juros",
-    "description": "Juros maiores pressionam os ativos de risco.",
-    "impactPercent": 10.0861,
-    "occurredAt": "2026-12-26T02:03:58.569Z"
+    "category": "Inflação",
+    "title": "Inflação desacelera",
+    "description": "Alívio inflacionário melhora o apetite por risco.",
+    "impactPercent": 0.6135,
+    "occurredAt": "2027-01-02T16:38:44.867Z"
   },
-  "nextMarketEventAt": "2026-12-26T02:05:20.490Z",
+  "nextMarketEventAt": "2027-01-02T16:40:32.698Z",
   "syncRevision": 7219,
-  "updatedAt": "2026-12-26T02:03:58.569Z"
+  "updatedAt": "2027-01-02T16:38:44.867Z"
 }
