@@ -270,5 +270,73 @@
     "createdAt": "2026-11-20T01:56:06.944Z",
     "updatedAt": "2026-11-20T01:57:11.444Z",
     "ativo": true
+  },
+  {
+    "accountId": "6f1e31e1-e890-4af7-93ad-3e77ebff7248",
+    "username": "trader_1798910015790",
+    "keyHash": "97005b329dfe639bda504a2e1f82a4a76f0b7d36428d7719965a20b2f4ffbf05",
+    "isAdmin": false,
+    "isSystemAdmin": false,
+    "balance": 925.9,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
+    "createdAt": "2027-01-02T17:13:36.027Z",
+    "updatedAt": "2027-01-02T17:13:36.027Z",
+    "ativo": true
+  },
+  {
+    "accountId": "16f287a7-242f-4b7c-bf58-7bd458fe232a",
+    "username": "adm_1798910051305",
+    "keyHash": "40ea8d220188eda4778ab3cadd1837468890a7ad88209fbc46acf3c920187061",
+    "isAdmin": true,
+    "isSystemAdmin": false,
+    "balance": 1000,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
+    "createdAt": "2027-01-02T17:14:11.306Z",
+    "updatedAt": "2027-01-02T17:14:11.306Z",
+    "ativo": true
+  },
+  {
+    "accountId": "c31110e6-507d-475c-814d-07a9592ea808",
+    "username": "usr_1798910052355",
+    "keyHash": "c7ba7554030d1692335b0908ec3d3a32f60aaac5311972fd16badb1a72565742",
+    "isAdmin": false,
+    "isSystemAdmin": false,
+    "balance": 1000,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
+    "createdAt": "2027-01-02T17:14:12.355Z",
+    "updatedAt": "2027-01-02T17:14:12.355Z",
+    "ativo": true
+  },
+  {
+    "accountId": "2c9043bc-e2ef-45f1-8225-a52fd96f20f4",
+    "username": "trader_1798910240687",
+    "keyHash": "8c75575e94e7d221210fb1c04d6f4b1b09bcc680d36c94df3bf5d5d3da701966",
+    "isAdmin": false,
+    "isSystemAdmin": false,
+    "balance": 925.9,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
+    "createdAt": "2027-01-02T17:17:21.746Z",
+    "updatedAt": "2027-01-02T17:17:21.746Z",
+    "ativo": true
   }
 ]

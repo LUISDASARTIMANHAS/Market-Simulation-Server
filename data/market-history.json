@@ -3570,306 +3570,6 @@
     "updatedAt": "2027-01-02T17:07:02.759Z"
   },
   {
-    "assetId": "SIM",
-    "sequence": 20,
-    "price": 12.85,
-    "updatedAt": "2026-12-26T01:59:24.531Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 21,
-    "price": 12.79,
-    "updatedAt": "2026-12-26T01:59:26.540Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 22,
-    "price": 12.77,
-    "updatedAt": "2026-12-26T01:59:28.548Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 23,
-    "price": 12.88,
-    "updatedAt": "2026-12-26T02:00:03.873Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 24,
-    "price": 12.85,
-    "updatedAt": "2026-12-26T02:00:05.228Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 25,
-    "price": 12.77,
-    "updatedAt": "2026-12-26T02:00:07.232Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 26,
-    "price": 12.66,
-    "updatedAt": "2026-12-26T02:00:09.233Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 27,
-    "price": 12.56,
-    "updatedAt": "2026-12-26T02:00:11.240Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 28,
-    "price": 12.61,
-    "updatedAt": "2026-12-26T02:01:14.968Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 29,
-    "price": 12.54,
-    "updatedAt": "2026-12-26T02:01:16.973Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 30,
-    "price": 12.43,
-    "updatedAt": "2026-12-26T02:01:18.983Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 31,
-    "price": 12.34,
-    "updatedAt": "2026-12-26T02:01:20.987Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 32,
-    "price": 12.31,
-    "updatedAt": "2026-12-26T02:01:23.001Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 33,
-    "price": 12.22,
-    "updatedAt": "2026-12-26T02:01:25.003Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 34,
-    "price": 12.33,
-    "updatedAt": "2026-12-26T02:01:43.809Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 35,
-    "price": 12.43,
-    "updatedAt": "2026-12-26T02:01:45.819Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 36,
-    "price": 12.39,
-    "updatedAt": "2026-12-26T02:01:47.841Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 37,
-    "price": 12.38,
-    "updatedAt": "2026-12-26T02:01:49.850Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 38,
-    "price": 12.47,
-    "updatedAt": "2026-12-26T02:01:51.863Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 39,
-    "price": 12.41,
-    "updatedAt": "2026-12-26T02:01:53.866Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 40,
-    "price": 12.37,
-    "updatedAt": "2026-12-26T02:01:55.873Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 41,
-    "price": 12.45,
-    "updatedAt": "2026-12-26T02:01:57.891Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 42,
-    "price": 12.48,
-    "updatedAt": "2026-12-26T02:01:59.894Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 43,
-    "price": 12.56,
-    "updatedAt": "2026-12-26T02:02:01.905Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 44,
-    "price": 12.53,
-    "updatedAt": "2026-12-26T02:02:03.916Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 45,
-    "price": 12.6,
-    "updatedAt": "2026-12-26T02:02:05.933Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 46,
-    "price": 13.93,
-    "updatedAt": "2026-12-26T02:02:24.749Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 47,
-    "price": 15.33,
-    "updatedAt": "2026-12-26T02:03:58.569Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8263,
-    "price": 93.91,
-    "updatedAt": "2026-11-20T12:44:20.006Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8264,
-    "price": 93.55,
-    "updatedAt": "2026-11-20T12:46:06.049Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8265,
-    "price": 94.52,
-    "updatedAt": "2027-01-02T16:25:56.307Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8266,
-    "price": 95.59,
-    "updatedAt": "2027-01-02T16:28:18.579Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8267,
-    "price": 95.07,
-    "updatedAt": "2027-01-02T16:29:23.837Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8268,
-    "price": 94.38,
-    "updatedAt": "2027-01-02T16:31:06.858Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8269,
-    "price": 95.05,
-    "updatedAt": "2027-01-02T16:32:13.502Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8270,
-    "price": 96.05,
-    "updatedAt": "2027-01-02T16:34:02.386Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8271,
-    "price": 95.58,
-    "updatedAt": "2027-01-02T16:37:10.848Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8272,
-    "price": 96.17,
-    "updatedAt": "2027-01-02T16:38:44.867Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8273,
-    "price": 95.86,
-    "updatedAt": "2027-01-02T16:40:36.055Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8274,
-    "price": 95.51,
-    "updatedAt": "2027-01-02T16:41:57.847Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8275,
-    "price": 94.89,
-    "updatedAt": "2027-01-02T16:43:16.875Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8276,
-    "price": 95.91,
-    "updatedAt": "2027-01-02T16:44:38.398Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8277,
-    "price": 97.03,
-    "updatedAt": "2027-01-02T16:56:48.024Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8278,
-    "price": 96.76,
-    "updatedAt": "2027-01-02T16:58:28.096Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8279,
-    "price": 97.43,
-    "updatedAt": "2027-01-02T16:59:54.340Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8280,
-    "price": 98.26,
-    "updatedAt": "2027-01-02T17:01:35.693Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8281,
-    "price": 98.75,
-    "updatedAt": "2027-01-02T17:02:45.611Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8282,
-    "price": 99.68,
-    "updatedAt": "2027-01-02T17:03:47.604Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8283,
-    "price": 99.31,
-    "updatedAt": "2027-01-02T17:04:49.642Z"
-  },
-  {
-    "assetId": "SIM",
-    "sequence": 8284,
-    "price": 99.69,
-    "updatedAt": "2027-01-02T17:06:33.782Z"
-  },
-  {
     "assetId": "KNRI11",
     "sequence": 21,
     "price": 144.77,
@@ -5668,5 +5368,305 @@
     "sequence": 76,
     "price": 221.62,
     "updatedAt": "2027-01-02T17:07:10.790Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 24,
+    "price": 12.85,
+    "updatedAt": "2026-12-26T02:00:05.228Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 25,
+    "price": 12.77,
+    "updatedAt": "2026-12-26T02:00:07.232Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 26,
+    "price": 12.66,
+    "updatedAt": "2026-12-26T02:00:09.233Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 27,
+    "price": 12.56,
+    "updatedAt": "2026-12-26T02:00:11.240Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 28,
+    "price": 12.61,
+    "updatedAt": "2026-12-26T02:01:14.968Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 29,
+    "price": 12.54,
+    "updatedAt": "2026-12-26T02:01:16.973Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 30,
+    "price": 12.43,
+    "updatedAt": "2026-12-26T02:01:18.983Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 31,
+    "price": 12.34,
+    "updatedAt": "2026-12-26T02:01:20.987Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 32,
+    "price": 12.31,
+    "updatedAt": "2026-12-26T02:01:23.001Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 33,
+    "price": 12.22,
+    "updatedAt": "2026-12-26T02:01:25.003Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 34,
+    "price": 12.33,
+    "updatedAt": "2026-12-26T02:01:43.809Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 35,
+    "price": 12.43,
+    "updatedAt": "2026-12-26T02:01:45.819Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 36,
+    "price": 12.39,
+    "updatedAt": "2026-12-26T02:01:47.841Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 37,
+    "price": 12.38,
+    "updatedAt": "2026-12-26T02:01:49.850Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 38,
+    "price": 12.47,
+    "updatedAt": "2026-12-26T02:01:51.863Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 39,
+    "price": 12.41,
+    "updatedAt": "2026-12-26T02:01:53.866Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 40,
+    "price": 12.37,
+    "updatedAt": "2026-12-26T02:01:55.873Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 41,
+    "price": 12.45,
+    "updatedAt": "2026-12-26T02:01:57.891Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 42,
+    "price": 12.48,
+    "updatedAt": "2026-12-26T02:01:59.894Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 43,
+    "price": 12.56,
+    "updatedAt": "2026-12-26T02:02:01.905Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 44,
+    "price": 12.53,
+    "updatedAt": "2026-12-26T02:02:03.916Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 45,
+    "price": 12.6,
+    "updatedAt": "2026-12-26T02:02:05.933Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 46,
+    "price": 13.93,
+    "updatedAt": "2026-12-26T02:02:24.749Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 47,
+    "price": 15.33,
+    "updatedAt": "2026-12-26T02:03:58.569Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8263,
+    "price": 93.91,
+    "updatedAt": "2026-11-20T12:44:20.006Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8264,
+    "price": 93.55,
+    "updatedAt": "2026-11-20T12:46:06.049Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8265,
+    "price": 94.52,
+    "updatedAt": "2027-01-02T16:25:56.307Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8266,
+    "price": 95.59,
+    "updatedAt": "2027-01-02T16:28:18.579Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8267,
+    "price": 95.07,
+    "updatedAt": "2027-01-02T16:29:23.837Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8268,
+    "price": 94.38,
+    "updatedAt": "2027-01-02T16:31:06.858Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8269,
+    "price": 95.05,
+    "updatedAt": "2027-01-02T16:32:13.502Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8270,
+    "price": 96.05,
+    "updatedAt": "2027-01-02T16:34:02.386Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8271,
+    "price": 95.58,
+    "updatedAt": "2027-01-02T16:37:10.848Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8272,
+    "price": 96.17,
+    "updatedAt": "2027-01-02T16:38:44.867Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8273,
+    "price": 95.86,
+    "updatedAt": "2027-01-02T16:40:36.055Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8274,
+    "price": 95.51,
+    "updatedAt": "2027-01-02T16:41:57.847Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8275,
+    "price": 94.89,
+    "updatedAt": "2027-01-02T16:43:16.875Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8276,
+    "price": 95.91,
+    "updatedAt": "2027-01-02T16:44:38.398Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8277,
+    "price": 97.03,
+    "updatedAt": "2027-01-02T16:56:48.024Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8278,
+    "price": 96.76,
+    "updatedAt": "2027-01-02T16:58:28.096Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8279,
+    "price": 97.43,
+    "updatedAt": "2027-01-02T16:59:54.340Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8280,
+    "price": 98.26,
+    "updatedAt": "2027-01-02T17:01:35.693Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8281,
+    "price": 98.75,
+    "updatedAt": "2027-01-02T17:02:45.611Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8282,
+    "price": 99.68,
+    "updatedAt": "2027-01-02T17:03:47.604Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8283,
+    "price": 99.31,
+    "updatedAt": "2027-01-02T17:04:49.642Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8284,
+    "price": 99.69,
+    "updatedAt": "2027-01-02T17:06:33.782Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8285,
+    "price": 100.89,
+    "updatedAt": "2027-01-02T17:13:37.322Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8286,
+    "price": 100.28,
+    "updatedAt": "2027-01-02T17:13:39.107Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8287,
+    "price": 101.48,
+    "updatedAt": "2027-01-02T17:17:25.138Z"
+  },
+  {
+    "assetId": "SIM",
+    "sequence": 8288,
+    "price": 100.86,
+    "updatedAt": "2027-01-02T17:17:26.893Z"
   }
 ]
