@@ -161,7 +161,7 @@ function renderPositions(account) {
 
   if (elements.positionsCount) elements.positionsCount.textContent = pagination.total;
   if (elements.positionsPage) {
-    const first = pagination.total === 0 ? 0 : pagination.offset + 1;
+    const first = filteredLots.length === 0 ? 0 : pagination.offset + 1;
     const last = Math.min(pagination.offset + filteredLots.length, pagination.total);
     elements.positionsPage.textContent = `${first}-${last} de ${pagination.total}`;
   }

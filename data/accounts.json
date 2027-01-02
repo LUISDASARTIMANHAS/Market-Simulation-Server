@@ -6,11 +6,6 @@
     "isAdmin": true,
     "isSystemAdmin": false,
     "balance": 444.3,
-    "assetBalance": null,
-    "averagePrice": null,
-    "positions": null,
-    "positionsByAsset": null,
-    "history": null,
     "watchedAssetIds": [
       "SIM"
     ],
@@ -28,11 +23,6 @@
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 4801.64,
-    "assetBalance": null,
-    "averagePrice": null,
-    "positions": null,
-    "positionsByAsset": null,
-    "history": null,
     "watchedAssetIds": [
       "SIM"
     ],
@@ -50,11 +40,6 @@
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 9507.17,
-    "assetBalance": null,
-    "averagePrice": null,
-    "positions": null,
-    "positionsByAsset": null,
-    "history": null,
     "watchedAssetIds": [
       "SIM"
     ],
@@ -72,11 +57,6 @@
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 3157.31,
-    "assetBalance": null,
-    "averagePrice": null,
-    "positions": null,
-    "positionsByAsset": null,
-    "history": null,
     "watchedAssetIds": [
       "SIM"
     ],
@@ -94,11 +74,6 @@
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 1105.88,
-    "assetBalance": null,
-    "averagePrice": null,
-    "positions": null,
-    "positionsByAsset": null,
-    "history": null,
     "watchedAssetIds": [
       "SIM"
     ],
@@ -116,11 +91,6 @@
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 0,
-    "assetBalance": null,
-    "averagePrice": null,
-    "positions": null,
-    "positionsByAsset": null,
-    "history": null,
     "watchedAssetIds": [
       "SIM"
     ],
@@ -138,11 +108,6 @@
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 900,
-    "assetBalance": null,
-    "averagePrice": null,
-    "positions": null,
-    "positionsByAsset": null,
-    "history": null,
     "watchedAssetIds": [
       "SIM"
     ],
@@ -160,11 +125,6 @@
     "isAdmin": true,
     "isSystemAdmin": true,
     "balance": 1000,
-    "assetBalance": null,
-    "averagePrice": null,
-    "positions": null,
-    "positionsByAsset": null,
-    "history": null,
     "watchedAssetIds": [
       "SIM"
     ],
@@ -182,11 +142,6 @@
     "isAdmin": true,
     "isSystemAdmin": false,
     "balance": 1000,
-    "assetBalance": null,
-    "averagePrice": null,
-    "positions": null,
-    "positionsByAsset": null,
-    "history": null,
     "watchedAssetIds": [
       "SIM"
     ],
@@ -204,11 +159,6 @@
     "isAdmin": true,
     "isSystemAdmin": false,
     "balance": 1000,
-    "assetBalance": null,
-    "averagePrice": null,
-    "positions": null,
-    "positionsByAsset": null,
-    "history": null,
     "watchedAssetIds": [
       "SIM"
     ],
@@ -226,11 +176,6 @@
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 1179.94,
-    "assetBalance": null,
-    "averagePrice": null,
-    "positions": null,
-    "positionsByAsset": null,
-    "history": null,
     "watchedAssetIds": [
       "SIM"
     ],
@@ -248,11 +193,6 @@
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 59.06,
-    "assetBalance": null,
-    "averagePrice": null,
-    "positions": null,
-    "positionsByAsset": null,
-    "history": null,
     "watchedAssetIds": [
       "SIM"
     ],
@@ -270,11 +210,6 @@
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 0,
-    "assetBalance": null,
-    "averagePrice": null,
-    "positions": null,
-    "positionsByAsset": null,
-    "history": null,
     "watchedAssetIds": [
       "SIM"
     ],
@@ -292,11 +227,6 @@
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 10000,
-    "assetBalance": null,
-    "averagePrice": null,
-    "positions": null,
-    "positionsByAsset": null,
-    "history": null,
     "watchedAssetIds": [
       "SIM"
     ],
@@ -314,11 +244,6 @@
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 8623.26,
-    "assetBalance": null,
-    "averagePrice": null,
-    "positions": null,
-    "positionsByAsset": null,
-    "history": null,
     "watchedAssetIds": [
       "SIM"
     ],
@@ -336,11 +261,6 @@
     "isAdmin": false,
     "isSystemAdmin": false,
     "balance": 9799.83,
-    "assetBalance": null,
-    "averagePrice": null,
-    "positions": null,
-    "positionsByAsset": null,
-    "history": null,
     "watchedAssetIds": [
       "SIM"
     ],

@@ -24,6 +24,9 @@ function matches(record, filter) {
     if (expected && typeof expected === 'object' && '$in' in expected) {
       return expected.$in.includes(record[field]);
     }
+    if (expected && typeof expected === 'object' && '$lt' in expected) {
+      return record[field] < expected.$lt;
+    }
     return record[field] === expected;
   });
 }
@@ -39,6 +42,7 @@ function createFakeDatabase(driver, initialData = {}) {
     const repository = {
       insertManyCalls: [],
       findFilters: [],
+      updateCalls: [],
       find: async (filter = {}) => {
         if (repository.failFind) throw new Error(`Injected ${name} read failure.`);
         repository.findFilters.push(structuredClone(filter));
@@ -58,6 +62,16 @@ function createFakeDatabase(driver, initialData = {}) {
     };
 
     if (driver === 'postgres') {
+      repository.update = async (filter, data) => {
+        repository.updateCalls.push({
+          filter: structuredClone(filter),
+          data: structuredClone(data),
+        });
+        const index = tables[name].findIndex((record) => matches(record, filter));
+        if (index === -1) return null;
+        tables[name][index] = structuredClone({ ...tables[name][index], ...data });
+        return structuredClone(tables[name][index]);
+      };
       repository.upsert = async (data, keyFields) => {
         const index = tables[name].findIndex((record) =>
           keyFields.every((field) => record[field] === data[field])
@@ -202,10 +216,55 @@ for (const driver of ['postgres', 'mongo']) {
 
       await repository.updateAssetPrice('SIM', 123, '2026-01-02T00:00:00.000Z');
 
-      assert.deepEqual(database.asset.findFilters, [{ assetId: 'SIM' }]);
+      assert.deepEqual(
+        database.asset.findFilters,
+        driver === 'postgres' ? [] : [{ assetId: 'SIM' }],
+      );
+      if (driver === 'postgres') {
+        assert.deepEqual(database.asset.updateCalls, [{
+          filter: { assetId: 'SIM' },
+          data: { currentPrice: 123, updatedAt: '2026-01-02T00:00:00.000Z' },
+        }]);
+      }
       assert.equal(tables.asset[0].currentPrice, 123);
       const cache = JSON.parse(await readFile(path.join(dataDir, 'assets.json'), 'utf8'));
       assert.equal(cache[0].currentPrice, 123);
+    });
+
+    test(`${driver} appends history ticks and prunes old rows in batches`, async () => {
+      await withTemporaryRepository(async (dataDir) => {
+        const initialHistory = Array.from({ length: 50 }, (_, index) => ({
+          assetId: 'SIM',
+          sequence: index + 1,
+          price: 100 + index,
+          updatedAt: '2026-01-01T00:00:00.000Z',
+        }));
+        const { database, tables } = createFakeDatabase(driver, {
+          marketHistory: initialHistory,
+        });
+        const repository = new MarketRepository(dataDir);
+        repository.configureDatabase(database, driver);
+        await repository.getMarketHistory('SIM', 50);
+        database.marketHistory.findFilters.length = 0;
+
+        let history = initialHistory;
+        for (let sequence = 51; sequence <= 100; sequence += 1) {
+          history = [
+            ...history.slice(1),
+            {
+              sequence,
+              price: 100 + sequence,
+              updatedAt: '2026-01-02T00:00:00.000Z',
+            },
+          ];
+          await repository.appendAssetMarketHistory('SIM', history);
+        }
+
+        assert.deepEqual(database.marketHistory.findFilters, []);
+        assert.equal(tables.marketHistory.length, 50);
+        assert.equal(Math.min(...tables.marketHistory.map(({ sequence }) => sequence)), 51);
+        assert.equal(Math.max(...tables.marketHistory.map(({ sequence }) => sequence)), 100);
+      });
     });
   });
 

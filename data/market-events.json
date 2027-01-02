@@ -1,5 +1,77 @@
 [
   {
+    "eventId": "60528e1a-01b7-4c46-9683-11e06c7243e6",
+    "assetId": "SIM",
+    "category": "Política",
+    "title": "Acordo político",
+    "description": "Avanço em negociações reduz a incerteza.",
+    "impactPercent": 0.3797,
+    "occurredAt": "2027-01-02T17:06:33.782Z"
+  },
+  {
+    "eventId": "cdf956b5-ea44-43b5-8676-6e68c3b4d73a",
+    "assetId": "SIM",
+    "category": "Emprego",
+    "title": "Mercado de trabalho enfraquece",
+    "description": "Sinais de desaceleração aumentam a cautela dos investidores.",
+    "impactPercent": -0.3709,
+    "occurredAt": "2027-01-02T17:04:49.642Z"
+  },
+  {
+    "eventId": "93fbba0a-0146-4302-8e35-76c1550b3548",
+    "assetId": "SIM",
+    "category": "Tecnologia",
+    "title": "Avanço tecnológico",
+    "description": "Uma inovação relevante melhora as perspectivas do mercado.",
+    "impactPercent": 0.9383,
+    "occurredAt": "2027-01-02T17:03:47.604Z"
+  },
+  {
+    "eventId": "b970e6d0-311e-44c0-8e69-653117cfe000",
+    "assetId": "SIM",
+    "category": "Juros",
+    "title": "Corte de juros",
+    "description": "Juros menores favorecem ativos de risco.",
+    "impactPercent": 0.5005,
+    "occurredAt": "2027-01-02T17:02:45.611Z"
+  },
+  {
+    "eventId": "18897795-4024-497c-a298-ac5906ad501d",
+    "assetId": "SIM",
+    "category": "Tecnologia",
+    "title": "Avanço tecnológico",
+    "description": "Uma inovação relevante melhora as perspectivas do mercado.",
+    "impactPercent": 0.855,
+    "occurredAt": "2027-01-02T17:01:35.693Z"
+  },
+  {
+    "eventId": "84002d8d-9e9f-4902-ad3c-c5f1c74bdd60",
+    "assetId": "SIM",
+    "category": "Juros",
+    "title": "Corte de juros",
+    "description": "Juros menores favorecem ativos de risco.",
+    "impactPercent": 0.6943,
+    "occurredAt": "2027-01-02T16:59:54.340Z"
+  },
+  {
+    "eventId": "b347ae5e-2950-432a-846d-0fd2eae91ef3",
+    "assetId": "SIM",
+    "category": "Emprego",
+    "title": "Mercado de trabalho enfraquece",
+    "description": "Sinais de desaceleração aumentam a cautela dos investidores.",
+    "impactPercent": -0.2755,
+    "occurredAt": "2027-01-02T16:58:28.096Z"
+  },
+  {
+    "eventId": "5fd7806f-1c86-48a8-b095-9e45e9f48b07",
+    "assetId": "SIM",
+    "category": "Tecnologia",
+    "title": "Avanço tecnológico",
+    "description": "Uma inovação relevante melhora as perspectivas do mercado.",
+    "impactPercent": 1.1643,
+    "occurredAt": "2027-01-02T16:56:48.024Z"
+  },
+  {
     "eventId": "6df77477-3f80-4ec1-9669-fc468bec1a18",
     "assetId": "SIM",
     "category": "Guerra",

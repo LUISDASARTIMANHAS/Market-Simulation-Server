@@ -182,6 +182,7 @@ const DATABASE_COLLECTIONS = {
 const DATABASE_CACHE_MARKER = 'market-simulation-json-cache-imported-v1';
 const DATABASE_IMPORT_BATCH_SIZE = 500;
 const DATABASE_ASSET_CACHE_TTL_MS = 5000;
+const DATABASE_HISTORY_PRUNE_INTERVAL = 50;
 const databaseCollectionWriteQueues = new WeakMap();
 const databaseAssetReadCaches = new WeakMap();
 
@@ -281,6 +282,7 @@ export class MarketRepository {
     this.databaseDriver = null;
     this.databaseInitialization = null;
     this.databaseAssetReadCache = null;
+    this.marketHistoryWriteCounts = new Map();
     this.collectionWriteQueues = new Map();
     this.paths = {
       categories: path.join(dataDir, 'categories.json'),
@@ -840,41 +842,53 @@ export class MarketRepository {
       await this.ensureDatabaseInitialized();
       return this.enqueueCollectionWrite('assets', async () => {
         const repository = this.database[DATABASE_COLLECTIONS.assets.repository];
-        const records = await repository.find({ assetId });
-        if (!Array.isArray(records)) {
-          throw new Error('Database returned invalid asset records.');
-        }
-        if (records.length === 0) throw new Error(`Asset not found: ${assetId}`);
-        if (records.length > 1) throw new Error(`Duplicate database asset key: ${assetId}`);
-
-        const updatedAsset = normalizeDatabaseRecord('assets', records[0]);
-        updatedAsset.currentPrice = roundMoney(currentPrice);
-        updatedAsset.updatedAt = updatedAt;
-        if (!validators.assets([updatedAsset])) {
-          throw new Error(`Invalid price update for asset ${assetId}.`);
-        }
-
-        await this.upsertDatabaseRecord('assets', updatedAsset);
-
-        const cachedAssets = await readJson(this.paths.assets, null);
+        let cachedAssets = this.databaseAssetReadCache.records
+          || await readJson(this.paths.assets, null);
         if (cachedAssets === null) {
-          const databaseAssets = await this.getDatabaseRecords('assets');
-          await this.writeCacheIfChanged(
-            'assets',
-            databaseAssets,
-            validators.assets,
-          );
-          this.rememberAssetReadCache(databaseAssets);
-          return new asset(updatedAsset);
+          cachedAssets = await this.getDatabaseRecords('assets');
+          if (!validators.assets(cachedAssets)) {
+            throw new Error('Invalid database asset data.');
+          }
+          await this.writeCacheIfChanged('assets', cachedAssets, validators.assets);
+          this.rememberAssetReadCache(cachedAssets);
         }
-        if (!Array.isArray(cachedAssets)) {
+        if (!validators.assets(cachedAssets)) {
           throw new Error('Invalid JSON cache for assets.');
         }
 
         const cachedIndex = cachedAssets.findIndex((record) => record.assetId === assetId);
+        if (cachedIndex === -1) throw new Error(`Asset not found: ${assetId}`);
+        let updatedAsset = {
+          ...cachedAssets[cachedIndex],
+          currentPrice: roundMoney(currentPrice),
+          updatedAt,
+        };
+        if (!validators.assets([updatedAsset])) {
+          throw new Error(`Invalid price update for asset ${assetId}.`);
+        }
+
+        if (this.databaseDriver === 'postgres') {
+          const databaseAsset = await repository.update(
+            { assetId },
+            { currentPrice: updatedAsset.currentPrice, updatedAt },
+          );
+          if (!databaseAsset) throw new Error(`Asset not found: ${assetId}`);
+          updatedAsset = normalizeDatabaseRecord('assets', databaseAsset);
+        } else {
+          const records = await repository.find({ assetId });
+          if (!Array.isArray(records)) {
+            throw new Error('Database returned invalid asset records.');
+          }
+          if (records.length === 0) throw new Error(`Asset not found: ${assetId}`);
+          if (records.length > 1) throw new Error(`Duplicate database asset key: ${assetId}`);
+          updatedAsset = normalizeDatabaseRecord('assets', records[0]);
+          updatedAsset.currentPrice = roundMoney(currentPrice);
+          updatedAsset.updatedAt = updatedAt;
+          await this.upsertDatabaseRecord('assets', updatedAsset);
+        }
+
         const nextAssets = [...cachedAssets];
-        if (cachedIndex === -1) nextAssets.push(updatedAsset);
-        else nextAssets[cachedIndex] = updatedAsset;
+        nextAssets[cachedIndex] = updatedAsset;
         await writeJson(this.paths.assets, nextAssets, validators.assets);
         const refreshedAt = this.databaseAssetReadCache.records
           ? this.databaseAssetReadCache.refreshedAt
@@ -1085,6 +1099,62 @@ export class MarketRepository {
       toDomainRecords(MarketHistory, history),
       validators.marketHistory,
     );
+  }
+
+  async appendAssetMarketHistory(assetId, history) {
+    if (!this.database) return this.saveAssetMarketHistory(assetId, history);
+    await this.ensureDatabaseInitialized();
+
+    const assetHistory = history
+      .filter((tick) => Number.isInteger(tick.sequence) && Number.isFinite(tick.price) && tick.price > 0)
+      .map((tick) => new MarketHistory({
+        assetId,
+        sequence: tick.sequence,
+        price: roundMoney(tick.price),
+        updatedAt: tick.updatedAt || new Date().toISOString(),
+      }))
+      .sort((left, right) => left.sequence - right.sequence);
+    if (!validators.marketHistory(assetHistory) || assetHistory.length === 0) {
+      throw new Error('Invalid market history data.');
+    }
+
+    await this.enqueueCollectionWrite('marketHistory', async () => {
+      const repository = this.database[DATABASE_COLLECTIONS.marketHistory.repository];
+      await this.upsertDatabaseRecord('marketHistory', assetHistory.at(-1));
+
+      const writesSincePrune = (this.marketHistoryWriteCounts.get(assetId) || 0) + 1;
+      if (writesSincePrune >= DATABASE_HISTORY_PRUNE_INTERVAL) {
+        await repository.deleteMany({
+          assetId,
+          sequence: { $lt: assetHistory[0].sequence },
+        });
+        this.marketHistoryWriteCounts.set(assetId, 0);
+      } else {
+        this.marketHistoryWriteCounts.set(assetId, writesSincePrune);
+      }
+
+      let cachedHistory = await readJson(this.paths.marketHistory, null);
+      if (cachedHistory === null) {
+        cachedHistory = await this.getDatabaseRecords('marketHistory');
+      }
+      if (!validators.marketHistory(cachedHistory)) {
+        throw new Error('Invalid JSON cache for market history.');
+      }
+
+      const cachedPreserved = cachedHistory.filter((tick) =>
+        tick.assetId && tick.assetId !== assetId
+      );
+      const cachedLegacy = cachedHistory.filter((tick) =>
+        !tick.assetId && assetId === DEFAULT_ASSET_ID
+      );
+      const combined = toDomainRecords(MarketHistory, assetId === DEFAULT_ASSET_ID
+        ? [...cachedPreserved, ...cachedLegacy, ...assetHistory]
+        : [...cachedPreserved, ...assetHistory]);
+      if (!validators.marketHistory(combined)) {
+        throw new Error('Invalid JSON cache for market history.');
+      }
+      await writeJson(this.paths.marketHistory, combined, validators.marketHistory);
+    });
   }
 
   async saveAssetMarketHistory(assetId, history) {

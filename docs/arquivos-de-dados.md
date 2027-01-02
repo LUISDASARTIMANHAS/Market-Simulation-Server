@@ -16,6 +16,8 @@ Por padrão, PostgreSQL (`market-simulation-server`) é a fonte autoritativa dos
 
 ## Cache, inicialização e gravação
 
+No ticker ativo, cada ciclo persiste apenas o novo ponto de histórico; a remoção de pontos antigos do banco é agrupada a cada 50 atualizações. O cache JSON e a memória do ticker continuam limitados aos 50 pontos mais recentes.
+
 Os arquivos são JSON em UTF-8, formatados com indentação de dois espaços. Os arquivos de registros guardam listas; `market-state.json` guarda um objeto. Quando uma coleção ainda não existe, o servidor usa uma lista vazia como valor inicial; para o estado, usa um objeto.
 
 Na primeira inicialização com um banco, os registros do cache são importados em lotes de até 500 e apenas para chaves naturais ainda ausentes; registros já existentes no banco prevalecem. Um marcador na coleção/tabela `settings` registra a conclusão da importação. Se uma inicialização for interrompida, a próxima confere as chaves já gravadas e continua com as ausentes. Nas inicializações seguintes após o marcador, o cache nunca é reimportado, evitando que dados apagados do banco reapareçam. Leituras usam o banco e atualizam o cache; leituras de ativos reutilizam um cache compartilhado em memória por até cinco segundos, atualizado nas gravações do processo. Gravações atualizam primeiro o banco e depois o JSON. Uma falha no banco é retornada como erro e não usa o cache como fallback.

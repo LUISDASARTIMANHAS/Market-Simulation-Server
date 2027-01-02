@@ -100,7 +100,7 @@ export class TickerContext {
       this.asset.updatedAt = tick.updatedAt;
       this.metrics.updateCount += 1;
       this.metrics.lastUpdateAt = tick.updatedAt;
-      await repository.saveAssetMarketHistory(this.assetId, this.history);
+      await repository.appendAssetMarketHistory(this.assetId, this.history);
       await repository.updateAssetPrice(this.assetId, tick.price, tick.updatedAt);
       this.recordLog('info', 'Preço atualizado', { sequence: tick.sequence, price: tick.price });
       return true;
