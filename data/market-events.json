@@ -1,5 +1,68 @@
 [
   {
+    "eventId": "8222cd95-c305-4660-b6b6-a13e4e50fa53",
+    "assetId": "SIM",
+    "category": "Inflação",
+    "title": "Inflação acima do esperado",
+    "description": "Pressão inflacionária reduz o apetite por risco.",
+    "impactPercent": -0.5056,
+    "occurredAt": "2027-01-02T17:55:14.137Z"
+  },
+  {
+    "eventId": "63ad2d0a-dab8-4155-a192-e3a0cbca86ef",
+    "assetId": "SIM",
+    "category": "Inflação",
+    "title": "Inflação acima do esperado",
+    "description": "Pressão inflacionária reduz o apetite por risco.",
+    "impactPercent": -0.3574,
+    "occurredAt": "2027-01-02T17:53:53.398Z"
+  },
+  {
+    "eventId": "c85f20bf-6dc9-4548-8615-e5f6ef11dbe8",
+    "assetId": "SIM",
+    "category": "Guerra",
+    "title": "Escalada de conflito",
+    "description": "Aumento da tensão geopolítica pressiona os ativos.",
+    "impactPercent": -0.5023,
+    "occurredAt": "2027-01-02T17:52:22.109Z"
+  },
+  {
+    "eventId": "33e78a06-22bb-4b3f-b921-c8e18aa1b87b",
+    "assetId": "SIM",
+    "category": "Juros",
+    "title": "Alta inesperada de juros",
+    "description": "Juros maiores pressionam os ativos de risco.",
+    "impactPercent": -0.7615,
+    "occurredAt": "2027-01-02T17:51:03.403Z"
+  },
+  {
+    "eventId": "bd9c9c00-3f99-4203-995c-1d43865885ef",
+    "assetId": "SIM",
+    "category": "Inflação",
+    "title": "Inflação acima do esperado",
+    "description": "Pressão inflacionária reduz o apetite por risco.",
+    "impactPercent": -0.7068,
+    "occurredAt": "2027-01-02T17:49:23.034Z"
+  },
+  {
+    "eventId": "9c5d9e9a-a846-45ee-9fc1-032157bbc31d",
+    "assetId": "SIM",
+    "category": "Inflação",
+    "title": "Inflação desacelera",
+    "description": "Alívio inflacionário melhora o apetite por risco.",
+    "impactPercent": 0.3336,
+    "occurredAt": "2027-01-02T17:47:45.547Z"
+  },
+  {
+    "eventId": "24f34d5b-a3d1-4221-873b-bee94b013e2a",
+    "assetId": "SIM",
+    "category": "Tecnologia",
+    "title": "Avanço tecnológico",
+    "description": "Uma inovação relevante melhora as perspectivas do mercado.",
+    "impactPercent": 0.3969,
+    "occurredAt": "2027-01-02T17:46:26.993Z"
+  },
+  {
     "eventId": "f9f348ad-b7fe-47e7-a97a-a1cc24d56860",
     "assetId": "SIM",
     "category": "Emprego",

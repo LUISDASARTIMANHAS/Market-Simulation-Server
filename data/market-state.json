@@ -1,20 +1,20 @@
 {
   "assetId": "SIM",
-  "currentPrice": 101.8,
-  "sequence": 8297,
+  "currentPrice": 99.66,
+  "sequence": 8304,
   "totalVolume": 22764160.06,
   "buyVolume": 11364327.16,
   "sellVolume": 11399832.9,
   "latestMarketEvent": {
-    "eventId": "f9f348ad-b7fe-47e7-a97a-a1cc24d56860",
+    "eventId": "8222cd95-c305-4660-b6b6-a13e4e50fa53",
     "assetId": "SIM",
-    "category": "Emprego",
-    "title": "Emprego cresce acima do esperado",
-    "description": "A criação de empregos reforça a confiança dos investidores.",
-    "impactPercent": 0.4055,
-    "occurredAt": "2027-01-02T17:45:20.667Z"
+    "category": "Inflação",
+    "title": "Inflação acima do esperado",
+    "description": "Pressão inflacionária reduz o apetite por risco.",
+    "impactPercent": -0.5056,
+    "occurredAt": "2027-01-02T17:55:14.137Z"
   },
-  "nextMarketEventAt": "2027-01-02T17:46:26.286Z",
-  "syncRevision": 7232,
-  "updatedAt": "2027-01-02T17:45:20.667Z"
+  "nextMarketEventAt": "2027-01-02T17:56:18.855Z",
+  "syncRevision": 7239,
+  "updatedAt": "2027-01-02T17:55:14.137Z"
 }
