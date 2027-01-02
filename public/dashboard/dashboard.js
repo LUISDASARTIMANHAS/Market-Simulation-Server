@@ -5,6 +5,9 @@ const elements = {
   connectionDot: document.querySelector('#connection-dot'),
   connectionStatus: document.querySelector('#connection-status'),
   feedback: document.querySelector('#feedback'),
+  chartAssetTitle: document.querySelector('#chart-asset-title'),
+  chartAssetSelect: document.querySelector('#chart-asset-select'),
+  pricePanel: document.querySelector('.price-panel'),
   price: document.querySelector('#current-price'),
   priceChange: document.querySelector('#price-change'),
   sequence: document.querySelector('#sequence'),
@@ -35,6 +38,7 @@ const elements = {
 let refreshInProgress = false;
 let latestMarket = null;
 let chartInstance = null;
+let selectedAssetId = new URLSearchParams(window.location.search).get('assetId') || 'SIM';
 
 // Inicializa motor de gráfico (apenas renderização visual, sem cálculo de indicadores)
 if (elements.chartCanvas) {
@@ -227,18 +231,38 @@ function renderEvents(events = [], nextEventAt = null) {
   }
 }
 
-function renderMarket(market) {
+function updateChartHeader(assetId, name = null, symbol = null) {
+  if (!elements.chartAssetTitle) return;
+  const ticker = marketTickers.find((item) => item.assetId === assetId);
+  const resolvedName = name || ticker?.name || (assetId === 'SIM' ? 'Ativo simulado' : assetId);
+  const resolvedSymbol = symbol || ticker?.symbol || assetId;
+  elements.chartAssetTitle.textContent = `${resolvedName} (${resolvedSymbol})`;
+}
+
+function renderMarket(market, runtime = null) {
   latestMarket = market;
-  elements.price.textContent = money(market.currentPrice);
-  elements.sequence.textContent = `Tick #${market.sequence}`;
-  elements.updatedAt.textContent = formatTime(market.updatedAt);
-  elements.updatedAt.dateTime = market.updatedAt;
-  elements.volumeTotal.textContent = money(market.volume.total);
-  elements.volumeBuys.textContent = money(market.volume.buys);
-  elements.volumeSells.textContent = money(market.volume.sells);
+  const isSim = selectedAssetId === 'SIM' || !runtime;
+  const priceSource = isSim ? market : runtime;
+
+  updateChartHeader(
+    selectedAssetId,
+    isSim ? 'Ativo simulado' : runtime?.name,
+    isSim ? 'SIM' : runtime?.symbol,
+  );
+
+  elements.price.textContent = Number.isFinite(priceSource.currentPrice)
+    ? money(priceSource.currentPrice)
+    : 'Sem cotação';
+  elements.sequence.textContent = `Tick #${priceSource.sequence ?? 0}`;
+  elements.updatedAt.textContent = formatTime(priceSource.updatedAt);
+  elements.updatedAt.dateTime = priceSource.updatedAt || '';
+
+  elements.volumeTotal.textContent = isSim ? money(market.volume.total) : '—';
+  elements.volumeBuys.textContent = isSim ? money(market.volume.buys) : '—';
+  elements.volumeSells.textContent = isSim ? money(market.volume.sells) : '—';
 
   // Indicadores pré-processados no servidor
-  renderServerIndicators(market.indicators);
+  renderServerIndicators(priceSource.indicators);
 
   const events = Array.isArray(market.events)
     ? market.events
@@ -247,24 +271,50 @@ function renderMarket(market) {
 
   // Atualiza gráfico visual (o canvas usa os dados crus para renderização interativa)
   if (chartInstance) {
-    chartInstance.setHistory(market.history);
+    chartInstance.setHistory(priceSource.history || []);
   }
 
-  renderTrades(market.recentTrades);
+  const trades = Array.isArray(market.recentTrades)
+    ? market.recentTrades.filter((trade) =>
+        isSim ? (!trade.assetId || trade.assetId === 'SIM') : trade.assetId === selectedAssetId,
+      )
+    : [];
+  renderTrades(trades);
 }
 
 async function refreshMarket() {
   if (refreshInProgress) return;
   refreshInProgress = true;
   try {
-    const market = await request('/market/status');
-    renderMarket(market);
+    if (selectedAssetId === 'SIM') {
+      const market = await request('/market/status');
+      renderMarket(market);
+    } else {
+      const [runtime, market] = await Promise.all([
+        request(`/market/runtime/${encodeURIComponent(selectedAssetId)}`),
+        request('/market/status'),
+      ]);
+      renderMarket(market, runtime);
+    }
     setConnectionState(true, 'Mercado conectado');
   } catch (error) {
     setConnectionState(false, 'Sem conexão com o mercado');
     showFeedback(error.message, true);
   } finally {
     refreshInProgress = false;
+  }
+}
+
+function selectChartAsset(assetId, { scroll = false } = {}) {
+  selectedAssetId = assetId || 'SIM';
+  if (elements.chartAssetSelect) {
+    elements.chartAssetSelect.value = selectedAssetId;
+  }
+  updateChartHeader(selectedAssetId);
+  renderMarketCards();
+  refreshMarket();
+  if (scroll && elements.pricePanel) {
+    elements.pricePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }
 
@@ -337,7 +387,7 @@ function renderMarketCards() {
 
   for (const ticker of filtered) {
     const card = document.createElement('article');
-    card.className = 'market-card';
+    card.className = `market-card${ticker.assetId === selectedAssetId ? ' selected' : ''}`;
 
     const top = document.createElement('div');
     top.className = 'market-card-top';
@@ -374,6 +424,12 @@ function renderMarketCards() {
 
     const actions = document.createElement('div');
     actions.className = 'market-card-actions';
+    const viewChart = document.createElement('button');
+    viewChart.type = 'button';
+    viewChart.textContent = 'Gráfico';
+    viewChart.addEventListener('click', () => {
+      selectChartAsset(ticker.assetId, { scroll: true });
+    });
     const details = document.createElement('button');
     details.type = 'button';
     details.textContent = 'Detalhes';
@@ -405,7 +461,7 @@ function renderMarketCards() {
       }
       saveWatchlist().then(renderMarketCards);
     });
-    actions.append(details, watch, favorite);
+    actions.append(viewChart, details, watch, favorite);
     card.append(top, price, meta, actions);
     container.append(card);
   }
@@ -425,6 +481,20 @@ async function loadMarkets() {
       categorySelect.append(option);
     }
     marketTickers = Array.isArray(tickers) ? tickers : [];
+    if (elements.chartAssetSelect && marketTickers.length) {
+      elements.chartAssetSelect.replaceChildren();
+      for (const ticker of marketTickers) {
+        const option = document.createElement('option');
+        option.value = ticker.assetId;
+        option.textContent = `${ticker.symbol} — ${ticker.name}`;
+        elements.chartAssetSelect.append(option);
+      }
+      if (!marketTickers.some((ticker) => ticker.assetId === selectedAssetId)) {
+        selectedAssetId = 'SIM';
+      }
+      elements.chartAssetSelect.value = selectedAssetId;
+      updateChartHeader(selectedAssetId);
+    }
     await loadWatchlist();
     renderMarketCards();
   } catch (error) {
@@ -451,5 +521,8 @@ async function loadPortfolioSummary() {
 
 document.querySelector('#market-category-filter')?.addEventListener('change', renderMarketCards);
 document.querySelector('#market-search')?.addEventListener('input', renderMarketCards);
+elements.chartAssetSelect?.addEventListener('change', () => {
+  selectChartAsset(elements.chartAssetSelect.value);
+});
 loadMarkets();
 loadPortfolioSummary();

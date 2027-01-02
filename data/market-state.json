@@ -1,20 +1,20 @@
 {
   "assetId": "SIM",
-  "currentPrice": 100.86,
-  "sequence": 8288,
-  "totalVolume": 22764611.86,
-  "buyVolume": 11364627.16,
-  "sellVolume": 11399984.7,
+  "currentPrice": 101.06,
+  "sequence": 8295,
+  "totalVolume": 22764160.06,
+  "buyVolume": 11364327.16,
+  "sellVolume": 11399832.9,
   "latestMarketEvent": {
-    "eventId": "60528e1a-01b7-4c46-9683-11e06c7243e6",
+    "eventId": "78ed1d5b-8c95-4788-97f2-9692301d1052",
     "assetId": "SIM",
     "category": "Política",
-    "title": "Acordo político",
-    "description": "Avanço em negociações reduz a incerteza.",
-    "impactPercent": 0.3797,
-    "occurredAt": "2027-01-02T17:06:33.782Z"
+    "title": "Instabilidade política",
+    "description": "Incerteza política aumenta a aversão ao risco.",
+    "impactPercent": -0.6383,
+    "occurredAt": "2027-01-02T17:43:11.636Z"
   },
-  "nextMarketEventAt": "2027-01-02T17:07:35.374Z",
-  "syncRevision": 7219,
-  "updatedAt": "2027-01-02T17:17:26.893Z"
+  "nextMarketEventAt": "2027-01-02T17:44:17.855Z",
+  "syncRevision": 7230,
+  "updatedAt": "2027-01-02T17:43:11.636Z"
 }

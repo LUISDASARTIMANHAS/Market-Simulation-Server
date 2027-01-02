@@ -1,5 +1,104 @@
 [
   {
+    "eventId": "78ed1d5b-8c95-4788-97f2-9692301d1052",
+    "assetId": "SIM",
+    "category": "Política",
+    "title": "Instabilidade política",
+    "description": "Incerteza política aumenta a aversão ao risco.",
+    "impactPercent": -0.6383,
+    "occurredAt": "2027-01-02T17:43:11.636Z"
+  },
+  {
+    "eventId": "555d493b-0b64-4bed-8c92-99ca100e7c61",
+    "assetId": "SIM",
+    "category": "Juros",
+    "title": "Corte de juros",
+    "description": "Juros menores favorecem ativos de risco.",
+    "impactPercent": 0.7062,
+    "occurredAt": "2027-01-02T17:41:57.177Z"
+  },
+  {
+    "eventId": "84648a67-7a6a-4333-bbb4-363d2e1fd70c",
+    "assetId": "SIM",
+    "category": "Inflação",
+    "title": "Inflação desacelera",
+    "description": "Alívio inflacionário melhora o apetite por risco.",
+    "impactPercent": 0.3965,
+    "occurredAt": "2027-01-02T17:40:42.733Z"
+  },
+  {
+    "eventId": "c25962d6-12b8-4378-babe-90f6dfda8631",
+    "assetId": "SIM",
+    "category": "Política",
+    "title": "Acordo político",
+    "description": "Avanço em negociações reduz a incerteza.",
+    "impactPercent": 0.7725,
+    "occurredAt": "2027-01-02T17:38:44.020Z"
+  },
+  {
+    "eventId": "f47c3b1b-bbc6-47b0-806c-29a962157ea2",
+    "assetId": "SIM",
+    "category": "Juros",
+    "title": "Alta inesperada de juros",
+    "description": "Juros maiores pressionam os ativos de risco.",
+    "impactPercent": -0.4766,
+    "occurredAt": "2027-01-02T17:37:27.340Z"
+  },
+  {
+    "eventId": "d082ae43-582a-499c-b19e-5419180c73d7",
+    "assetId": "SIM",
+    "category": "Emprego",
+    "title": "Emprego cresce acima do esperado",
+    "description": "A criação de empregos reforça a confiança dos investidores.",
+    "impactPercent": 0.2519,
+    "occurredAt": "2027-01-02T17:35:26.473Z"
+  },
+  {
+    "eventId": "4becf405-3797-4464-90f7-c525df2e5e64",
+    "assetId": "SIM",
+    "category": "Política",
+    "title": "Acordo político",
+    "description": "Avanço em negociações reduz a incerteza.",
+    "impactPercent": 0.6313,
+    "occurredAt": "2027-01-02T17:33:37.875Z"
+  },
+  {
+    "eventId": "ad1b4880-fd39-4a8b-824c-350ff7828425",
+    "assetId": "SIM",
+    "category": "Inflação",
+    "title": "Inflação desacelera",
+    "description": "Alívio inflacionário melhora o apetite por risco.",
+    "impactPercent": 0.4326,
+    "occurredAt": "2027-01-02T17:32:15.240Z"
+  },
+  {
+    "eventId": "7c478738-972b-4ae5-84cb-378186dc8f19",
+    "assetId": "SIM",
+    "category": "Tecnologia",
+    "title": "Recuo tecnológico",
+    "description": "Um atraso relevante reduz as perspectivas do mercado.",
+    "impactPercent": -0.6195,
+    "occurredAt": "2027-01-02T17:30:32.837Z"
+  },
+  {
+    "eventId": "23cc2320-ff05-479a-9d0d-1c95fd7f455d",
+    "assetId": "SIM",
+    "category": "Juros",
+    "title": "Alta inesperada de juros",
+    "description": "Juros maiores pressionam os ativos de risco.",
+    "impactPercent": -0.5356,
+    "occurredAt": "2027-01-02T17:28:40.424Z"
+  },
+  {
+    "eventId": "75b83f7d-42e0-4017-b0ac-5b1a4ac9c51b",
+    "assetId": "SIM",
+    "category": "Inflação",
+    "title": "Inflação desacelera",
+    "description": "Alívio inflacionário melhora o apetite por risco.",
+    "impactPercent": 0.4675,
+    "occurredAt": "2027-01-02T17:27:31.999Z"
+  },
+  {
     "eventId": "60528e1a-01b7-4c46-9683-11e06c7243e6",
     "assetId": "SIM",
     "category": "Política",

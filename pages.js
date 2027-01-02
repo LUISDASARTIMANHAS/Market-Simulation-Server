@@ -14,6 +14,7 @@ router.get("/", (req, res) => {
 router.get(
   [
     "/dashboard.html",
+    "/charts.html",
     "/wallet.html",
     "/buy.html",
     "/sell.html",

@@ -1,35 +1,35 @@
 [
   {
-    "accountId": "ab74ab24-d6e3-467f-8b3e-94a57f7e3e7d",
-    "username": "LUISDASARTIMANHAS",
-    "keyHash": "6bb17363fe7d35d1ade07cbd4816f271fe4f2571e461268c5ad1406c70dfca0a",
+    "accountId": "95344d2a-ec64-4c09-86b3-734498cf06b6",
+    "username": "luisgomestugabha",
+    "keyHash": "5d7a6f95d652ce683d8c3ad671b9eb3fda610a44011a8ca564512601e5490872",
     "isAdmin": true,
     "isSystemAdmin": false,
-    "balance": 444.3,
+    "balance": 1000,
     "watchedAssetIds": [
       "SIM"
     ],
     "favoriteAssetIds": [
       "SIM"
     ],
-    "createdAt": "2026-10-08T02:26:18.999Z",
-    "updatedAt": "2026-10-08T12:32:57.987Z",
+    "createdAt": "2026-10-20T19:15:14.450Z",
+    "updatedAt": "2026-10-20T19:15:49.374Z",
     "ativo": true
   },
   {
-    "accountId": "b1847fa0-1361-4737-95ad-e165aade13b0",
-    "username": "LDASKYNETIA_4",
-    "keyHash": "b8daf99a8a74359f794e052c8477deeca33a34bfde2c9feffe044fe557498272",
+    "accountId": "cad37905-2a2c-4ee3-98e2-419fb4dd7a40",
+    "username": "LDASKYNETIA_8",
+    "keyHash": "0f585140f0191ea8fa725804120eb372e29553e6b9f95c0548456b17051a2823",
     "isAdmin": false,
     "isSystemAdmin": false,
-    "balance": 4801.64,
+    "balance": 1179.94,
     "watchedAssetIds": [
       "SIM"
     ],
     "favoriteAssetIds": [
       "SIM"
     ],
-    "createdAt": "2026-11-20T01:56:16.098Z",
+    "createdAt": "2026-11-20T01:56:53.085Z",
     "updatedAt": "2026-11-20T01:57:11.444Z",
     "ativo": true
   },
@@ -81,6 +81,57 @@
       "SIM"
     ],
     "createdAt": "2026-11-20T01:56:43.920Z",
+    "updatedAt": "2026-11-20T01:57:11.444Z",
+    "ativo": true
+  },
+  {
+    "accountId": "69b798e0-fab4-42a6-bb13-d67871c5ecf0",
+    "username": "LDASKYNETIA_9",
+    "keyHash": "17b0e125dcdbfb5ca0d8a643e28c85b3523dd147e838287d44f9493cb6585f55",
+    "isAdmin": false,
+    "isSystemAdmin": false,
+    "balance": 59.06,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
+    "createdAt": "2026-11-20T01:57:02.244Z",
+    "updatedAt": "2026-11-20T01:57:11.444Z",
+    "ativo": true
+  },
+  {
+    "accountId": "fda6c595-e471-4412-ad68-8f89a11ee6a4",
+    "username": "LDASKYNETIA_10",
+    "keyHash": "ee215254e3cebae80160f29be88c4b81caf653e148dcb95244ad203b5ab12365",
+    "isAdmin": false,
+    "isSystemAdmin": false,
+    "balance": 0,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
+    "createdAt": "2026-11-20T01:57:11.444Z",
+    "updatedAt": "2026-11-20T01:57:11.444Z",
+    "ativo": true
+  },
+  {
+    "accountId": "e8f67bc9-0913-4c42-aa60-8d5c2c52d3cb",
+    "username": "LDASKYNETIA_1",
+    "keyHash": "398442672efc917f2f7fcd7741ad5c7828e1bfede554a5205cec01b59baaff45",
+    "isAdmin": false,
+    "isSystemAdmin": false,
+    "balance": 10000,
+    "watchedAssetIds": [
+      "SIM"
+    ],
+    "favoriteAssetIds": [
+      "SIM"
+    ],
+    "createdAt": "2026-11-20T01:55:48.578Z",
     "updatedAt": "2026-11-20T01:57:11.444Z",
     "ativo": true
   },
@@ -153,91 +204,6 @@
     "ativo": true
   },
   {
-    "accountId": "95344d2a-ec64-4c09-86b3-734498cf06b6",
-    "username": "luisgomestugabha",
-    "keyHash": "5d7a6f95d652ce683d8c3ad671b9eb3fda610a44011a8ca564512601e5490872",
-    "isAdmin": true,
-    "isSystemAdmin": false,
-    "balance": 1000,
-    "watchedAssetIds": [
-      "SIM"
-    ],
-    "favoriteAssetIds": [
-      "SIM"
-    ],
-    "createdAt": "2026-10-20T19:15:14.450Z",
-    "updatedAt": "2026-10-20T19:15:49.374Z",
-    "ativo": true
-  },
-  {
-    "accountId": "cad37905-2a2c-4ee3-98e2-419fb4dd7a40",
-    "username": "LDASKYNETIA_8",
-    "keyHash": "0f585140f0191ea8fa725804120eb372e29553e6b9f95c0548456b17051a2823",
-    "isAdmin": false,
-    "isSystemAdmin": false,
-    "balance": 1179.94,
-    "watchedAssetIds": [
-      "SIM"
-    ],
-    "favoriteAssetIds": [
-      "SIM"
-    ],
-    "createdAt": "2026-11-20T01:56:53.085Z",
-    "updatedAt": "2026-11-20T01:57:11.444Z",
-    "ativo": true
-  },
-  {
-    "accountId": "69b798e0-fab4-42a6-bb13-d67871c5ecf0",
-    "username": "LDASKYNETIA_9",
-    "keyHash": "17b0e125dcdbfb5ca0d8a643e28c85b3523dd147e838287d44f9493cb6585f55",
-    "isAdmin": false,
-    "isSystemAdmin": false,
-    "balance": 59.06,
-    "watchedAssetIds": [
-      "SIM"
-    ],
-    "favoriteAssetIds": [
-      "SIM"
-    ],
-    "createdAt": "2026-11-20T01:57:02.244Z",
-    "updatedAt": "2026-11-20T01:57:11.444Z",
-    "ativo": true
-  },
-  {
-    "accountId": "fda6c595-e471-4412-ad68-8f89a11ee6a4",
-    "username": "LDASKYNETIA_10",
-    "keyHash": "ee215254e3cebae80160f29be88c4b81caf653e148dcb95244ad203b5ab12365",
-    "isAdmin": false,
-    "isSystemAdmin": false,
-    "balance": 0,
-    "watchedAssetIds": [
-      "SIM"
-    ],
-    "favoriteAssetIds": [
-      "SIM"
-    ],
-    "createdAt": "2026-11-20T01:57:11.444Z",
-    "updatedAt": "2026-11-20T01:57:11.444Z",
-    "ativo": true
-  },
-  {
-    "accountId": "e8f67bc9-0913-4c42-aa60-8d5c2c52d3cb",
-    "username": "LDASKYNETIA_1",
-    "keyHash": "398442672efc917f2f7fcd7741ad5c7828e1bfede554a5205cec01b59baaff45",
-    "isAdmin": false,
-    "isSystemAdmin": false,
-    "balance": 10000,
-    "watchedAssetIds": [
-      "SIM"
-    ],
-    "favoriteAssetIds": [
-      "SIM"
-    ],
-    "createdAt": "2026-11-20T01:55:48.578Z",
-    "updatedAt": "2026-11-20T01:57:11.444Z",
-    "ativo": true
-  },
-  {
     "accountId": "06be2985-19d4-48cc-8cb7-524c8ec1df51",
     "username": "LDASKYNETIA_2",
     "keyHash": "d4ff37cbda5316c591bdda3ac4abd2308c1b35d806320d3f4a7eb93a38aa12ba",
@@ -272,71 +238,37 @@
     "ativo": true
   },
   {
-    "accountId": "6f1e31e1-e890-4af7-93ad-3e77ebff7248",
-    "username": "trader_1798910015790",
-    "keyHash": "97005b329dfe639bda504a2e1f82a4a76f0b7d36428d7719965a20b2f4ffbf05",
-    "isAdmin": false,
-    "isSystemAdmin": false,
-    "balance": 925.9,
-    "watchedAssetIds": [
-      "SIM"
-    ],
-    "favoriteAssetIds": [
-      "SIM"
-    ],
-    "createdAt": "2027-01-02T17:13:36.027Z",
-    "updatedAt": "2027-01-02T17:13:36.027Z",
-    "ativo": true
-  },
-  {
-    "accountId": "16f287a7-242f-4b7c-bf58-7bd458fe232a",
-    "username": "adm_1798910051305",
-    "keyHash": "40ea8d220188eda4778ab3cadd1837468890a7ad88209fbc46acf3c920187061",
+    "accountId": "ab74ab24-d6e3-467f-8b3e-94a57f7e3e7d",
+    "username": "LUISDASARTIMANHAS",
+    "keyHash": "6bb17363fe7d35d1ade07cbd4816f271fe4f2571e461268c5ad1406c70dfca0a",
     "isAdmin": true,
     "isSystemAdmin": false,
-    "balance": 1000,
+    "balance": 444.3,
     "watchedAssetIds": [
       "SIM"
     ],
     "favoriteAssetIds": [
       "SIM"
     ],
-    "createdAt": "2027-01-02T17:14:11.306Z",
-    "updatedAt": "2027-01-02T17:14:11.306Z",
+    "createdAt": "2026-10-08T02:26:18.999Z",
+    "updatedAt": "2026-10-08T12:32:57.987Z",
     "ativo": true
   },
   {
-    "accountId": "c31110e6-507d-475c-814d-07a9592ea808",
-    "username": "usr_1798910052355",
-    "keyHash": "c7ba7554030d1692335b0908ec3d3a32f60aaac5311972fd16badb1a72565742",
+    "accountId": "b1847fa0-1361-4737-95ad-e165aade13b0",
+    "username": "LDASKYNETIA_4",
+    "keyHash": "b8daf99a8a74359f794e052c8477deeca33a34bfde2c9feffe044fe557498272",
     "isAdmin": false,
     "isSystemAdmin": false,
-    "balance": 1000,
+    "balance": 4801.64,
     "watchedAssetIds": [
       "SIM"
     ],
     "favoriteAssetIds": [
       "SIM"
     ],
-    "createdAt": "2027-01-02T17:14:12.355Z",
-    "updatedAt": "2027-01-02T17:14:12.355Z",
-    "ativo": true
-  },
-  {
-    "accountId": "2c9043bc-e2ef-45f1-8225-a52fd96f20f4",
-    "username": "trader_1798910240687",
-    "keyHash": "8c75575e94e7d221210fb1c04d6f4b1b09bcc680d36c94df3bf5d5d3da701966",
-    "isAdmin": false,
-    "isSystemAdmin": false,
-    "balance": 925.9,
-    "watchedAssetIds": [
-      "SIM"
-    ],
-    "favoriteAssetIds": [
-      "SIM"
-    ],
-    "createdAt": "2027-01-02T17:17:21.746Z",
-    "updatedAt": "2027-01-02T17:17:21.746Z",
+    "createdAt": "2026-11-20T01:56:16.098Z",
+    "updatedAt": "2026-11-20T01:57:11.444Z",
     "ativo": true
   }
 ]

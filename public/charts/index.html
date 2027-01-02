@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mercado Simulado | Gráficos</title>
+    <link rel="icon" type="image/svg+xml" href="/src/assets/logo.svg">
+    <link rel="stylesheet" href="/src/css/global.css">
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="/src/js/common.js"></script>
+    <script type="module" src="./charts.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Mercado Simulado, início">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>Mercado<span class="brand-muted"> Simulado</span></span>
+      </a>
+      <nav class="nav-tabs" aria-label="Navegação principal">
+        <a class="tab-link" href="/dashboard">Dashboard</a>
+        <a class="tab-link active" href="/charts">Gráficos</a>
+        <a class="tab-link" href="/wallet">Carteira</a>
+        <a class="tab-link" href="/buy">Comprar</a>
+        <a class="tab-link" href="/sell">Vender</a>
+        <a class="tab-link" href="/login" data-auth-link>Entrar / Cadastro</a>
+        <a class="tab-link" href="/admin" data-admin-link hidden>Administração</a>
+        <a class="tab-link" href="/cluster" data-admin-link hidden>Cluster</a>
+      </nav>
+      <span class="connection"><span class="status-dot" id="connection-dot"></span><span id="connection-status">Conectando…</span></span>
+    </header>
+
+    <main class="container">
+      <section class="intro">
+        <div>
+          <p class="eyebrow">ANÁLISE TÉCNICA · MULTI-ATIVO</p>
+          <h1>Central de gráficos</h1>
+          <p class="intro-copy">Compare o histórico de preços, indicadores técnicos e mini-gráficos em tempo real para todos os ativos.</p>
+        </div>
+        <div class="intro-actions">
+          <a class="button button-secondary" href="/dashboard">Voltar ao dashboard</a>
+          <a class="button button-primary" id="trade-buy-link" href="/buy">Negociar ativo</a>
+        </div>
+      </section>
+
+      <p class="notice" id="feedback" role="status" aria-live="polite" hidden></p>
+
+      <section class="panel main-chart-panel" aria-label="Gráfico principal do ativo">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">GRÁFICO PRINCIPAL</p>
+            <h2 id="chart-asset-title">Ativo simulado (SIM)</h2>
+          </div>
+          <div class="chart-header-controls">
+            <label class="sr-only" for="chart-asset-select">Ativo do gráfico</label>
+            <select id="chart-asset-select" aria-label="Selecionar ativo do gráfico">
+              <option value="SIM">SIM — Ativo Simulado</option>
+            </select>
+            <span class="sequence" id="sequence">—</span>
+          </div>
+        </div>
+
+        <div class="price-header-row">
+          <div class="price-value-box">
+            <span class="price" id="current-price" aria-live="polite">Carregando…</span>
+            <span class="price-change-pill" id="price-change" title="Variação na janela exibida">—</span>
+          </div>
+          <p class="muted update-time">Atualizado <time id="updated-at">—</time></p>
+        </div>
+
+        <div class="market-stats-strip" aria-label="Indicadores da Janela">
+          <div class="stat-pill">
+            <span class="stat-pill-label">Mínima (Low)</span>
+            <strong class="stat-pill-val" id="stat-low">—</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill-label">Máxima (High)</span>
+            <strong class="stat-pill-val" id="stat-high">—</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill-label">Volatilidade</span>
+            <strong class="stat-pill-val" id="stat-volatility">—</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill-label">RSI (14)</span>
+            <strong class="stat-pill-val" id="stat-rsi">—</strong>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill-label">Tendência</span>
+            <strong class="stat-pill-val" id="stat-trend">—</strong>
+          </div>
+        </div>
+
+        <div class="chart-toolbar" role="toolbar" aria-label="Controles do Gráfico">
+          <div class="toolbar-group">
+            <span class="toolbar-label">Amostra:</span>
+            <div class="button-group" id="timeframe-buttons">
+              <button type="button" class="btn-tool" data-tf="15">15</button>
+              <button type="button" class="btn-tool active" data-tf="30">30</button>
+              <button type="button" class="btn-tool" data-tf="50">50</button>
+              <button type="button" class="btn-tool" data-tf="ALL">Tudo</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <span class="toolbar-label">Tipo:</span>
+            <div class="button-group" id="chart-type-buttons">
+              <button type="button" class="btn-tool active" data-type="area" title="Gráfico de Área contínuo">Área</button>
+              <button type="button" class="btn-tool" data-type="candles" title="Velas japonesas">Velas</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group">
+            <span class="toolbar-label">Indicadores:</span>
+            <div class="button-group" id="indicator-buttons">
+              <button type="button" class="btn-tool active" data-indicator="sma" title="Médias Móveis Simples (SMA 9 e SMA 21)">SMA</button>
+              <button type="button" class="btn-tool" data-indicator="bollinger" title="Bandas de Bollinger">Bollinger</button>
+              <button type="button" class="btn-tool" data-indicator="rsi" title="Índice de Força Relativa (RSI)">RSI</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <div class="chart-wrap" id="chart-wrap">
+            <canvas id="price-chart" role="img" aria-label="Gráfico interativo de histórico do preço">Gráfico de histórico recente do preço do ativo selecionado.</canvas>
+            <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+          </div>
+
+          <div class="chart-legend" id="chart-legend">
+            <span class="legend-item"><span class="legend-dot dot-price"></span> Preço</span>
+            <span class="legend-item" id="legend-sma9"><span class="legend-dot dot-sma9"></span> SMA 9</span>
+            <span class="legend-item" id="legend-sma21"><span class="legend-dot dot-sma21"></span> SMA 21</span>
+            <span class="legend-item" id="legend-bollinger" hidden><span class="legend-dot dot-bollinger"></span> Bandas de Bollinger</span>
+            <span class="legend-item" id="legend-rsi" hidden><span class="legend-dot dot-rsi"></span> RSI (14)</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel sparklines-panel" aria-label="Grade de mini-gráficos de ativos">
+        <div class="sparklines-header">
+          <div>
+            <p class="eyebrow">VISÃO MULTI-ATIVO</p>
+            <h2>Mini-gráficos ao vivo</h2>
+          </div>
+          <div class="sparklines-filters">
+            <label for="charts-category-filter">Categoria
+              <select id="charts-category-filter">
+                <option value="">Todas</option>
+              </select>
+            </label>
+            <label for="charts-search">Buscar
+              <input id="charts-search" type="search" placeholder="Nome ou símbolo">
+            </label>
+          </div>
+        </div>
+
+        <div class="sparklines-grid" id="sparklines-grid">
+          <div class="empty-cell">Carregando ativos…</div>
+        </div>
+      </section>
+
+      <footer><p>Simulador para paper trading. Não conectado a bolsas ou corretoras reais; preços e eventos são aleatórios.</p></footer>
+    </main>
+  </body>
+</html>

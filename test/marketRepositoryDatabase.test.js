@@ -43,6 +43,8 @@ function createFakeDatabase(driver, initialData = {}) {
       insertManyCalls: [],
       findFilters: [],
       updateCalls: [],
+      queryCalls: [],
+      failQuery: false,
       find: async (filter = {}) => {
         if (repository.failFind) throw new Error(`Injected ${name} read failure.`);
         repository.findFilters.push(structuredClone(filter));
@@ -62,6 +64,43 @@ function createFakeDatabase(driver, initialData = {}) {
     };
 
     if (driver === 'postgres') {
+      repository.query = async (query, params) => {
+        repository.queryCalls.push({ query, params: structuredClone(params) });
+        if (repository.failQuery) throw new Error('Injected database query failure.');
+        const [historyRows, assetUpdates, pruneRows] = params.map((value) => JSON.parse(value));
+
+        for (const history of historyRows) {
+          const index = tables.marketHistory.findIndex((record) =>
+            record.assetId === history.assetId && record.sequence === history.sequence
+          );
+          if (index === -1) tables.marketHistory.push(structuredClone(history));
+          else tables.marketHistory[index] = structuredClone(history);
+        }
+
+        let updatedAssetCount = 0;
+        for (const update of assetUpdates) {
+          const asset = tables.asset.find((record) => record.assetId === update.assetId);
+          if (!asset) continue;
+          Object.assign(asset, structuredClone(update));
+          updatedAssetCount += 1;
+        }
+
+        const pruneByAsset = new Map(pruneRows.map(({ assetId, sequence }) => [assetId, sequence]));
+        const historyCountBeforePrune = tables.marketHistory.length;
+        tables.marketHistory = tables.marketHistory.filter((record) =>
+          !pruneByAsset.has(record.assetId)
+          || record.sequence >= pruneByAsset.get(record.assetId)
+        );
+        const prunedCount = historyCountBeforePrune - tables.marketHistory.length;
+
+        return {
+          rows: [{
+            history_count: historyRows.length,
+            asset_count: updatedAssetCount,
+            pruned_count: prunedCount,
+          }],
+        };
+      };
       repository.update = async (filter, data) => {
         repository.updateCalls.push({
           filter: structuredClone(filter),
@@ -407,6 +446,163 @@ test('database state snapshots preserve other assets and their price history', a
     assert.ok(tables.marketHistory.some((tick) => tick.assetId === 'BTC-USD' && tick.sequence === 8));
     assert.ok(tables.marketHistory.some((tick) => tick.assetId === 'SIM' && tick.sequence === 2));
     assert.ok(tables.marketState.some((state) => state.assetId === 'BTC-USD'));
+  });
+});
+
+test('postgres batches ticker history, prices, and pruning in one query', async () => {
+  await withTemporaryRepository(async (dataDir) => {
+    const updatedAt = '2026-01-02T00:00:00.000Z';
+    const initialHistory = Array.from({ length: 50 }, (_, index) => ({
+      assetId: 'SIM',
+      sequence: index + 1,
+      price: 100 + index,
+      updatedAt: '2026-01-01T00:00:00.000Z',
+    }));
+    const altInitialHistory = {
+      assetId: 'ALT',
+      sequence: 1,
+      price: 250,
+      updatedAt: '2026-01-01T00:00:00.000Z',
+    };
+    const { database, tables } = createFakeDatabase('postgres', {
+      asset: [
+        {
+          assetId: 'SIM',
+          symbol: 'SIM',
+          currentPrice: 100,
+          createdAt: '2026-01-01T00:00:00.000Z',
+          updatedAt: '2026-01-01T00:00:00.000Z',
+        },
+        {
+          assetId: 'ALT',
+          symbol: 'ALT',
+          currentPrice: 250,
+          createdAt: '2026-01-01T00:00:00.000Z',
+          updatedAt: '2026-01-01T00:00:00.000Z',
+        },
+      ],
+      marketHistory: [...initialHistory, altInitialHistory],
+    });
+    const repository = new MarketRepository(dataDir);
+    repository.configureDatabase(database, 'postgres');
+    await repository.getAssets();
+    await repository.getMarketHistory('SIM', 50);
+
+    const latestHistory = Array.from({ length: 50 }, (_, index) => ({
+      assetId: 'SIM',
+      sequence: index + 51,
+      price: 151 + index,
+      updatedAt,
+    }));
+    const altTick = {
+      assetId: 'ALT',
+      sequence: 2,
+      price: 275.567,
+      updatedAt,
+    };
+    await Promise.all([
+      ...latestHistory.map((tick) =>
+        repository.persistMarketTick('SIM', tick, latestHistory)
+      ),
+      repository.persistMarketTick('ALT', altTick, [altInitialHistory, altTick]),
+    ]);
+
+    assert.equal(database.asset.queryCalls.length, 1);
+    assert.equal(database.asset.queryCalls[0].params.length, 3);
+    assert.match(database.asset.queryCalls[0].query, /ON CONFLICT \("assetId", "sequence"\)/);
+    assert.equal(tables.asset.find(({ assetId }) => assetId === 'SIM').currentPrice, 200);
+    assert.equal(tables.asset.find(({ assetId }) => assetId === 'ALT').currentPrice, 275.57);
+    const simHistory = tables.marketHistory.filter(({ assetId }) => assetId === 'SIM');
+    assert.equal(simHistory.length, 50);
+    assert.equal(Math.min(...simHistory.map(({ sequence }) => sequence)), 51);
+    assert.equal(Math.max(...simHistory.map(({ sequence }) => sequence)), 100);
+    assert.ok(tables.marketHistory.some(({ assetId, sequence }) =>
+      assetId === 'ALT' && sequence === 2
+    ));
+
+    const cachedAssets = JSON.parse(await readFile(path.join(dataDir, 'assets.json'), 'utf8'));
+    const cachedHistory = JSON.parse(
+      await readFile(path.join(dataDir, 'market-history.json'), 'utf8'),
+    );
+    assert.equal(cachedAssets.find(({ assetId }) => assetId === 'SIM').currentPrice, 200);
+    assert.equal(cachedAssets.find(({ assetId }) => assetId === 'ALT').currentPrice, 275.57);
+    const cachedSimHistory = cachedHistory.filter(({ assetId }) => assetId === 'SIM');
+    assert.equal(cachedSimHistory.length, 50);
+    assert.equal(Math.min(...cachedSimHistory.map(({ sequence }) => sequence)), 51);
+  });
+});
+
+test('postgres ticker batch failures are surfaced without changing the JSON cache', async () => {
+  await withTemporaryRepository(async (dataDir) => {
+    const updatedAt = '2026-01-02T00:00:00.000Z';
+    const { database, tables } = createFakeDatabase('postgres', {
+      asset: [{
+        assetId: 'SIM',
+        symbol: 'SIM',
+        currentPrice: 100,
+        createdAt: '2026-01-01T00:00:00.000Z',
+        updatedAt: '2026-01-01T00:00:00.000Z',
+      }],
+    });
+    const repository = new MarketRepository(dataDir);
+    repository.configureDatabase(database, 'postgres');
+    await repository.getAssets();
+    database.asset.failQuery = true;
+
+    await assert.rejects(
+      repository.persistMarketTick('SIM', {
+        assetId: 'SIM',
+        sequence: 1,
+        price: 123,
+        updatedAt,
+      }, [{
+        assetId: 'SIM',
+        sequence: 1,
+        price: 123,
+        updatedAt,
+      }]),
+      /Injected database query failure/,
+    );
+
+    assert.equal(tables.asset[0].currentPrice, 100);
+    const cachedAssets = JSON.parse(await readFile(path.join(dataDir, 'assets.json'), 'utf8'));
+    assert.equal(cachedAssets[0].currentPrice, 100);
+  });
+});
+
+test('mongo ticker updates retain the existing repository write flow', async () => {
+  await withTemporaryRepository(async (dataDir) => {
+    const updatedAt = '2026-01-02T00:00:00.000Z';
+    const { database, tables } = createFakeDatabase('mongo', {
+      asset: [{
+        assetId: 'SIM',
+        symbol: 'SIM',
+        currentPrice: 100,
+        createdAt: '2026-01-01T00:00:00.000Z',
+        updatedAt: '2026-01-01T00:00:00.000Z',
+      }],
+    });
+    const repository = new MarketRepository(dataDir);
+    repository.configureDatabase(database, 'mongo');
+    await repository.getAssets();
+    await repository.persistMarketTick('SIM', {
+      assetId: 'SIM',
+      sequence: 1,
+      price: 123.456,
+      updatedAt,
+    }, [{
+      assetId: 'SIM',
+      sequence: 1,
+      price: 123.456,
+      updatedAt,
+    }]);
+
+    assert.equal(tables.asset[0].currentPrice, 123.46);
+    assert.deepEqual(tables.marketHistory.map(({ assetId, sequence, price }) => ({
+      assetId,
+      sequence,
+      price,
+    })), [{ assetId: 'SIM', sequence: 1, price: 123.46 }]);
   });
 });
 

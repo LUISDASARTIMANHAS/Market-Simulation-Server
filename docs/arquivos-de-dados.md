@@ -16,7 +16,9 @@ Por padrão, PostgreSQL (`market-simulation-server`) é a fonte autoritativa dos
 
 ## Cache, inicialização e gravação
 
-No ticker ativo, cada ciclo persiste apenas o novo ponto de histórico; a remoção de pontos antigos do banco é agrupada a cada 50 atualizações. O cache JSON e a memória do ticker continuam limitados aos 50 pontos mais recentes.
+No ticker ativo, atualizações PostgreSQL recebidas em uma janela de 50 ms são agrupadas em uma única query parametrizada que grava os pontos de histórico, atualiza os preços e, quando necessário, remove pontos antigos. A poda é feita a cada 50 atualizações por ativo; o cache JSON e a memória do ticker continuam limitados aos 50 pontos mais recentes. MongoDB mantém o caminho de gravação existente.
+
+A biblioteca oferece `insertMany` e `updateMany`, mas não um *bulk upsert* para linhas com valores diferentes: `updateMany` aplica o mesmo conjunto de valores a todas as linhas correspondentes. O ticker usa a query SQL parametrizada do repositório PostgreSQL para fazer o lote heterogêneo em uma instrução.
 
 Os arquivos são JSON em UTF-8, formatados com indentação de dois espaços. Os arquivos de registros guardam listas; `market-state.json` guarda um objeto. Quando uma coleção ainda não existe, o servidor usa uma lista vazia como valor inicial; para o estado, usa um objeto.
 
@@ -40,4 +42,4 @@ O diretório `data/backups/` guarda snapshots e cópias de segurança criadas an
 - [Guia de Instalação e Configuração](instalacao-e-configuracao.md)
 - [Mecânica de Simulação do Mercado](mecanica-do-mercado.md)
 - [Arquitetura de Cluster e Sincronização](cluster-e-sincronizacao.md)
-- [Logs, Auditoria e Backups](backups-e-logs.md)
+- [Logs, Auditoria e Backups](backups-e-logs.md)

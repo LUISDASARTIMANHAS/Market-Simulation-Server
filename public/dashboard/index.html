@@ -18,6 +18,7 @@
       </a>
       <nav class="nav-tabs" aria-label="Navegação principal">
         <a class="tab-link active" href="/dashboard">Dashboard</a>
+        <a class="tab-link" href="/charts">Gráficos</a>
         <a class="tab-link" href="/wallet">Carteira</a>
         <a class="tab-link" href="/buy">Comprar</a>
         <a class="tab-link" href="/sell">Vender</a>
@@ -85,9 +86,15 @@
           <div class="panel-heading">
             <div>
               <p class="eyebrow">PREÇO ATUAL</p>
-              <h2>Ativo simulado (SIM)</h2>
+              <h2 id="chart-asset-title">Ativo simulado (SIM)</h2>
             </div>
-            <span class="sequence" id="sequence">—</span>
+            <div class="price-heading-controls">
+              <label class="sr-only" for="chart-asset-select">Ativo do gráfico</label>
+              <select id="chart-asset-select" aria-label="Selecionar ativo do gráfico">
+                <option value="SIM">SIM — Ativo Simulado</option>
+              </select>
+              <span class="sequence" id="sequence">—</span>
+            </div>
           </div>
 
           <div class="price-header-row">

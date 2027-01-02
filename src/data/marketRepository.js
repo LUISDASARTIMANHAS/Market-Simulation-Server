@@ -183,6 +183,8 @@ const DATABASE_CACHE_MARKER = 'market-simulation-json-cache-imported-v1';
 const DATABASE_IMPORT_BATCH_SIZE = 500;
 const DATABASE_ASSET_CACHE_TTL_MS = 5000;
 const DATABASE_HISTORY_PRUNE_INTERVAL = 50;
+const DATABASE_TICKER_BATCH_DELAY_MS = 50;
+const DATABASE_TICKER_BATCH_SIZE = 500;
 const databaseCollectionWriteQueues = new WeakMap();
 const databaseAssetReadCaches = new WeakMap();
 
@@ -283,6 +285,9 @@ export class MarketRepository {
     this.databaseInitialization = null;
     this.databaseAssetReadCache = null;
     this.marketHistoryWriteCounts = new Map();
+    this.pendingMarketTicks = [];
+    this.marketTickFlushTimer = null;
+    this.marketTickFlushPromise = null;
     this.collectionWriteQueues = new Map();
     this.paths = {
       categories: path.join(dataDir, 'categories.json'),
@@ -1098,6 +1103,239 @@ export class MarketRepository {
       'marketHistory',
       toDomainRecords(MarketHistory, history),
       validators.marketHistory,
+    );
+  }
+
+  async persistMarketTick(assetId, tick, history) {
+    if (!this.database || this.databaseDriver !== 'postgres') {
+      await this.appendAssetMarketHistory(assetId, history);
+      await this.updateAssetPrice(assetId, tick.price, tick.updatedAt);
+      return;
+    }
+
+    await this.ensureDatabaseInitialized();
+    if (!tick || typeof tick !== 'object') {
+      throw new Error('Invalid market tick data.');
+    }
+    if (!Array.isArray(history)) {
+      throw new Error('Invalid market history data.');
+    }
+
+    const normalizedTick = new MarketHistory({
+      assetId,
+      sequence: Number(tick.sequence),
+      price: roundMoney(Number(tick.price)),
+      updatedAt: tick.updatedAt || new Date().toISOString(),
+    });
+    const normalizedHistory = history
+      .filter((point) =>
+        Number.isInteger(point.sequence) && Number.isFinite(point.price) && point.price > 0
+      )
+      .map((point) => new MarketHistory({
+        assetId,
+        sequence: point.sequence,
+        price: roundMoney(point.price),
+        updatedAt: point.updatedAt || new Date().toISOString(),
+      }))
+      .slice(-50);
+
+    if (!validators.marketHistory([normalizedTick])
+      || !validators.marketHistory(normalizedHistory)
+      || !normalizedHistory.some((point) => point.sequence === normalizedTick.sequence)) {
+      throw new Error('Invalid market tick data.');
+    }
+
+    return new Promise((resolve, reject) => {
+      this.pendingMarketTicks.push({
+        assetId,
+        tick: toPlainRecord(normalizedTick),
+        history: normalizedHistory.map(toPlainRecord),
+        resolve,
+        reject,
+      });
+      this.scheduleMarketTickFlush();
+    });
+  }
+
+  scheduleMarketTickFlush() {
+    if (this.marketTickFlushTimer) return;
+    this.marketTickFlushTimer = setTimeout(() => {
+      this.marketTickFlushTimer = null;
+      this.flushMarketTickBatch();
+    }, DATABASE_TICKER_BATCH_DELAY_MS);
+  }
+
+  async flushMarketTickBatch() {
+    if (this.marketTickFlushPromise) return this.marketTickFlushPromise;
+    if (this.marketTickFlushTimer) {
+      clearTimeout(this.marketTickFlushTimer);
+      this.marketTickFlushTimer = null;
+    }
+
+    const batch = this.pendingMarketTicks.splice(0, DATABASE_TICKER_BATCH_SIZE);
+    if (batch.length === 0) return;
+
+    this.marketTickFlushPromise = this.persistMarketTickBatch(batch)
+      .then(() => batch.forEach(({ resolve }) => resolve()))
+      .catch((error) => batch.forEach(({ reject }) => reject(error)))
+      .finally(() => {
+        this.marketTickFlushPromise = null;
+        if (this.pendingMarketTicks.length > 0) this.scheduleMarketTickFlush();
+      });
+    return this.marketTickFlushPromise;
+  }
+
+  async persistMarketTickBatch(batch) {
+    await this.enqueueCollectionWrite('assets', () =>
+      this.enqueueCollectionWrite('marketHistory', async () => {
+        const historyRows = new Map();
+        const latestHistoryByAsset = new Map();
+        const latestTickByAsset = new Map();
+        const writesByAsset = new Map();
+
+        for (const entry of batch) {
+          historyRows.set(
+            `${entry.assetId}\u0000${entry.tick.sequence}`,
+            entry.tick,
+          );
+          latestHistoryByAsset.set(entry.assetId, entry.history);
+          latestTickByAsset.set(entry.assetId, entry.tick);
+          writesByAsset.set(entry.assetId, (writesByAsset.get(entry.assetId) || 0) + 1);
+        }
+
+        const assetUpdates = [...latestTickByAsset.entries()].map(([assetId, tick]) => ({
+          assetId,
+          currentPrice: tick.price,
+          updatedAt: tick.updatedAt,
+        }));
+        const nextWriteCounts = new Map();
+        const pruneByAsset = new Map();
+        for (const [assetId, writeCount] of writesByAsset) {
+          let nextCount = (this.marketHistoryWriteCounts.get(assetId) || 0) + writeCount;
+          if (nextCount >= DATABASE_HISTORY_PRUNE_INTERVAL) {
+            const oldestRetainedSequence = latestHistoryByAsset.get(assetId)[0].sequence;
+            pruneByAsset.set(assetId, oldestRetainedSequence);
+            nextCount %= DATABASE_HISTORY_PRUNE_INTERVAL;
+          }
+          nextWriteCounts.set(assetId, nextCount);
+        }
+
+        let cachedAssets = this.databaseAssetReadCache.records
+          || await readJson(this.paths.assets, null);
+        if (cachedAssets === null) {
+          cachedAssets = await this.getDatabaseRecords('assets');
+        }
+        if (!validators.assets(cachedAssets)) {
+          throw new Error('Invalid database or JSON cache for assets.');
+        }
+
+        const nextAssets = [...cachedAssets];
+        for (const update of assetUpdates) {
+          const index = nextAssets.findIndex((assetRecord) => assetRecord.assetId === update.assetId);
+          if (index === -1) throw new Error(`Asset not found: ${update.assetId}`);
+          nextAssets[index] = {
+            ...nextAssets[index],
+            currentPrice: update.currentPrice,
+            updatedAt: update.updatedAt,
+          };
+        }
+        if (!validators.assets(nextAssets)) {
+          throw new Error('Invalid asset data in ticker batch.');
+        }
+
+        let cachedHistory = await readJson(this.paths.marketHistory, null);
+        if (cachedHistory === null) {
+          cachedHistory = await this.getDatabaseRecords('marketHistory');
+        }
+        if (!validators.marketHistory(cachedHistory)) {
+          throw new Error('Invalid database or JSON cache for market history.');
+        }
+
+        const historyAssets = new Set(latestHistoryByAsset.keys());
+        const cachedPreserved = cachedHistory.filter((point) =>
+          point.assetId && !historyAssets.has(point.assetId)
+        );
+        const cachedLegacy = cachedHistory.filter((point) =>
+          !point.assetId && historyAssets.has(DEFAULT_ASSET_ID)
+        );
+        const nextHistory = toDomainRecords(MarketHistory, [
+          ...cachedPreserved,
+          ...cachedLegacy,
+          ...[...latestHistoryByAsset.values()].flat(),
+        ]);
+        if (!validators.marketHistory(nextHistory)) {
+          throw new Error('Invalid market history data in ticker batch.');
+        }
+
+        const repository = this.database[DATABASE_COLLECTIONS.assets.repository];
+        const result = await repository.query(
+          `WITH history_input AS (
+             SELECT "assetId", "sequence", "price", "updatedAt"
+             FROM jsonb_populate_recordset(NULL::public."marketHistory", $1::jsonb)
+           ),
+           asset_input AS (
+             SELECT "assetId", "currentPrice", "updatedAt"
+             FROM jsonb_populate_recordset(NULL::public.asset, $2::jsonb)
+           ),
+           prune_input AS (
+             SELECT "assetId", "sequence"
+             FROM jsonb_populate_recordset(NULL::public."marketHistory", $3::jsonb)
+           ),
+           history_write AS (
+             INSERT INTO public."marketHistory" ("assetId", "sequence", "price", "updatedAt")
+             SELECT "assetId", "sequence", "price", "updatedAt"
+             FROM history_input
+             ON CONFLICT ("assetId", "sequence") DO UPDATE
+               SET "price" = EXCLUDED."price", "updatedAt" = EXCLUDED."updatedAt"
+             RETURNING "assetId"
+           ),
+           asset_write AS (
+             UPDATE public.asset AS target
+             SET "currentPrice" = updates."currentPrice",
+                 "updatedAt" = updates."updatedAt"
+             FROM asset_input AS updates
+             WHERE target."assetId" = updates."assetId"
+             RETURNING target."assetId"
+           ),
+           history_prune AS (
+             DELETE FROM public."marketHistory" AS existing
+             USING prune_input AS cutoff
+             WHERE existing."assetId" = cutoff."assetId"
+               AND existing."sequence" < cutoff."sequence"
+             RETURNING existing."assetId"
+           )
+           SELECT
+             (SELECT count(*) FROM history_write) AS history_count,
+             (SELECT count(*) FROM asset_write) AS asset_count,
+             (SELECT count(*) FROM history_prune) AS pruned_count`,
+          [
+            JSON.stringify([...historyRows.values()]),
+            JSON.stringify(assetUpdates),
+            JSON.stringify([...pruneByAsset].map(([batchAssetId, sequence]) => ({
+              assetId: batchAssetId,
+              sequence,
+            }))),
+          ],
+        );
+
+        const counts = result && Array.isArray(result.rows) ? result.rows[0] : null;
+        if (!counts
+          || Number(counts.history_count) !== historyRows.size
+          || Number(counts.asset_count) !== assetUpdates.length) {
+          throw new Error('PostgreSQL did not persist the complete ticker batch.');
+        }
+
+        for (const [assetId, writeCount] of nextWriteCounts) {
+          this.marketHistoryWriteCounts.set(assetId, writeCount);
+        }
+
+        const refreshedAt = this.databaseAssetReadCache.records
+          ? this.databaseAssetReadCache.refreshedAt
+          : 0;
+        await writeJson(this.paths.assets, nextAssets, validators.assets);
+        this.rememberAssetReadCache(nextAssets, refreshedAt);
+        await writeJson(this.paths.marketHistory, nextHistory, validators.marketHistory);
+      }),
     );
   }
 

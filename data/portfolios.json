@@ -1,97 +1,23 @@
 [
   {
-    "accountId": "ab74ab24-d6e3-467f-8b3e-94a57f7e3e7d",
+    "accountId": "95344d2a-ec64-4c09-86b3-734498cf06b6",
     "assetId": "SIM",
-    "quantity": 7.51629174,
-    "averagePrice": 55.62,
-    "positions": [
-      {
-        "positionId": "pos-ab74ab24-d6e3-467f-8b3e-94a57f7e3e7d-init",
-        "orderId": "init-ab74ab24-d6e3-467f-8b3e-94a57f7e3e7d",
-        "buyPrice": 55.62,
-        "quantity": 7.51629174,
-        "initialQuantity": 7.51629174,
-        "totalCost": 418.06,
-        "createdAt": "2026-10-08T12:32:57.987Z"
-      }
-    ],
+    "quantity": 0,
+    "averagePrice": 0,
+    "positions": [],
     "realizedProfit": 0,
-    "createdAt": "2027-01-02T17:17:26.894Z",
-    "updatedAt": "2026-10-08T12:32:57.987Z",
+    "createdAt": "2027-01-02T17:43:11.636Z",
+    "updatedAt": "2026-10-20T19:15:49.374Z",
     "ativo": true
   },
   {
-    "accountId": "b1847fa0-1361-4737-95ad-e165aade13b0",
+    "accountId": "cad37905-2a2c-4ee3-98e2-419fb4dd7a40",
     "assetId": "SIM",
-    "quantity": 291.02277879,
-    "averagePrice": 106.94,
-    "positions": [
-      {
-        "positionId": "4df95d29-b62b-4909-bc45-50a4d489e668",
-        "orderId": "fe9ff068-a314-4026-975c-796958af77b5",
-        "buyPrice": 112.98,
-        "quantity": 21.1892548,
-        "initialQuantity": 36.4755709,
-        "totalCost": 2393.96,
-        "createdAt": "2026-11-20T12:00:58.452Z"
-      },
-      {
-        "positionId": "b40faa24-d758-4426-bdf2-980c4b8679be",
-        "orderId": "c58893bd-c3a5-4b93-9e7b-d021d0cd3b7a",
-        "buyPrice": 106.17,
-        "quantity": 47.09428275,
-        "initialQuantity": 47.09428275,
-        "totalCost": 5000,
-        "createdAt": "2026-11-20T12:10:10.150Z"
-      },
-      {
-        "positionId": "fad12b27-be8b-4a21-96df-422b6f2e3a20",
-        "orderId": "ab82be45-f414-4f1a-a492-18dbaddbedc9",
-        "buyPrice": 108.29,
-        "quantity": 42.52830363,
-        "initialQuantity": 42.52830363,
-        "totalCost": 4605.39,
-        "createdAt": "2026-11-20T12:10:11.542Z"
-      },
-      {
-        "positionId": "b92c4c05-7180-4bcc-ad12-3aa47d139576",
-        "orderId": "6b17332b-262a-4ac6-9a9a-8f26d03d4112",
-        "buyPrice": 101.27,
-        "quantity": 49.37296337,
-        "initialQuantity": 49.37296337,
-        "totalCost": 5000,
-        "createdAt": "2026-11-20T12:22:19.556Z"
-      },
-      {
-        "positionId": "9c86eff9-e59d-4018-8ac7-e800a3f4fb9b",
-        "orderId": "3a5e55c1-3042-4c7c-804f-c8009c6dc046",
-        "buyPrice": 107.48,
-        "quantity": 43.75,
-        "initialQuantity": 43.75,
-        "totalCost": 4702.25,
-        "createdAt": "2026-11-20T12:22:22.052Z"
-      },
-      {
-        "positionId": "1a79f0e5-4e9c-4510-bbe4-43305da734cb",
-        "orderId": "dc2cf062-778e-4a9c-824b-903b340b38be",
-        "buyPrice": 104.3,
-        "quantity": 47.93863854,
-        "initialQuantity": 47.93863854,
-        "totalCost": 5000,
-        "createdAt": "2026-11-20T12:33:28.762Z"
-      },
-      {
-        "positionId": "bfb695cc-a4d3-46ac-8189-197cb4e9e6bd",
-        "orderId": "70b91e4d-5d49-42a8-b07f-e58894e53f93",
-        "buyPrice": 112.9,
-        "quantity": 39.1493357,
-        "initialQuantity": 39.1493357,
-        "totalCost": 4419.96,
-        "createdAt": "2026-11-20T12:33:30.357Z"
-      }
-    ],
+    "quantity": 0,
+    "averagePrice": 0,
+    "positions": [],
     "realizedProfit": 0,
-    "createdAt": "2027-01-02T17:17:26.894Z",
+    "createdAt": "2027-01-02T17:43:11.636Z",
     "updatedAt": "2026-11-20T01:57:11.444Z",
     "ativo": true
   },
@@ -184,7 +110,7 @@
       }
     ],
     "realizedProfit": 0,
-    "createdAt": "2027-01-02T17:17:26.894Z",
+    "createdAt": "2027-01-02T17:43:11.636Z",
     "updatedAt": "2026-11-20T01:57:11.444Z",
     "ativo": true
   },
@@ -195,7 +121,7 @@
     "averagePrice": 0,
     "positions": [],
     "realizedProfit": 0,
-    "createdAt": "2027-01-02T17:17:26.894Z",
+    "createdAt": "2027-01-02T17:43:11.636Z",
     "updatedAt": "2026-11-20T01:57:11.444Z",
     "ativo": true
   },
@@ -206,93 +132,7 @@
     "averagePrice": 0,
     "positions": [],
     "realizedProfit": 0,
-    "createdAt": "2027-01-02T17:17:26.894Z",
-    "updatedAt": "2026-11-20T01:57:11.444Z",
-    "ativo": true
-  },
-  {
-    "accountId": "3ddb7b99-64e7-40c3-b6bd-2c68eccc8c31",
-    "assetId": "SIM",
-    "quantity": 17.71764253,
-    "averagePrice": 51.92,
-    "positions": [
-      {
-        "positionId": "pos-3ddb7b99-64e7-40c3-b6bd-2c68eccc8c31-init",
-        "orderId": "init-3ddb7b99-64e7-40c3-b6bd-2c68eccc8c31",
-        "buyPrice": 51.92,
-        "quantity": 17.71764253,
-        "initialQuantity": 17.71764253,
-        "totalCost": 919.9,
-        "createdAt": "2026-10-08T12:42:24.315Z"
-      }
-    ],
-    "realizedProfit": 0,
-    "createdAt": "2027-01-02T17:17:26.894Z",
-    "updatedAt": "2026-10-08T12:42:24.315Z",
-    "ativo": true
-  },
-  {
-    "accountId": "b7fb415a-6524-446b-b0de-7deeb03149b6",
-    "assetId": "SIM",
-    "quantity": 1.7232466,
-    "averagePrice": 58.03,
-    "positions": [
-      {
-        "positionId": "pos-b7fb415a-6524-446b-b0de-7deeb03149b6-init",
-        "orderId": "init-b7fb415a-6524-446b-b0de-7deeb03149b6",
-        "buyPrice": 58.03,
-        "quantity": 1.7232466,
-        "initialQuantity": 1.7232466,
-        "totalCost": 100,
-        "createdAt": "2026-10-08T12:45:17.983Z"
-      }
-    ],
-    "realizedProfit": 0,
-    "createdAt": "2027-01-02T17:17:26.894Z",
-    "updatedAt": "2026-10-08T12:45:17.983Z",
-    "ativo": true
-  },
-  {
-    "accountId": "e0c2bd18-9e98-41ee-8513-a263a491f41e",
-    "assetId": "SIM",
-    "quantity": 0,
-    "averagePrice": 0,
-    "positions": [],
-    "realizedProfit": 0,
-    "createdAt": "2027-01-02T17:17:26.894Z",
-    "updatedAt": "2026-10-09T02:16:01.776Z",
-    "ativo": true
-  },
-  {
-    "accountId": "d207e449-cec9-4828-939f-2ea267e5cb86",
-    "assetId": "SIM",
-    "quantity": 0,
-    "averagePrice": 0,
-    "positions": [],
-    "realizedProfit": 0,
-    "createdAt": "2027-01-02T17:17:26.894Z",
-    "updatedAt": "2026-10-15T16:54:00.585Z",
-    "ativo": true
-  },
-  {
-    "accountId": "95344d2a-ec64-4c09-86b3-734498cf06b6",
-    "assetId": "SIM",
-    "quantity": 0,
-    "averagePrice": 0,
-    "positions": [],
-    "realizedProfit": 0,
-    "createdAt": "2027-01-02T17:17:26.894Z",
-    "updatedAt": "2026-10-20T19:15:49.374Z",
-    "ativo": true
-  },
-  {
-    "accountId": "cad37905-2a2c-4ee3-98e2-419fb4dd7a40",
-    "assetId": "SIM",
-    "quantity": 0,
-    "averagePrice": 0,
-    "positions": [],
-    "realizedProfit": 0,
-    "createdAt": "2027-01-02T17:17:26.894Z",
+    "createdAt": "2027-01-02T17:43:11.636Z",
     "updatedAt": "2026-11-20T01:57:11.444Z",
     "ativo": true
   },
@@ -303,7 +143,7 @@
     "averagePrice": 0,
     "positions": [],
     "realizedProfit": 0,
-    "createdAt": "2027-01-02T17:17:26.894Z",
+    "createdAt": "2027-01-02T17:43:11.636Z",
     "updatedAt": "2026-11-20T01:57:11.444Z",
     "ativo": true
   },
@@ -324,7 +164,7 @@
       }
     ],
     "realizedProfit": 0,
-    "createdAt": "2027-01-02T17:17:26.894Z",
+    "createdAt": "2027-01-02T17:43:11.636Z",
     "updatedAt": "2026-11-20T01:57:11.444Z",
     "ativo": true
   },
@@ -624,8 +464,72 @@
       }
     ],
     "realizedProfit": 0,
-    "createdAt": "2027-01-02T17:17:26.894Z",
+    "createdAt": "2027-01-02T17:43:11.636Z",
     "updatedAt": "2026-11-20T01:57:11.444Z",
+    "ativo": true
+  },
+  {
+    "accountId": "3ddb7b99-64e7-40c3-b6bd-2c68eccc8c31",
+    "assetId": "SIM",
+    "quantity": 17.71764253,
+    "averagePrice": 51.92,
+    "positions": [
+      {
+        "positionId": "pos-3ddb7b99-64e7-40c3-b6bd-2c68eccc8c31-init",
+        "orderId": "init-3ddb7b99-64e7-40c3-b6bd-2c68eccc8c31",
+        "buyPrice": 51.92,
+        "quantity": 17.71764253,
+        "initialQuantity": 17.71764253,
+        "totalCost": 919.9,
+        "createdAt": "2026-10-08T12:42:24.315Z"
+      }
+    ],
+    "realizedProfit": 0,
+    "createdAt": "2027-01-02T17:43:11.636Z",
+    "updatedAt": "2026-10-08T12:42:24.315Z",
+    "ativo": true
+  },
+  {
+    "accountId": "b7fb415a-6524-446b-b0de-7deeb03149b6",
+    "assetId": "SIM",
+    "quantity": 1.7232466,
+    "averagePrice": 58.03,
+    "positions": [
+      {
+        "positionId": "pos-b7fb415a-6524-446b-b0de-7deeb03149b6-init",
+        "orderId": "init-b7fb415a-6524-446b-b0de-7deeb03149b6",
+        "buyPrice": 58.03,
+        "quantity": 1.7232466,
+        "initialQuantity": 1.7232466,
+        "totalCost": 100,
+        "createdAt": "2026-10-08T12:45:17.983Z"
+      }
+    ],
+    "realizedProfit": 0,
+    "createdAt": "2027-01-02T17:43:11.636Z",
+    "updatedAt": "2026-10-08T12:45:17.983Z",
+    "ativo": true
+  },
+  {
+    "accountId": "e0c2bd18-9e98-41ee-8513-a263a491f41e",
+    "assetId": "SIM",
+    "quantity": 0,
+    "averagePrice": 0,
+    "positions": [],
+    "realizedProfit": 0,
+    "createdAt": "2027-01-02T17:43:11.636Z",
+    "updatedAt": "2026-10-09T02:16:01.776Z",
+    "ativo": true
+  },
+  {
+    "accountId": "d207e449-cec9-4828-939f-2ea267e5cb86",
+    "assetId": "SIM",
+    "quantity": 0,
+    "averagePrice": 0,
+    "positions": [],
+    "realizedProfit": 0,
+    "createdAt": "2027-01-02T17:43:11.636Z",
+    "updatedAt": "2026-10-15T16:54:00.585Z",
     "ativo": true
   },
   {
@@ -771,7 +675,7 @@
       }
     ],
     "realizedProfit": 0,
-    "createdAt": "2027-01-02T17:17:26.894Z",
+    "createdAt": "2027-01-02T17:43:11.636Z",
     "updatedAt": "2026-11-20T01:57:11.444Z",
     "ativo": true
   },
@@ -909,72 +813,104 @@
       }
     ],
     "realizedProfit": 0,
-    "createdAt": "2027-01-02T17:17:26.894Z",
+    "createdAt": "2027-01-02T17:43:11.636Z",
     "updatedAt": "2026-11-20T01:57:11.444Z",
     "ativo": true
   },
   {
-    "accountId": "6f1e31e1-e890-4af7-93ad-3e77ebff7248",
+    "accountId": "ab74ab24-d6e3-467f-8b3e-94a57f7e3e7d",
     "assetId": "SIM",
-    "quantity": 0.75233223,
-    "averagePrice": 99.69,
+    "quantity": 7.51629174,
+    "averagePrice": 55.62,
     "positions": [
       {
-        "positionId": "7a79a21c-b193-4584-93a1-29e6f9ef2d84",
-        "orderId": "bb474cca-dc14-44fc-8079-eccca84790ae",
-        "buyPrice": 99.69,
-        "quantity": 0.75233223,
-        "initialQuantity": 1.50466446,
-        "totalCost": 75,
-        "createdAt": "2027-01-02T17:13:37.322Z"
+        "positionId": "pos-ab74ab24-d6e3-467f-8b3e-94a57f7e3e7d-init",
+        "orderId": "init-ab74ab24-d6e3-467f-8b3e-94a57f7e3e7d",
+        "buyPrice": 55.62,
+        "quantity": 7.51629174,
+        "initialQuantity": 7.51629174,
+        "totalCost": 418.06,
+        "createdAt": "2026-10-08T12:32:57.987Z"
       }
     ],
     "realizedProfit": 0,
-    "createdAt": "2027-01-02T17:17:26.894Z",
-    "updatedAt": "2027-01-02T17:13:36.027Z",
+    "createdAt": "2027-01-02T17:43:11.636Z",
+    "updatedAt": "2026-10-08T12:32:57.987Z",
     "ativo": true
   },
   {
-    "accountId": "16f287a7-242f-4b7c-bf58-7bd458fe232a",
+    "accountId": "b1847fa0-1361-4737-95ad-e165aade13b0",
     "assetId": "SIM",
-    "quantity": 0,
-    "averagePrice": 0,
-    "positions": [],
-    "realizedProfit": 0,
-    "createdAt": "2027-01-02T17:17:26.894Z",
-    "updatedAt": "2027-01-02T17:14:11.306Z",
-    "ativo": true
-  },
-  {
-    "accountId": "c31110e6-507d-475c-814d-07a9592ea808",
-    "assetId": "SIM",
-    "quantity": 0,
-    "averagePrice": 0,
-    "positions": [],
-    "realizedProfit": 0,
-    "createdAt": "2027-01-02T17:17:26.894Z",
-    "updatedAt": "2027-01-02T17:14:12.355Z",
-    "ativo": true
-  },
-  {
-    "accountId": "2c9043bc-e2ef-45f1-8225-a52fd96f20f4",
-    "assetId": "SIM",
-    "quantity": 0.74790586,
-    "averagePrice": 100.28,
+    "quantity": 291.02277879,
+    "averagePrice": 106.94,
     "positions": [
       {
-        "positionId": "9b7ec18e-0a1d-4135-89e0-476bf6ab4e4d",
-        "orderId": "0f7c4d72-813e-4bbd-8644-14c2a88457f6",
-        "buyPrice": 100.28,
-        "quantity": 0.74790586,
-        "initialQuantity": 1.49581173,
-        "totalCost": 75,
-        "createdAt": "2027-01-02T17:17:25.138Z"
+        "positionId": "4df95d29-b62b-4909-bc45-50a4d489e668",
+        "orderId": "fe9ff068-a314-4026-975c-796958af77b5",
+        "buyPrice": 112.98,
+        "quantity": 21.1892548,
+        "initialQuantity": 36.4755709,
+        "totalCost": 2393.96,
+        "createdAt": "2026-11-20T12:00:58.452Z"
+      },
+      {
+        "positionId": "b40faa24-d758-4426-bdf2-980c4b8679be",
+        "orderId": "c58893bd-c3a5-4b93-9e7b-d021d0cd3b7a",
+        "buyPrice": 106.17,
+        "quantity": 47.09428275,
+        "initialQuantity": 47.09428275,
+        "totalCost": 5000,
+        "createdAt": "2026-11-20T12:10:10.150Z"
+      },
+      {
+        "positionId": "fad12b27-be8b-4a21-96df-422b6f2e3a20",
+        "orderId": "ab82be45-f414-4f1a-a492-18dbaddbedc9",
+        "buyPrice": 108.29,
+        "quantity": 42.52830363,
+        "initialQuantity": 42.52830363,
+        "totalCost": 4605.39,
+        "createdAt": "2026-11-20T12:10:11.542Z"
+      },
+      {
+        "positionId": "b92c4c05-7180-4bcc-ad12-3aa47d139576",
+        "orderId": "6b17332b-262a-4ac6-9a9a-8f26d03d4112",
+        "buyPrice": 101.27,
+        "quantity": 49.37296337,
+        "initialQuantity": 49.37296337,
+        "totalCost": 5000,
+        "createdAt": "2026-11-20T12:22:19.556Z"
+      },
+      {
+        "positionId": "9c86eff9-e59d-4018-8ac7-e800a3f4fb9b",
+        "orderId": "3a5e55c1-3042-4c7c-804f-c8009c6dc046",
+        "buyPrice": 107.48,
+        "quantity": 43.75,
+        "initialQuantity": 43.75,
+        "totalCost": 4702.25,
+        "createdAt": "2026-11-20T12:22:22.052Z"
+      },
+      {
+        "positionId": "1a79f0e5-4e9c-4510-bbe4-43305da734cb",
+        "orderId": "dc2cf062-778e-4a9c-824b-903b340b38be",
+        "buyPrice": 104.3,
+        "quantity": 47.93863854,
+        "initialQuantity": 47.93863854,
+        "totalCost": 5000,
+        "createdAt": "2026-11-20T12:33:28.762Z"
+      },
+      {
+        "positionId": "bfb695cc-a4d3-46ac-8189-197cb4e9e6bd",
+        "orderId": "70b91e4d-5d49-42a8-b07f-e58894e53f93",
+        "buyPrice": 112.9,
+        "quantity": 39.1493357,
+        "initialQuantity": 39.1493357,
+        "totalCost": 4419.96,
+        "createdAt": "2026-11-20T12:33:30.357Z"
       }
     ],
     "realizedProfit": 0,
-    "createdAt": "2027-01-02T17:17:26.894Z",
-    "updatedAt": "2027-01-02T17:17:21.746Z",
+    "createdAt": "2027-01-02T17:43:11.636Z",
+    "updatedAt": "2026-11-20T01:57:11.444Z",
     "ativo": true
   }
 ]
