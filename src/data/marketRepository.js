@@ -167,12 +167,103 @@ const validators = {
  * Camada Central de Acesso aos Dados do Mercado (Repositório).
  * Abstrai operações nos arquivos JSON e prepara interface compatível com MongoDB.
  */
+const DATABASE_COLLECTIONS = {
+  categories: { repository: 'category', keyFields: ['categoryId'], idColumn: 'cod_category' },
+  accounts: { repository: 'account', keyFields: ['accountId'], idColumn: 'cod_account' },
+  assets: { repository: 'asset', keyFields: ['assetId'], idColumn: 'cod_asset' },
+  portfolios: { repository: 'portifolio', keyFields: ['accountId', 'assetId'], idColumn: 'cod_portifolio' },
+  orders: { repository: 'order', keyFields: ['orderId'], idColumn: 'cod_order' },
+  trades: { repository: 'trade', keyFields: ['tradeId'], idColumn: 'cod_trade' },
+  marketHistory: { repository: 'marketHistory', keyFields: ['assetId', 'sequence'], idColumn: 'cod_marketHistory' },
+  marketEvents: { repository: 'marketEvent', keyFields: ['eventId'], idColumn: 'cod_marketEvent' },
+  marketState: { repository: 'marketState', keyFields: ['assetId'], idColumn: 'cod_marketState' },
+};
+
+const DATABASE_CACHE_MARKER = 'market-simulation-json-cache-imported-v1';
+const databaseCollectionWriteQueues = new WeakMap();
+
+function getDatabaseCollectionWriteQueues(database) {
+  let queues = databaseCollectionWriteQueues.get(database);
+  if (!queues) {
+    queues = new Map();
+    databaseCollectionWriteQueues.set(database, queues);
+  }
+  return queues;
+}
+
+const toPlainRecord = (record) => JSON.parse(JSON.stringify(record));
+const stableStringify = (value) => JSON.stringify(value, (_key, item) => {
+  if (!item || typeof item !== 'object' || Array.isArray(item)) return item;
+  return Object.fromEntries(Object.keys(item).sort().map((key) => [key, item[key]]));
+});
+
+function databaseRecordKey(collectionName, record) {
+  const { keyFields } = DATABASE_COLLECTIONS[collectionName];
+  return keyFields.map((field) => {
+    if (record[field] === undefined || record[field] === null) {
+      throw new Error(`Registro de ${collectionName} sem chave ${field}.`);
+    }
+    return `${field}:${record[field]}`;
+  }).join('\u0000');
+}
+
+function databaseRecordFilter(collectionName, record) {
+  return Object.fromEntries(
+    DATABASE_COLLECTIONS[collectionName].keyFields.map((field) => [field, record[field]]),
+  );
+}
+
+function normalizeDatabaseRecord(collectionName, record) {
+  const normalized = { ...record };
+  const { idColumn } = DATABASE_COLLECTIONS[collectionName];
+
+  delete normalized._id;
+  delete normalized[idColumn];
+
+  const dateFields = {
+    categories: ['createdAt', 'updatedAt'],
+    accounts: ['createdAt', 'updatedAt'],
+    assets: ['createdAt', 'updatedAt'],
+    portfolios: ['createdAt', 'updatedAt'],
+    orders: ['timestamp', 'executedAt', 'createdAt', 'updatedAt'],
+    trades: ['createdAt', 'updatedAt'],
+    marketHistory: ['updatedAt'],
+    marketEvents: ['occurredAt'],
+    marketState: ['nextMarketEventAt', 'updatedAt'],
+  }[collectionName];
+
+  for (const field of dateFields) {
+    if (normalized[field] instanceof Date) {
+      normalized[field] = normalized[field].toISOString();
+    }
+  }
+
+  if (collectionName === 'marketHistory' || collectionName === 'marketState') {
+    normalized.sequence = Number(normalized.sequence);
+  }
+  if (collectionName === 'marketState') {
+    normalized.syncRevision = Number(normalized.syncRevision);
+    if (normalized.latestMarketEvent?.occurredAt instanceof Date) {
+      normalized.latestMarketEvent = {
+        ...normalized.latestMarketEvent,
+        occurredAt: normalized.latestMarketEvent.occurredAt.toISOString(),
+      };
+    }
+  }
+
+  return normalized;
+}
+
 export class MarketRepository {
   /**
    * @param {string} dataDir
    */
   constructor(dataDir = DATA_DIRECTORY) {
     this.dataDir = dataDir;
+    this.database = null;
+    this.databaseDriver = null;
+    this.databaseInitialization = null;
+    this.collectionWriteQueues = new Map();
     this.paths = {
       categories: path.join(dataDir, 'categories.json'),
       accounts: path.join(dataDir, 'accounts.json'),
@@ -186,6 +277,223 @@ export class MarketRepository {
     };
   }
 
+  configureDatabase(database, databaseDriver) {
+    if (!database || !['postgres', 'mongo'].includes(databaseDriver)) {
+      throw new Error('Database configuration is invalid.');
+    }
+    this.database = database;
+    this.databaseDriver = databaseDriver;
+    this.databaseInitialization = null;
+    this.collectionWriteQueues = getDatabaseCollectionWriteQueues(database);
+  }
+
+  async ensureDatabaseInitialized() {
+    if (!this.database) return;
+    if (!this.databaseInitialization) {
+      this.databaseInitialization = this.initializeDatabase();
+    }
+    try {
+      await this.databaseInitialization;
+    } catch (error) {
+      this.databaseInitialization = null;
+      throw error;
+    }
+  }
+
+  async getDatabaseRecords(collectionName) {
+    const repository = this.database[DATABASE_COLLECTIONS[collectionName].repository];
+    const records = await repository.find({});
+    if (!Array.isArray(records)) {
+      throw new Error(`Database returned invalid records for ${collectionName}.`);
+    }
+    const normalized = records.map((record) => normalizeDatabaseRecord(collectionName, record));
+
+    if (collectionName === 'marketHistory') {
+      normalized.sort((left, right) =>
+        left.assetId.localeCompare(right.assetId) || left.sequence - right.sequence
+      );
+    } else if (collectionName === 'marketEvents') {
+      normalized.sort((left, right) => Date.parse(right.occurredAt) - Date.parse(left.occurredAt));
+    } else if (collectionName === 'orders' || collectionName === 'trades') {
+      normalized.sort((left, right) => Date.parse(right.createdAt) - Date.parse(left.createdAt));
+    } else if (collectionName === 'assets') {
+      normalized.sort((left, right) => {
+        if (left.assetId === right.assetId) return 0;
+        if (left.assetId === DEFAULT_ASSET_ID) return -1;
+        if (right.assetId === DEFAULT_ASSET_ID) return 1;
+        return left.assetId.localeCompare(right.assetId);
+      });
+    }
+
+    return normalized;
+  }
+
+  async upsertDatabaseRecord(collectionName, record) {
+    const repository = this.database[DATABASE_COLLECTIONS[collectionName].repository];
+    const data = toPlainRecord(record);
+
+    if (this.databaseDriver === 'postgres') {
+      return repository.upsert(data, DATABASE_COLLECTIONS[collectionName].keyFields);
+    }
+
+    return repository.update(databaseRecordFilter(collectionName, data), data);
+  }
+
+  async writeDatabaseCollection(collectionName, records) {
+    const repository = this.database[DATABASE_COLLECTIONS[collectionName].repository];
+    const keyFields = DATABASE_COLLECTIONS[collectionName].keyFields;
+    const existing = await this.getDatabaseRecords(collectionName);
+    const existingByKey = new Map();
+    for (const record of existing) {
+      const key = databaseRecordKey(collectionName, record);
+      if (existingByKey.has(key)) {
+        throw new Error(`Duplicate database key found in ${collectionName}.`);
+      }
+      existingByKey.set(key, record);
+    }
+    const nextByKey = new Map();
+
+    for (const record of records) {
+      const data = toPlainRecord(record);
+      const key = databaseRecordKey(collectionName, data);
+      if (nextByKey.has(key)) {
+        throw new Error(`Chave duplicada ao persistir ${collectionName}.`);
+      }
+      nextByKey.set(key, data);
+      const previous = existingByKey.get(key);
+      if (!previous || stableStringify(previous) !== stableStringify(data)) {
+        await this.upsertDatabaseRecord(collectionName, data);
+      }
+    }
+
+    const removed = [...existingByKey.entries()]
+      .filter(([key]) => !nextByKey.has(key))
+      .map(([, record]) => record);
+
+    if (removed.length > 0) {
+      if (this.databaseDriver === 'mongo') {
+        for (const record of removed) {
+          await repository.delete(databaseRecordFilter(collectionName, record));
+        }
+      } else if (keyFields.length === 1) {
+        const values = removed.map((record) => record[keyFields[0]]);
+        await repository.deleteMany({ [keyFields[0]]: { $in: values } });
+      } else {
+        for (const record of removed) {
+          await repository.deleteMany(databaseRecordFilter(collectionName, record));
+        }
+      }
+    }
+  }
+
+  async initializeDatabase() {
+    const settings = this.database.settings;
+    const markerFilter = this.databaseDriver === 'mongo'
+      ? { _id: DATABASE_CACHE_MARKER }
+      : { settingKey: DATABASE_CACHE_MARKER };
+    const existingMarker = await settings.find(markerFilter);
+    if (existingMarker.length > 0) return;
+
+    for (const collectionName of Object.keys(DATABASE_COLLECTIONS)) {
+      const cache = await readJson(
+        this.paths[collectionName],
+        collectionName === 'marketState' ? null : [],
+      );
+      const cacheRecords = collectionName === 'marketState'
+        ? (cache && typeof cache === 'object' && !Array.isArray(cache) ? [cache] : [])
+        : (Array.isArray(cache) ? cache : []);
+      if (cacheRecords.length === 0) continue;
+
+      const validator = validators[collectionName];
+      const isValid = collectionName === 'marketState'
+        ? validator(cacheRecords[0])
+        : validator(cacheRecords);
+      if (!isValid) {
+        throw new Error(`Invalid JSON cache for ${collectionName} migration.`);
+      }
+
+      const existing = await this.getDatabaseRecords(collectionName);
+      const existingKeys = new Set(
+        existing.map((record) => databaseRecordKey(collectionName, record)),
+      );
+      for (const record of cacheRecords) {
+        const data = toPlainRecord(record);
+        const key = databaseRecordKey(collectionName, data);
+        if (!existingKeys.has(key)) {
+          await this.upsertDatabaseRecord(collectionName, data);
+          existingKeys.add(key);
+        }
+      }
+    }
+
+    const now = new Date().toISOString();
+    const marker = {
+      settingKey: DATABASE_CACHE_MARKER,
+      settingValue: true,
+      createdAt: now,
+      updatedAt: now,
+    };
+    if (this.databaseDriver === 'mongo') {
+      await settings.update({ _id: DATABASE_CACHE_MARKER }, marker);
+    } else {
+      await settings.upsert(marker, ['settingKey']);
+    }
+  }
+
+  async readCollection(collectionName, fallback = []) {
+    const filePath = this.paths[collectionName];
+    if (!this.database) return readJson(filePath, fallback);
+
+    await this.ensureDatabaseInitialized();
+    const pendingWrite = this.collectionWriteQueues.get(collectionName);
+    if (pendingWrite) await pendingWrite;
+    const records = await this.getDatabaseRecords(collectionName);
+    if (!validators[collectionName](records)) {
+      throw new Error(`Invalid database data for ${collectionName}.`);
+    }
+    await this.writeCacheIfChanged(collectionName, records, validators[collectionName], fallback);
+    return records;
+  }
+
+  async writeCacheIfChanged(collectionName, records, validator, fallback = []) {
+    const current = await readJson(this.paths[collectionName], fallback);
+    if (stableStringify(current) !== stableStringify(records)) {
+      await writeJson(this.paths[collectionName], records, validator);
+    }
+  }
+
+  async writeCollection(collectionName, records, validator) {
+    if (validator(records) === false) {
+      throw new Error(`Validation failed while saving ${collectionName}.`);
+    }
+
+    if (!this.database) {
+      await writeJson(this.paths[collectionName], records, validator);
+      return;
+    }
+
+    await this.ensureDatabaseInitialized();
+    await this.enqueueCollectionWrite(collectionName, async () => {
+      await this.writeDatabaseCollection(collectionName, records);
+      await this.writeCacheIfChanged(collectionName, records, validator);
+    });
+  }
+
+  async enqueueCollectionWrite(collectionName, operation) {
+    const previousWrite = this.collectionWriteQueues.get(collectionName) || Promise.resolve();
+    const currentWrite = previousWrite
+      .catch(() => {})
+      .then(operation);
+    this.collectionWriteQueues.set(collectionName, currentWrite);
+    try {
+      await currentWrite;
+    } finally {
+      if (this.collectionWriteQueues.get(collectionName) === currentWrite) {
+        this.collectionWriteQueues.delete(collectionName);
+      }
+    }
+  }
+
   // ==================== OPERAÇÕES DE CONTAS ====================
 
   /**
@@ -193,7 +501,7 @@ export class MarketRepository {
    * @returns {Promise<Array<object>>}
    */
   async getAccounts() {
-    const list = await readJson(this.paths.accounts, []);
+    const list = await this.readCollection('accounts', []);
     return Array.isArray(list) ? toDomainRecords(account, list) : [];
   }
 
@@ -249,7 +557,7 @@ export class MarketRepository {
       updatedAt: accountData.updatedAt || accountData.createdAt || new Date().toISOString(),
     });
     accounts.push(newAccount);
-    await writeJson(this.paths.accounts, accounts, validators.accounts);
+    await this.writeCollection('accounts', accounts, validators.accounts);
     return newAccount;
   }
 
@@ -272,14 +580,14 @@ export class MarketRepository {
       updatedAt: new Date().toISOString(),
     });
     accounts[index] = updated;
-    await writeJson(this.paths.accounts, accounts, validators.accounts);
+    await this.writeCollection('accounts', accounts, validators.accounts);
     return updated;
   }
 
   // ==================== OPERAÇÕES DE CATEGORIAS ====================
 
   async getCategories() {
-    const list = await readJson(this.paths.categories, []);
+    const list = await this.readCollection('categories', []);
     if (list.length === 0) {
       const now = new Date().toISOString();
       const seeded = DEFAULT_CATEGORIES.map((categoryData) => new category({
@@ -287,7 +595,7 @@ export class MarketRepository {
         createdAt: now,
         updatedAt: now,
       }));
-      await writeJson(this.paths.categories, seeded, validators.categories);
+      await this.writeCollection('categories', seeded, validators.categories);
       return seeded;
     }
     return toDomainRecords(category, list);
@@ -328,7 +636,7 @@ export class MarketRepository {
     } else {
       categories.push(updatedCategory);
     }
-    await writeJson(this.paths.categories, categories, validators.categories);
+    await this.writeCollection('categories', categories, validators.categories);
     return updatedCategory;
   }
 
@@ -339,7 +647,7 @@ export class MarketRepository {
    * @returns {Promise<Array<object>>}
    */
   async getAssets() {
-    const list = await readJson(this.paths.assets, []);
+    const list = await this.readCollection('assets', []);
     return Array.isArray(list) ? toDomainRecords(asset, list) : [];
   }
 
@@ -424,7 +732,7 @@ export class MarketRepository {
     } else {
       assets.push(updated);
     }
-    await writeJson(this.paths.assets, assets, validators.assets);
+    await this.writeCollection('assets', assets, validators.assets);
     return updated;
   }
 
@@ -460,7 +768,7 @@ export class MarketRepository {
     }
 
     if (added.length > 0) {
-      await writeJson(this.paths.assets, assets, validators.assets);
+      await this.writeCollection('assets', assets, validators.assets);
     }
     return { added, total: assets.length };
   }
@@ -478,7 +786,7 @@ export class MarketRepository {
     if (!asset) throw new Error(`Ativo não encontrado: ${assetId}`);
     asset.currentPrice = roundMoney(currentPrice);
     asset.updatedAt = updatedAt;
-    await writeJson(this.paths.assets, assets, validators.assets);
+    await this.writeCollection('assets', assets, validators.assets);
     return asset;
   }
 
@@ -489,7 +797,7 @@ export class MarketRepository {
    * @returns {Promise<Array<object>>}
    */
   async getPortfolios() {
-    const list = await readJson(this.paths.portfolios, []);
+    const list = await this.readCollection('portfolios', []);
     return Array.isArray(list) ? toPortfolioRecords(list) : [];
   }
 
@@ -547,7 +855,7 @@ export class MarketRepository {
       portfolios.push(entry);
     }
 
-    await writeJson(this.paths.portfolios, portfolios, validators.portfolios);
+    await this.writeCollection('portfolios', portfolios, validators.portfolios);
     return entry;
   }
 
@@ -558,7 +866,7 @@ export class MarketRepository {
    * @returns {Promise<Array<object>>}
    */
   async getOrders() {
-    const list = await readJson(this.paths.orders, []);
+    const list = await this.readCollection('orders', []);
     return Array.isArray(list) ? toDomainRecords(order, list) : [];
   }
 
@@ -584,7 +892,7 @@ export class MarketRepository {
       updatedAt: orderData.updatedAt || orderData.timestamp || new Date().toISOString(),
     });
     orders.unshift(newOrder);
-    await writeJson(this.paths.orders, orders, validators.orders);
+    await this.writeCollection('orders', orders, validators.orders);
     return newOrder;
   }
 
@@ -595,7 +903,7 @@ export class MarketRepository {
    * @returns {Promise<Array<object>>}
    */
   async getTrades() {
-    const list = await readJson(this.paths.trades, []);
+    const list = await this.readCollection('trades', []);
     return Array.isArray(list) ? toDomainRecords(trade, list) : [];
   }
 
@@ -643,7 +951,7 @@ export class MarketRepository {
       createdAt: tradeData.createdAt || tradeData.timestamp || new Date().toISOString(),
     });
     trades.unshift(newTrade);
-    await writeJson(this.paths.trades, trades, validators.trades);
+    await this.writeCollection('trades', trades, validators.trades);
     return newTrade;
   }
 
@@ -656,7 +964,7 @@ export class MarketRepository {
    * @returns {Promise<Array<object>>}
    */
   async getMarketHistory(assetId = DEFAULT_ASSET_ID, limit = 50) {
-    const list = await readJson(this.paths.marketHistory, []);
+    const list = await this.readCollection('marketHistory', []);
     const filtered = Array.isArray(list)
       ? list.filter((tick) => !tick.assetId || tick.assetId === assetId)
       : [];
@@ -669,37 +977,48 @@ export class MarketRepository {
    * @returns {Promise<void>}
    */
   async saveMarketHistory(history) {
-    await writeJson(
-      this.paths.marketHistory,
+    await this.writeCollection(
+      'marketHistory',
       toDomainRecords(MarketHistory, history),
       validators.marketHistory,
     );
   }
 
   async saveAssetMarketHistory(assetId, history) {
-    const allHistory = await readJson(this.paths.marketHistory, []);
-    const preserved = allHistory.filter((tick) =>
-      tick.assetId && tick.assetId !== assetId
-    );
-    const legacyWithoutAsset = allHistory.filter((tick) =>
-      !tick.assetId && assetId === DEFAULT_ASSET_ID
-    );
-    const assetHistory = history
-      .filter((tick) => Number.isInteger(tick.sequence) && Number.isFinite(tick.price) && tick.price > 0)
-      .map((tick) => new MarketHistory({
-        assetId,
-        sequence: tick.sequence,
-        price: roundMoney(tick.price),
-        updatedAt: tick.updatedAt || new Date().toISOString(),
-      }));
-    const combined = assetId === DEFAULT_ASSET_ID
-      ? [...preserved, ...legacyWithoutAsset, ...assetHistory]
-      : [...preserved, ...assetHistory];
-    await writeJson(
-      this.paths.marketHistory,
-      toDomainRecords(MarketHistory, combined),
-      validators.marketHistory,
-    );
+    if (this.database) await this.ensureDatabaseInitialized();
+    await this.enqueueCollectionWrite('marketHistory', async () => {
+      const allHistory = this.database
+        ? await this.getDatabaseRecords('marketHistory')
+        : await readJson(this.paths.marketHistory, []);
+      const preserved = allHistory.filter((tick) =>
+        tick.assetId && tick.assetId !== assetId
+      );
+      const legacyWithoutAsset = allHistory.filter((tick) =>
+        !tick.assetId && assetId === DEFAULT_ASSET_ID
+      );
+      const assetHistory = history
+        .filter((tick) => Number.isInteger(tick.sequence) && Number.isFinite(tick.price) && tick.price > 0)
+        .map((tick) => new MarketHistory({
+          assetId,
+          sequence: tick.sequence,
+          price: roundMoney(tick.price),
+          updatedAt: tick.updatedAt || new Date().toISOString(),
+        }));
+      const combined = toDomainRecords(MarketHistory, assetId === DEFAULT_ASSET_ID
+        ? [...preserved, ...legacyWithoutAsset, ...assetHistory]
+        : [...preserved, ...assetHistory]);
+      if (!validators.marketHistory(combined)) {
+        throw new Error('Invalid market history data.');
+      }
+
+      if (!this.database) {
+        await writeJson(this.paths.marketHistory, combined, validators.marketHistory);
+        return;
+      }
+
+      await this.writeDatabaseCollection('marketHistory', combined);
+      await this.writeCacheIfChanged('marketHistory', combined, validators.marketHistory);
+    });
   }
 
   // ==================== EVENTOS DE MERCADO ====================
@@ -710,7 +1029,7 @@ export class MarketRepository {
    * @returns {Promise<Array<object>>}
    */
   async getMarketEvents(limit = 50) {
-    const list = await readJson(this.paths.marketEvents, []);
+    const list = await this.readCollection('marketEvents', []);
     return Array.isArray(list)
       ? toDomainRecords(MarketEvent, list.slice(0, limit))
       : [];
@@ -733,7 +1052,7 @@ export class MarketRepository {
       occurredAt: eventData.occurredAt || new Date().toISOString(),
     });
     events.unshift(newEvent);
-    await writeJson(this.paths.marketEvents, events, validators.marketEvents);
+    await this.writeCollection('marketEvents', events, validators.marketEvents);
     return newEvent;
   }
 
@@ -744,10 +1063,23 @@ export class MarketRepository {
    * @returns {Promise<object | null>}
    */
   async getMarketState() {
-    const state = await readJson(this.paths.marketState, null);
-    return state && typeof state === 'object'
-      ? new DomainMarketState(state)
-      : null;
+    if (!this.database) {
+      const state = await readJson(this.paths.marketState, null);
+      return state && typeof state === 'object'
+        ? new DomainMarketState(state)
+        : null;
+    }
+
+    await this.ensureDatabaseInitialized();
+    const pendingWrite = this.collectionWriteQueues.get('marketState');
+    if (pendingWrite) await pendingWrite;
+    const records = await this.getDatabaseRecords('marketState');
+    const state = records.find((record) => record.assetId === DEFAULT_ASSET_ID) || null;
+    if (state) {
+      await this.writeCacheIfChanged('marketState', state, validators.marketState, null);
+      return new DomainMarketState(state);
+    }
+    return null;
   }
 
   /**
@@ -756,11 +1088,21 @@ export class MarketRepository {
    * @returns {Promise<void>}
    */
   async updateMarketState(stateData) {
-    await writeJson(
-      this.paths.marketState,
-      new DomainMarketState(stateData),
-      validators.marketState,
-    );
+    const state = new DomainMarketState(stateData);
+    if (!validators.marketState(state)) {
+      throw new Error('Estado de mercado invÃ¡lido.');
+    }
+
+    if (!this.database) {
+      await writeJson(this.paths.marketState, state, validators.marketState);
+      return;
+    }
+
+    await this.ensureDatabaseInitialized();
+    await this.enqueueCollectionWrite('marketState', async () => {
+      await this.upsertDatabaseRecord('marketState', state);
+      await this.writeCacheIfChanged('marketState', state, validators.marketState, null);
+    });
   }
 
   // ==================== AGREGAÇÃO E COMPATIBILIDADE ====================
@@ -841,35 +1183,31 @@ export class MarketRepository {
     const writes = [];
 
     if (snapshot.categories) {
-      writes.push(writeJson(this.paths.categories, domainCollections.categories(snapshot.categories), validators.categories));
+      writes.push(this.writeCollection('categories', domainCollections.categories(snapshot.categories), validators.categories));
     }
     if (snapshot.accounts) {
-      writes.push(writeJson(this.paths.accounts, domainCollections.accounts(snapshot.accounts), validators.accounts));
+      writes.push(this.writeCollection('accounts', domainCollections.accounts(snapshot.accounts), validators.accounts));
     }
     if (snapshot.assets) {
-      writes.push(writeJson(this.paths.assets, domainCollections.assets(snapshot.assets), validators.assets));
+      writes.push(this.writeCollection('assets', domainCollections.assets(snapshot.assets), validators.assets));
     }
     if (snapshot.portfolios) {
-      writes.push(writeJson(this.paths.portfolios, domainCollections.portfolios(snapshot.portfolios), validators.portfolios));
+      writes.push(this.writeCollection('portfolios', domainCollections.portfolios(snapshot.portfolios), validators.portfolios));
     }
     if (snapshot.orders) {
-      writes.push(writeJson(this.paths.orders, domainCollections.orders(snapshot.orders), validators.orders));
+      writes.push(this.writeCollection('orders', domainCollections.orders(snapshot.orders), validators.orders));
     }
     if (snapshot.trades) {
-      writes.push(writeJson(this.paths.trades, domainCollections.trades(snapshot.trades), validators.trades));
+      writes.push(this.writeCollection('trades', domainCollections.trades(snapshot.trades), validators.trades));
     }
     if (snapshot.marketHistory) {
-      writes.push(writeJson(this.paths.marketHistory, domainCollections.marketHistory(snapshot.marketHistory), validators.marketHistory));
+      writes.push(this.writeCollection('marketHistory', domainCollections.marketHistory(snapshot.marketHistory), validators.marketHistory));
     }
     if (snapshot.marketEvents) {
-      writes.push(writeJson(this.paths.marketEvents, domainCollections.marketEvents(snapshot.marketEvents), validators.marketEvents));
+      writes.push(this.writeCollection('marketEvents', domainCollections.marketEvents(snapshot.marketEvents), validators.marketEvents));
     }
     if (snapshot.marketState) {
-      writes.push(writeJson(
-        this.paths.marketState,
-        domainCollections.marketState(snapshot.marketState),
-        validators.marketState,
-      ));
+      writes.push(this.updateMarketState(domainCollections.marketState(snapshot.marketState)));
     }
 
     await Promise.all(writes);
@@ -886,14 +1224,29 @@ export class MarketRepository {
     for (const [name, validator] of collections) {
       if (!validator(snapshot?.[name])) throw new Error(`Snapshot inválido: campo ${name} ausente ou inválido.`);
     }
-    await Promise.all(collections.map(([name, validator]) => writeJson(
-      this.paths[name],
-      domainCollections[name]?.(snapshot[name]) || snapshot[name],
-      validator,
-    )));
+    await Promise.all(collections
+      .filter(([name]) => name !== 'marketState')
+      .map(([name, validator]) => this.writeCollection(
+        name,
+        domainCollections[name]?.(snapshot[name]) || snapshot[name],
+        validator,
+      )));
+    const marketState = domainCollections.marketState(snapshot.marketState);
+    if (!validators.marketState(marketState)) {
+      throw new Error('Invalid market state in backup snapshot.');
+    }
+    if (this.database) await this.ensureDatabaseInitialized();
+    await this.enqueueCollectionWrite('marketState', async () => {
+      if (this.database) {
+        await this.writeDatabaseCollection('marketState', [marketState]);
+        await this.writeCacheIfChanged('marketState', marketState, validators.marketState, null);
+      } else {
+        await writeJson(this.paths.marketState, marketState, validators.marketState);
+      }
+    });
     if (snapshot.categories && validators.categories(snapshot.categories)) {
-      await writeJson(
-        this.paths.categories,
+      await this.writeCollection(
+        'categories',
         domainCollections.categories(snapshot.categories),
         validators.categories,
       );

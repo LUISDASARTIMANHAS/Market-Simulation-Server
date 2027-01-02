@@ -15,6 +15,10 @@ import { MarketSyncService } from "./src/services/marketSyncService.js";
 import { registerSyncService } from "./src/services/clusterRegistry.js";
 import { multiTickerManager } from "./src/services/multiTickerRuntime.js";
 import { marketRepository } from "./src/data/marketRepository.js";
+import databaseConfig, {
+  databaseDriver,
+  initializeSelectedDatabase,
+} from "./src/config/database.dbconfig.mjs";
 import { migrateMissingApiKeys } from "./src/services/apiKeyMigrationService.js";
 
 import { MAX_HTTP_TRANSFER_BYTES } from "./src/utils/httpLimits.js";
@@ -143,6 +147,9 @@ function listen() {
 }
 
 async function startServer() {
+  await initializeSelectedDatabase();
+  marketRepository.configureDatabase(databaseConfig, databaseDriver);
+  marketStateStore.repository.configureDatabase(databaseConfig, databaseDriver);
   configureApp();
   const savedState = await marketStateStore.load();
   marketSimulator.initialize(savedState);

@@ -37,7 +37,9 @@ const LEGACY_STATE_FILE = path.resolve(
 export class JsonStateStore {
   constructor(filePath = process.env.MARKET_STATE_FILE || DEFAULT_STATE_FILE, options = {}) {
     this.filePath = filePath;
-    this.dataDir = path.dirname(filePath);
+    this.dataDir = process.env.MARKET_DATA_DIR
+      ? path.resolve(process.env.MARKET_DATA_DIR)
+      : path.dirname(filePath);
     this.legacyFilePath = process.env.MARKET_STATE_FILE ? null : LEGACY_STATE_FILE;
     this.repository = new MarketRepository(this.dataDir);
     this.state = {};
@@ -279,6 +281,8 @@ export class JsonStateStore {
     }
 
     // 3. Prepara assets.json
+    const storedAssets = await this.repository.getAssets();
+    const currentSimulatedAsset = storedAssets.find((asset) => asset.assetId === DEFAULT_ASSET_ID);
     const assetsData = [
       new DomainAsset({
         assetId: DEFAULT_ASSET_ID,
@@ -291,10 +295,11 @@ export class JsonStateStore {
         dataSource: 'simulated',
         operationalStatus: 'active',
         currentPrice: roundMoney(currentPrice),
-        createdAt: this.state.assets?.find?.((asset) => asset.assetId === DEFAULT_ASSET_ID)?.createdAt
+        createdAt: currentSimulatedAsset?.createdAt
           || currentUpdatedAt,
         updatedAt: currentUpdatedAt,
       }),
+      ...storedAssets.filter((asset) => asset.assetId !== DEFAULT_ASSET_ID),
     ];
 
     // 4. Prepara trades.json e orders.json
@@ -417,17 +422,17 @@ export class JsonStateStore {
       updatedAt: currentUpdatedAt,
     });
 
-    // Persiste todas as coleções de forma atômica e coordenada
+    // Persiste o estado e cada historico de ativo sem substituir os demais.
     await this.repository.saveFullSnapshot({
       accounts: accountsData,
       portfolios: portfoliosData,
       assets: assetsData,
       orders: ordersData,
       trades: tradesData,
-      marketHistory: marketHistoryData,
       marketEvents: eventsData,
       marketState: marketStateData,
     });
+    await this.repository.saveAssetMarketHistory(DEFAULT_ASSET_ID, marketHistoryData);
   }
 }
 

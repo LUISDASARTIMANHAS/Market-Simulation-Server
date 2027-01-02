@@ -1,5 +1,5 @@
 // modules\dbconfig.js
-import { createRepository } from "npm-package-nodejs-utils-lda";
+import { createRepository, connectMongo } from "npm-package-nodejs-utils-lda";
 const DATABASE = "market-simulation-server";
 
 /**
@@ -75,3 +75,40 @@ export default {
     collection: "settings",
   }),
 };
+
+const UNIQUE_INDEXES = {
+  account: [{ accountId: 1 }],
+  asset: [{ assetId: 1 }],
+  category: [{ categoryId: 1 }, { slug: 1 }],
+  marketEvent: [{ eventId: 1 }],
+  marketHistory: [{ assetId: 1, sequence: 1 }],
+  marketState: [{ assetId: 1 }],
+  order: [{ orderId: 1 }],
+  portifolio: [{ accountId: 1, assetId: 1 }],
+  trade: [{ tradeId: 1 }],
+};
+
+let indexInitialization;
+
+export async function initializeMongoIndexes() {
+  if (!indexInitialization) {
+    indexInitialization = (async () => {
+      const client = await connectMongo();
+      await Promise.all(
+        Object.entries(UNIQUE_INDEXES).map(async ([collectionName, indexes]) => {
+          const collection = client.db(DATABASE).collection(collectionName);
+          await Promise.all(
+            indexes.map((index) => collection.createIndex(index, { unique: true })),
+          );
+        }),
+      );
+    })();
+  }
+
+  try {
+    await indexInitialization;
+  } catch (error) {
+    indexInitialization = null;
+    throw error;
+  }
+}

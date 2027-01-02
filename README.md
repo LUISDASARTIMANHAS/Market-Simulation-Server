@@ -2,7 +2,7 @@
 
 Servidor Node.js independente de alta performance para **paper trading**, geração de preços simulados dinâmicos e testes de bots ou algoritmos de negociação via API REST.
 
-O projeto é 100% autônomo, não se conecta a bolsas ou corretoras reais e persiste todos os dados localmente através de uma estrutura modular de arquivos JSON com escritas atômicas e controle de concorrência.
+O projeto é 100% autônomo, não se conecta a bolsas ou corretoras reais e usa PostgreSQL como armazenamento primário por padrão, com opção de MongoDB. Os arquivos JSON modulares são mantidos como cache local.
 
 ---
 
@@ -16,9 +16,9 @@ https://hub.docker.com/r/luisdasartimanhas/market-simulation-server
 - **Simulação Realista de Mercado**: Formação contínua de preços com impacto proporcional ao volume das ordens de compra/venda, liquidez de referência e reversão à média (*mean reversion*).
 - **Catálogo Multiativos (B3 e EUA)**: Suporte simultâneo a múltiplos tickers seguindo convenções da B3 (`ON`, `PN`, `UNIT`, `FII`, `ETF`, `BDR`, fracionário e opções) e EUA (`NYSE`/`NASDAQ`), preservando o ticker legado `SIM`.
 - **Eventos Macroeconômicos Dinâmicos**: Choques periódicos de volatilidade cobrindo inflação, juros, política, guerra, tecnologia e emprego.
-- **API REST Completa e Segura**: Autenticação via tokens Bearer, hashes SHA-256 em `accounts.json`, armazenamento criptografado em `data/key.bin` (`KEY_STORE_SECRET`), migração automática de chaves ausentes no startup e controle de taxa de requisições (*rate limiting*).
+- **API REST Completa e Segura**: Autenticação via tokens Bearer, hashes SHA-256 persistidos no banco selecionado e no cache `accounts.json`, armazenamento criptografado em `data/key.bin` (`KEY_STORE_SECRET`), migração automática de chaves ausentes no startup e controle de taxa de requisições (*rate limiting*).
 - **Cluster Distribuído (Master / Node)**: Replicação em tempo real com controle de concorrência otimista baseado em revisões (`syncRevision`), detecção de conflitos (`HTTP 409`) e reconciliação automática.
-- **Persistência Atômica e Modular**: 8 arquivos JSON com serialização de gravações e proteção contra gravações parciais por renomeação temporária.
+- **Persistência com cache modular**: PostgreSQL padrão ou MongoDB como fonte autoritativa; os arquivos JSON são sincronizados como cache local.
 - **Interface Web Integrada**:
   - **Cliente do Trader** (`/`): Acompanhamento do mercado, carteira e envio de ordens.
   - **Painel Administrativo** (`/admin`): Gestão de usuários, permissões, regeneração de chaves e status do cluster.
@@ -55,7 +55,7 @@ Após iniciar, abra no navegador:
 ```bash
 docker compose up -d --build
 ```
-Os dados permanecem persistidos no host através do volume montado `./data:/app/data`.
+O cache JSON, backups e logs permanecem disponíveis no host através do volume montado `./data:/app/data`; os dados primários ficam no banco configurado.
 
 ### Modo Cluster (Master + 2 Nodes Replicados)
 ```bash

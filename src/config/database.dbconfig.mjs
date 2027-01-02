@@ -6,4 +6,9 @@ export const databaseDriver = resolveDatabaseDriver(
 
 const databaseConfig = await import(`./${databaseDriver}.dbconfig.mjs`);
 
+export async function initializeSelectedDatabase() {
+  if (databaseDriver !== "mongo") return;
+  await databaseConfig.initializeMongoIndexes();
+}
+
 export default databaseConfig.default;

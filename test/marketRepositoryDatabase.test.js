@@ -1,0 +1,283 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import { MarketRepository } from '../src/data/marketRepository.js';
+import { JsonStateStore } from '../src/services/stateStore.js';
+
+const collectionNames = [
+  'account',
+  'asset',
+  'category',
+  'marketEvent',
+  'marketHistory',
+  'marketState',
+  'order',
+  'portifolio',
+  'trade',
+  'settings',
+];
+
+function matches(record, filter) {
+  return Object.entries(filter).every(([field, expected]) => {
+    if (expected && typeof expected === 'object' && '$in' in expected) {
+      return expected.$in.includes(record[field]);
+    }
+    return record[field] === expected;
+  });
+}
+
+function createFakeDatabase(driver, initialData = {}) {
+  const database = {};
+  const tables = Object.fromEntries(collectionNames.map((name) => [
+    name,
+    structuredClone(initialData[name] || []),
+  ]));
+
+  for (const name of collectionNames) {
+    const repository = {
+      find: async (filter = {}) => {
+        if (repository.failFind) throw new Error(`Injected ${name} read failure.`);
+        return structuredClone(tables[name].filter((record) => matches(record, filter)));
+      },
+      deleteMany: async (filter = {}) => {
+        tables[name] = tables[name].filter((record) => !matches(record, filter));
+      },
+      delete: async (filter = {}) => {
+        const index = tables[name].findIndex((record) => matches(record, filter));
+        if (index !== -1) tables[name].splice(index, 1);
+      },
+    };
+
+    if (driver === 'postgres') {
+      repository.upsert = async (data, keyFields) => {
+        const index = tables[name].findIndex((record) =>
+          keyFields.every((field) => record[field] === data[field])
+        );
+        if (index === -1) tables[name].push(structuredClone(data));
+        else tables[name][index] = structuredClone({ ...tables[name][index], ...data });
+      };
+    } else {
+      repository.update = async (filter, data) => {
+        const index = tables[name].findIndex((record) => matches(record, filter));
+        if (index === -1) tables[name].push(structuredClone({ ...filter, ...data }));
+        else tables[name][index] = structuredClone({ ...tables[name][index], ...data });
+      };
+    }
+
+    Object.defineProperty(repository, 'failFind', { writable: true, value: false });
+    database[name] = repository;
+  }
+
+  return { database, tables };
+}
+
+const accountRecord = (accountId, username, balance = 12.5) => ({
+  accountId,
+  username,
+  keyHash: 'a'.repeat(64),
+  isAdmin: false,
+  isSystemAdmin: false,
+  balance,
+  watchedAssetIds: ['SIM'],
+  favoriteAssetIds: ['SIM'],
+  createdAt: '2026-01-01T00:00:00.000Z',
+  updatedAt: '2026-01-01T00:00:00.000Z',
+});
+
+async function withTemporaryRepository(callback) {
+  const dataDir = await mkdtemp(path.join(os.tmpdir(), 'market-repository-db-'));
+  try {
+    await callback(dataDir);
+  } finally {
+    await rm(dataDir, { recursive: true, force: true });
+  }
+}
+
+for (const driver of ['postgres', 'mongo']) {
+  test(`${driver} remains authoritative over cache and imports missing cache records once`, async () => {
+    await withTemporaryRepository(async (dataDir) => {
+      const cachedAuthoritativeConflict = accountRecord('account-a', 'stale-cache');
+      const cachedAdditionalAccount = accountRecord('account-b', 'cache-only');
+      await writeFile(
+        path.join(dataDir, 'accounts.json'),
+        JSON.stringify([cachedAuthoritativeConflict, cachedAdditionalAccount]),
+      );
+
+      const authoritativeAccount = accountRecord('account-a', 'database-user', 50);
+      const { database, tables } = createFakeDatabase(driver, {
+        account: [authoritativeAccount],
+      });
+      const repository = new MarketRepository(dataDir);
+      repository.configureDatabase(database, driver);
+
+      const firstRead = await repository.getAccounts();
+      assert.deepEqual(
+        firstRead.map(({ accountId, username }) => ({ accountId, username })),
+        [
+          { accountId: 'account-a', username: 'database-user' },
+          { accountId: 'account-b', username: 'cache-only' },
+        ],
+      );
+      assert.equal(tables.account.length, 2);
+
+      tables.account[0].username = 'updated-in-database';
+      const updatedRead = await repository.getAccounts();
+      assert.equal(updatedRead[0].username, 'updated-in-database');
+
+      const cache = JSON.parse(await readFile(path.join(dataDir, 'accounts.json'), 'utf8'));
+      assert.equal(cache[0].username, 'updated-in-database');
+    });
+  });
+
+  test(`${driver} writes records to the database before updating the JSON cache`, async () => {
+    await withTemporaryRepository(async (dataDir) => {
+      const { database, tables } = createFakeDatabase(driver);
+      const repository = new MarketRepository(dataDir);
+      repository.configureDatabase(database, driver);
+
+      const newAccount = accountRecord('account-new', 'new-user');
+      await repository.createAccount(newAccount);
+
+      assert.equal(tables.account.length, 1);
+      assert.equal(tables.account[0].accountId, newAccount.accountId);
+
+      const cache = JSON.parse(await readFile(path.join(dataDir, 'accounts.json'), 'utf8'));
+      assert.equal(cache[0].accountId, newAccount.accountId);
+    });
+  });
+
+  test(`${driver} replaces one asset history without deleting other assets`, async () => {
+    await withTemporaryRepository(async (dataDir) => {
+      const { database, tables } = createFakeDatabase(driver, {
+        marketHistory: [
+          { assetId: 'SIM', sequence: 1, price: 100, updatedAt: '2026-01-01T00:00:00.000Z' },
+          { assetId: 'BTC-USD', sequence: 5, price: 200, updatedAt: '2026-01-01T00:00:00.000Z' },
+        ],
+      });
+      const repository = new MarketRepository(dataDir);
+      repository.configureDatabase(database, driver);
+
+      await repository.saveAssetMarketHistory('SIM', [
+        { sequence: 2, price: 101, updatedAt: '2026-01-02T00:00:00.000Z' },
+      ]);
+
+      assert.deepEqual(
+        tables.marketHistory.map(({ assetId, sequence }) => ({ assetId, sequence })),
+        [
+          { assetId: 'BTC-USD', sequence: 5 },
+          { assetId: 'SIM', sequence: 2 },
+        ],
+      );
+    });
+  });
+
+  test(`${driver} serializes history changes across repository instances`, async () => {
+    await withTemporaryRepository(async (dataDir) => {
+      const { database, tables } = createFakeDatabase(driver, {
+        marketHistory: [
+          { assetId: 'SIM', sequence: 1, price: 100, updatedAt: '2026-01-01T00:00:00.000Z' },
+          { assetId: 'BTC-USD', sequence: 5, price: 200, updatedAt: '2026-01-01T00:00:00.000Z' },
+        ],
+      });
+      const firstRepository = new MarketRepository(dataDir);
+      const secondRepository = new MarketRepository(dataDir);
+      firstRepository.configureDatabase(database, driver);
+      secondRepository.configureDatabase(database, driver);
+      await firstRepository.getMarketHistory();
+      await secondRepository.getMarketHistory();
+
+      await Promise.all([
+        firstRepository.saveAssetMarketHistory('SIM', [
+          { sequence: 2, price: 101, updatedAt: '2026-01-02T00:00:00.000Z' },
+        ]),
+        secondRepository.saveAssetMarketHistory('BTC-USD', [
+          { sequence: 6, price: 201, updatedAt: '2026-01-02T00:00:00.000Z' },
+        ]),
+      ]);
+
+      assert.deepEqual(
+        tables.marketHistory
+          .map(({ assetId, sequence }) => ({ assetId, sequence }))
+          .sort((left, right) => left.assetId.localeCompare(right.assetId)),
+        [
+          { assetId: 'BTC-USD', sequence: 6 },
+          { assetId: 'SIM', sequence: 2 },
+        ],
+      );
+    });
+  });
+}
+
+test('database read failures are surfaced instead of falling back to JSON cache', async () => {
+  await withTemporaryRepository(async (dataDir) => {
+    await writeFile(
+      path.join(dataDir, 'accounts.json'),
+      JSON.stringify([accountRecord('cached-account', 'cache-user')]),
+    );
+    const { database } = createFakeDatabase('postgres');
+    const repository = new MarketRepository(dataDir);
+    repository.configureDatabase(database, 'postgres');
+
+    await repository.getAccounts();
+    database.account.failFind = true;
+
+    await assert.rejects(repository.getAccounts(), /Injected account read failure/);
+  });
+});
+
+test('database state snapshots preserve other assets and their price history', async () => {
+  await withTemporaryRepository(async (dataDir) => {
+    const updatedAt = '2026-01-01T00:00:00.000Z';
+    const { database, tables } = createFakeDatabase('postgres', {
+      asset: [
+        { assetId: 'SIM', symbol: 'SIM', currentPrice: 100, createdAt: updatedAt, updatedAt },
+        { assetId: 'BTC-USD', symbol: 'BTC-USD', currentPrice: 200, createdAt: updatedAt, updatedAt },
+      ],
+      marketHistory: [
+        { assetId: 'SIM', sequence: 1, price: 100, updatedAt },
+        { assetId: 'BTC-USD', sequence: 8, price: 200, updatedAt },
+      ],
+      marketState: [{
+        assetId: 'BTC-USD',
+        currentPrice: 200,
+        sequence: 8,
+        totalVolume: 0,
+        buyVolume: 0,
+        sellVolume: 0,
+        syncRevision: 0,
+        updatedAt,
+      }],
+    });
+    const store = new JsonStateStore(path.join(dataDir, 'market-state.json'));
+    store.repository.configureDatabase(database, 'postgres');
+    store.state = {
+      accounts: [],
+      marketHistory: [{ sequence: 2, price: 101, updatedAt }],
+      totalVolume: 0,
+      buyVolume: 0,
+      sellVolume: 0,
+    };
+
+    await store.save({});
+
+    assert.ok(tables.asset.some((asset) => asset.assetId === 'BTC-USD'));
+    assert.ok(tables.marketHistory.some((tick) => tick.assetId === 'BTC-USD' && tick.sequence === 8));
+    assert.ok(tables.marketHistory.some((tick) => tick.assetId === 'SIM' && tick.sequence === 2));
+    assert.ok(tables.marketState.some((state) => state.assetId === 'BTC-USD'));
+  });
+});
+
+test('MARKET_DATA_DIR selects the JSON cache directory independently of the legacy state file', () => {
+  const previousDataDir = process.env.MARKET_DATA_DIR;
+  const configuredDataDir = path.join(os.tmpdir(), 'market-cache-override');
+  try {
+    process.env.MARKET_DATA_DIR = configuredDataDir;
+    const store = new JsonStateStore(path.join(os.tmpdir(), 'legacy-state', 'market-state.json'));
+    assert.equal(store.repository.dataDir, path.resolve(configuredDataDir));
+  } finally {
+    if (previousDataDir === undefined) delete process.env.MARKET_DATA_DIR;
+    else process.env.MARKET_DATA_DIR = previousDataDir;
+  }
+});

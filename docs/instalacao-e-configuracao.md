@@ -67,7 +67,7 @@ No terminal, a inicialização exibe um resumo em colunas com porta, papel do se
 
 ### 2.4 Preparar o banco PostgreSQL
 
-O conector PostgreSQL do projeto usa o banco `market-simulation-server`. Crie o banco e depois as tabelas usando os arquivos [`sql/postgres-create-database.sql`](../sql/postgres-create-database.sql) e [`sql/postgres-init.sql`](../sql/postgres-init.sql), respectivamente.
+Por padrão, PostgreSQL é o armazenamento primário e o conector usa o banco `market-simulation-server`. Configure a variável `POSTGRES_CONNECTION_STRING` (ou `DATABASE_URL`/`CONNECTION_STRING`) com a conexão e crie o banco e as tabelas usando os arquivos [`sql/postgres-create-database.sql`](../sql/postgres-create-database.sql) e [`sql/postgres-init.sql`](../sql/postgres-init.sql), respectivamente.
 
 No pgAdmin/Query Tool:
 
@@ -81,7 +81,9 @@ psql -d postgres -v ON_ERROR_STOP=1 -f sql/postgres-create-database.sql
 psql -d market-simulation-server -v ON_ERROR_STOP=1 -f sql/postgres-init.sql
 ```
 
-O usuário PostgreSQL precisa ter permissão para criar o banco. Execute o script de criação do banco apenas uma vez; o script das tabelas pode ser executado novamente. Os scripts não importam os registros dos arquivos JSON em `data/`; faça backup dos dados e trate qualquer migração separadamente.
+O usuário PostgreSQL precisa ter permissão para criar o banco. Execute o script de criação do banco apenas uma vez; o script das tabelas pode ser executado novamente. Os scripts criam somente o schema. Na primeira inicialização do servidor, o conteúdo já existente em `data/` é importado uma vez, adicionando somente chaves ausentes; registros que já existam no banco prevalecem. O estado atual do banco passa a ser a fonte autoritativa.
+
+Para usar MongoDB, defina `MARKET_DATABASE_DRIVER=mongo` e configure `MONGO_CONNECTION_STRING`. Na inicialização, o servidor cria índices únicos para as chaves naturais do modelo; duplicatas preexistentes nessas chaves impedem a inicialização e precisam ser resolvidas. A seleção padrão é PostgreSQL quando `MARKET_DATABASE_DRIVER` estiver ausente ou vazio.
 
 ## 3. Execução com Docker e Docker Compose
 
@@ -103,7 +105,7 @@ docker compose up -d --build
 ```
 
 O arquivo `compose.yaml`:
-- Mapeia o diretório local `./data` para `/app/data` no contêiner, garantindo persistência dos arquivos JSON de contas, ordens, trades, preços e eventos.
+- Mapeia o diretório local `./data` para `/app/data` no contêiner, mantendo o cache JSON, backups e logs locais.
 - Configura limites de recursos (0.50 CPU e 512MB de memória).
 - Expõe a porta do servidor para o host.
 
@@ -126,11 +128,13 @@ Crie um arquivo `.env` na raiz do projeto (use `env.example` como modelo) para p
 | Variável | Tipo | Padrão | Descrição |
 | --- | --- | --- | --- |
 | `MARKET_DATABASE_DRIVER` | String | `postgres` | Repositório do conector: `postgres` ou `mongo`. Se omitido ou vazio, usa PostgreSQL; qualquer outro valor encerra a inicialização com erro. |
+| `POSTGRES_CONNECTION_STRING` | URL | *(obrigatória para PostgreSQL)* | URI de conexão PostgreSQL. O conector usa o banco `market-simulation-server`. Também aceita `DATABASE_URL` ou `CONNECTION_STRING` quando a variável específica não estiver definida. |
+| `MONGO_CONNECTION_STRING` | URL | *(obrigatória para MongoDB)* | URI de conexão MongoDB usada quando `MARKET_DATABASE_DRIVER=mongo`; o banco selecionado pelo conector é `market-simulation-server`. |
 | `MARKET_PORT` | Inteiro | `3001` | Porta TCP na qual o servidor HTTP receberá conexões. |
 | `MARKET_SIMULATION_SERVER_PORT` | Inteiro | *(alternativa; usada somente se `MARKET_PORT` estiver ausente)* | Nome compatível com versões anteriores para configurar a porta HTTP. |
 | `DISCORD_LOGS_WEBHOOK_URL` | URL | *(desabilitado)* | Webhook opcional que recebe o host, o sistema operacional e os dados de inicialização, incluindo a resposta de `https://ifconfig.me/all`. |
-| `MARKET_STATE_FILE` | Caminho | `data/market-state.json` | Caminho do arquivo JSON de estado principal de mercado. |
-| `MARKET_DATA_DIR` | Caminho | `data` | Diretório raiz onde residem as 8 coleções de dados persistidas. |
+| `MARKET_STATE_FILE` | Caminho | `data/market-state.json` | Caminho legado usado para migração e compatibilidade do cache JSON de estado. |
+| `MARKET_DATA_DIR` | Caminho | `data` | Diretório raiz onde residem as coleções do cache JSON. |
 | `MARKET_LOG_DIRECTORY` | Caminho | `data/logs` | Diretório onde os arquivos de logs estruturados em JSON são gravados. |
 | `MARKET_ADMIN_TOKEN` | String | *(Gerado dinamicamente)* | Token estático para a conta de administração do sistema. Se omitido, uma chave única é gerada e exibida no console a cada inicialização. |
 | `TRUST_PROXY` | String | *(Desabilitado)* | Proxies/sub-redes confiáveis para resolver o IP real via `X-Forwarded-For` (ex: `loopback`, `127.0.0.1` ou CIDR do proxy). |

@@ -1,6 +1,6 @@
-# Arquivos de dados JSON
+# JSON como cache local
 
-O simulador persiste os dados locais na pasta `data/`. Os arquivos abaixo formam a estrutura modular usada pelo servidor.
+Por padrão, PostgreSQL (`market-simulation-server`) é a fonte autoritativa dos dados. MongoDB pode ser selecionado com `MARKET_DATABASE_DRIVER=mongo`. Os arquivos em `data/` abaixo são um cache local e mantêm compatibilidade com migração e ferramentas existentes; sem um banco configurado no `MarketRepository` (como em testes isolados), ele continua usando JSON diretamente.
 
 | Nome | Descrição | Como os dados são armazenados |
 | --- | --- | --- |
@@ -14,15 +14,17 @@ O simulador persiste os dados locais na pasta `data/`. Os arquivos abaixo formam
 | `market-events.json` | Eventos simulados que influenciaram o mercado. | Lista de eventos com categoria, título, descrição, impacto percentual e data/hora da ocorrência. |
 | `market-state.json` | Estado operacional atual do mercado. | Um único objeto com ativo, preço e sequência atuais, volumes total/de compra/de venda, último evento, previsão do próximo evento e data de atualização. |
 
-## Formato e gravação
+## Cache, inicialização e gravação
 
-Os arquivos são JSON em UTF-8, formatados com indentação de dois espaços. Os sete arquivos de registros guardam listas; `market-state.json` guarda um objeto. Quando uma coleção ainda não existe, o servidor usa uma lista vazia como valor inicial; para o estado, usa um objeto.
+Os arquivos são JSON em UTF-8, formatados com indentação de dois espaços. Os arquivos de registros guardam listas; `market-state.json` guarda um objeto. Quando uma coleção ainda não existe, o servidor usa uma lista vazia como valor inicial; para o estado, usa um objeto.
 
-Antes de gravar, o servidor valida a estrutura e escreve o conteúdo em um arquivo temporário. Em seguida, substitui o arquivo de destino por renomeação, reduzindo o risco de deixar um JSON parcialmente gravado. As gravações concorrentes são serializadas por arquivo dentro do processo. Essa proteção é individual: a atualização de vários arquivos não constitui uma transação única.
+Na primeira inicialização com um banco, os registros do cache são importados apenas para chaves naturais ainda ausentes; registros já existentes no banco prevalecem. Um marcador na coleção/tabela `settings` registra a conclusão da importação. Nas inicializações seguintes, o cache nunca é reimportado, evitando que dados apagados do banco reapareçam. Leituras usam o banco e atualizam o cache; gravações atualizam primeiro o banco e depois o JSON. Uma falha no banco é retornada como erro e não usa o cache como fallback.
+
+As gravações JSON validam a estrutura e escrevem em um arquivo temporário antes de substituir o destino por renomeação. As gravações concorrentes são serializadas por arquivo dentro do processo. Essa proteção é individual: a atualização de várias tabelas/coleções ou arquivos não constitui uma transação única.
 
 ## Backups e outros arquivos
 
-O diretório `data/backups/` guarda snapshots e cópias de segurança criadas antes de migrações ou restaurações. O backup exportado pela API reúne o estado persistido em um único JSON; ao restaurá-lo, as coleções são substituídas, não mescladas.
+O diretório `data/backups/` guarda snapshots e cópias de segurança criadas antes de migrações ou restaurações. O backup exportado pela API reúne em um único JSON o estado lido da fonte autoritativa; ao restaurá-lo, as coleções do banco são substituídas, não mescladas, e o cache é atualizado.
 
 `users.bin`, caso esteja presente na pasta `data/`, não faz parte das oito coleções JSON descritas aqui. Os arquivos de backup também não são coleções ativas do simulador.
 
