@@ -1,13 +1,21 @@
 export class event {
-    constructor() {
-        this.eventId = "";
-        this.assetId = "";
-        this.category = "";
-        this.title = "";
-        this.description = "";
-        this.impactPercent = 0;
-        this.occurredAt = new Date();
-    }
+  constructor({
+    eventId = "",
+    assetId = "",
+    category = "",
+    title = "",
+    description = "",
+    impactPercent = 0,
+    occurredAt = new Date(),
+  } = {}) {
+    this.eventId = eventId;
+    this.assetId = assetId;
+    this.category = category;
+    this.title = title;
+    this.description = description;
+    this.impactPercent = impactPercent;
+    this.occurredAt = occurredAt;
+  }
 }
 
     // {

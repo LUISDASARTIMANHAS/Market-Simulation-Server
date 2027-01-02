@@ -4,6 +4,8 @@ import {
 	MARKET_MEAN_REVERSION_RATE,
 	MARKET_REFERENCE_PRICE,
 } from "../config/constants.js";
+import { event as MarketEvent } from "../../domain/marketEvent.js";
+import { history as MarketHistory } from "../../domain/marketHistory.js";
 
 /**
  * Gera um número aleatório dentro do intervalo informado.
@@ -46,17 +48,19 @@ export const calculateMarketEvent = (previous, events) => {
 	const occurredAt = new Date().toISOString();
 
 	return {
-		tick: {
+		tick: new MarketHistory({
+			assetId: previous.assetId || "SIM",
 			sequence: previous.sequence + 1,
 			price,
 			updatedAt: occurredAt,
-		},
-		event: {
+		}),
+		event: new MarketEvent({
+			assetId: previous.assetId || "SIM",
 			category: template.category,
 			title: template.title,
 			description: template.description,
 			impactPercent: Number(actualImpactPercent.toFixed(4)),
 			occurredAt,
-		},
+		}),
 	};
 };

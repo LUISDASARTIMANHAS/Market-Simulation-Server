@@ -1,17 +1,38 @@
 export class account {
-  constructor() {
-    this.accountId = "";
-    this.username = "";
-    this.keyHash = "";
-    this.isAdmin = false;
-    this.isSystemAdmin = false;
-    this.balance = 0;
-    this.watchedAssetIds = ["SIM"];
-    this.favoriteAssetIds = ["SIM"];
-    this.createdAt = new Date();
-    this.updatedAt = new Date();
-    this.ativo = true;
-
+  constructor({
+    accountId = "",
+    username = "",
+    keyHash = "",
+    isAdmin = false,
+    isSystemAdmin = false,
+    balance = 0,
+    assetBalance = undefined,
+    averagePrice = undefined,
+    positions = undefined,
+    positionsByAsset = undefined,
+    history = undefined,
+    watchedAssetIds = ["SIM"],
+    favoriteAssetIds = ["SIM"],
+    createdAt = new Date(),
+    updatedAt = new Date(),
+    ativo = true,
+  } = {}) {
+    this.accountId = accountId;
+    this.username = username;
+    this.keyHash = keyHash;
+    this.isAdmin = isAdmin;
+    this.isSystemAdmin = isSystemAdmin;
+    this.balance = balance;
+    this.assetBalance = assetBalance;
+    this.averagePrice = averagePrice;
+    this.positions = positions;
+    this.positionsByAsset = positionsByAsset;
+    this.history = history;
+    this.watchedAssetIds = watchedAssetIds;
+    this.favoriteAssetIds = favoriteAssetIds;
+    this.createdAt = createdAt;
+    this.updatedAt = updatedAt;
+    this.ativo = ativo;
   }
 }
 

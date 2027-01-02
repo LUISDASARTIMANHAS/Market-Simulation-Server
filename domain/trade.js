@@ -1,18 +1,32 @@
 export class trade {
-  constructor() {
-    this.tradeId = "";
-    this.orderId = "";
-    this.accountId = "";
-    this.username = "";
-    this.assetId = "";
-    this.side = "";
-    this.quantity = 0;
-    this.price = 0;
-    this.total = 0;
-    this.impactPercent = 0;
-    this.createdAt = new Date();
-    this.updatedAt = new Date();
-    this.ativo = true;
+  constructor({
+    tradeId = "",
+    orderId = "",
+    accountId = "",
+    username = "",
+    assetId = "",
+    side = "",
+    quantity = 0,
+    price = 0,
+    total = 0,
+    impactPercent = 0,
+    createdAt = new Date(),
+    updatedAt = new Date(),
+    ativo = true,
+  } = {}) {
+    this.tradeId = tradeId;
+    this.orderId = orderId;
+    this.accountId = accountId;
+    this.username = username;
+    this.assetId = assetId;
+    this.side = side;
+    this.quantity = quantity;
+    this.price = price;
+    this.total = total;
+    this.impactPercent = impactPercent;
+    this.createdAt = createdAt;
+    this.updatedAt = updatedAt;
+    this.ativo = ativo;
   }
 }
 

@@ -1,15 +1,24 @@
 export class portifolio {
-  constructor() {
-    this.accountId = "";
-    this.assetId = "";
-    this.quantity = 0;
-    this.averagePrice = 0;
-    this.positions = [
-    ];
-    this.realizedProfit = 0;
-    this.createdAt = new Date();
-    this.updatedAt = new Date();
-    this.ativo = true;
+  constructor({
+    accountId = "",
+    assetId = "",
+    quantity = 0,
+    averagePrice = 0,
+    positions = [],
+    realizedProfit = 0,
+    createdAt = new Date(),
+    updatedAt = new Date(),
+    ativo = true,
+  } = {}) {
+    this.accountId = accountId;
+    this.assetId = assetId;
+    this.quantity = quantity;
+    this.averagePrice = averagePrice;
+    this.positions = positions;
+    this.realizedProfit = realizedProfit;
+    this.createdAt = createdAt;
+    this.updatedAt = updatedAt;
+    this.ativo = ativo;
   }
 }
 

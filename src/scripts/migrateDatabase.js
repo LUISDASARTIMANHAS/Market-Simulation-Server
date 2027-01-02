@@ -11,6 +11,16 @@ import {
 } from '../data/marketRepository.js';
 import { readJson, writeJson } from '../data/atomicJsonStore.js';
 import { roundMoney, roundAsset } from '../utils/money.js';
+import { account as DomainAccount } from '../../domain/account.js';
+import { asset as DomainAsset } from '../../domain/asset.js';
+import { category as DomainCategory } from '../../domain/category.js';
+import { event as MarketEvent } from '../../domain/marketEvent.js';
+import { history as MarketHistory } from '../../domain/marketHistory.js';
+import { marketState as DomainMarketState } from '../../domain/marketState.js';
+import { order as DomainOrder } from '../../domain/order.js';
+import { portifolio as DomainPortfolio } from '../../domain/portifolio.js';
+import { position as DomainPosition } from '../../domain/positions.js';
+import { trade as DomainTrade } from '../../domain/trade.js';
 
 const DATA_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../data');
 const BACKUP_DIR = path.join(DATA_DIR, 'backups');
@@ -56,7 +66,7 @@ export async function runMigration(options = {}) {
     const existingCategories = await readJson(path.join(dataDir, 'categories.json'), []);
     if (!Array.isArray(existingCategories) || existingCategories.length === 0) {
       const now = new Date().toISOString();
-      const categoriesModular = DEFAULT_CATEGORIES.map((category) => ({
+      const categoriesModular = DEFAULT_CATEGORIES.map((category) => new DomainCategory({
         ...category,
         createdAt: now,
         updatedAt: now,
@@ -65,7 +75,7 @@ export async function runMigration(options = {}) {
     }
     const existingAssets = await readJson(path.join(dataDir, 'assets.json'), []);
     if (Array.isArray(existingAssets) && existingAssets.length > 0) {
-      const enrichedAssets = existingAssets.map((asset) => ({
+      const enrichedAssets = existingAssets.map((asset) => new DomainAsset({
         ...asset,
         description: asset.description || (asset.assetId === DEFAULT_ASSET_ID
           ? 'Ativo fictício operacional usado pelo simulador de mercado.'
@@ -105,13 +115,14 @@ export async function runMigration(options = {}) {
     .filter((tick) => Number.isInteger(tick.sequence) && Number.isFinite(tick.price) && tick.price > 0)
     .sort((a, b) => a.sequence - b.sequence);
 
-  const lastTick = validHistory[validHistory.length - 1] || {
+  const lastTick = validHistory[validHistory.length - 1] || new MarketHistory({
+    assetId: DEFAULT_ASSET_ID,
     sequence: 0,
     price: 100,
     updatedAt: new Date().toISOString(),
-  };
+  });
 
-  const marketHistoryModular = validHistory.map((tick) => ({
+  const marketHistoryModular = validHistory.map((tick) => new MarketHistory({
     assetId: DEFAULT_ASSET_ID,
     sequence: tick.sequence,
     price: roundMoney(tick.price),
@@ -120,7 +131,7 @@ export async function runMigration(options = {}) {
 
   // 4. Processamento do Ativo Único
   const assetsModular = [
-    {
+    new DomainAsset({
       assetId: DEFAULT_ASSET_ID,
       symbol: DEFAULT_ASSET_SYMBOL,
       name: DEFAULT_ASSET_NAME,
@@ -133,11 +144,11 @@ export async function runMigration(options = {}) {
       currentPrice: roundMoney(lastTick.price),
       createdAt: lastTick.updatedAt,
       updatedAt: lastTick.updatedAt,
-    },
+    }),
   ];
 
   const now = new Date().toISOString();
-  const categoriesModular = DEFAULT_CATEGORIES.map((category) => ({
+  const categoriesModular = DEFAULT_CATEGORIES.map((category) => new DomainCategory({
     ...category,
     createdAt: now,
     updatedAt: now,
@@ -159,7 +170,7 @@ export async function runMigration(options = {}) {
     const impactPercent = Number(Number(raw.impactPercent || 0).toFixed(4));
     const createdAt = raw.timestamp || raw.createdAt || new Date().toISOString();
 
-    tradesMap.set(id, {
+    tradesMap.set(id, new DomainTrade({
       tradeId: id,
       orderId: id,
       accountId: raw.accountId,
@@ -171,7 +182,8 @@ export async function runMigration(options = {}) {
       total,
       impactPercent,
       createdAt,
-    });
+      updatedAt: createdAt,
+    }));
   };
 
   // Coleta das contas
@@ -196,7 +208,7 @@ export async function runMigration(options = {}) {
   );
 
   // Gera orders.json a partir dos trades registrados
-  const ordersModular = tradesModular.map((t) => ({
+  const ordersModular = tradesModular.map((t) => new DomainOrder({
     orderId: t.orderId,
     accountId: t.accountId,
     assetId: t.assetId,
@@ -232,29 +244,40 @@ export async function runMigration(options = {}) {
     const lastAccountTrade = tradesModular.find((t) => t.accountId === accountId);
     const updatedAt = lastAccountTrade?.createdAt || acc.createdAt || new Date().toISOString();
 
-    accountsModular.push({
+    accountsModular.push(new DomainAccount({
       accountId,
       username,
       keyHash: acc.keyHash,
+      isAdmin: acc.isAdmin === true,
+      isSystemAdmin: acc.isSystemAdmin === true,
       balance,
+      watchedAssetIds: Array.isArray(acc.watchedAssetIds)
+        ? acc.watchedAssetIds
+        : [DEFAULT_ASSET_ID],
+      favoriteAssetIds: Array.isArray(acc.favoriteAssetIds)
+        ? acc.favoriteAssetIds
+        : [DEFAULT_ASSET_ID],
       createdAt: acc.createdAt || new Date().toISOString(),
       updatedAt,
-    });
+    }));
 
-    portfoliosModular.push({
+    portfoliosModular.push(new DomainPortfolio({
       accountId,
       assetId: DEFAULT_ASSET_ID,
       quantity: assetBalance,
       averagePrice,
+      positions: Array.isArray(acc.positions)
+        ? acc.positions.map((position) => new DomainPosition(position))
+        : [],
       updatedAt,
-    });
+    }));
   }
 
   // 7. Processamento de Eventos de Mercado
   const marketEventsModular = [];
   if (legacyState.latestMarketEvent && typeof legacyState.latestMarketEvent === 'object') {
     const ev = legacyState.latestMarketEvent;
-    marketEventsModular.push({
+    marketEventsModular.push(new MarketEvent({
       eventId: randomUUID(),
       assetId: DEFAULT_ASSET_ID,
       category: ev.category || 'Geral',
@@ -262,11 +285,11 @@ export async function runMigration(options = {}) {
       description: ev.description || '',
       impactPercent: Number(Number(ev.impactPercent || 0).toFixed(4)),
       occurredAt: ev.occurredAt || new Date().toISOString(),
-    });
+    }));
   }
 
   // 8. Processamento do Estado Operacional do Mercado
-  const marketStateModular = {
+  const marketStateModular = new DomainMarketState({
     assetId: DEFAULT_ASSET_ID,
     currentPrice: roundMoney(lastTick.price),
     sequence: lastTick.sequence,
@@ -276,7 +299,7 @@ export async function runMigration(options = {}) {
     latestMarketEvent: legacyState.latestMarketEvent || null,
     nextMarketEventAt: legacyState.nextMarketEventAt || null,
     updatedAt: lastTick.updatedAt,
-  };
+  });
 
   // 9. Auditoria e Reconciliação
   const audit = {

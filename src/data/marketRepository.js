@@ -5,10 +5,43 @@ import { roundMoney, roundAsset } from '../utils/money.js';
 import { logger } from '../utils/logger.js';
 import { DEFAULT_TICKERS } from '../config/defaultTickers.js';
 import { inferTickerMetadata } from '../utils/tickerClassifier.js';
+import { account } from '../../domain/account.js';
+import { asset } from '../../domain/asset.js';
+import { category } from '../../domain/category.js';
+import { event as MarketEvent } from '../../domain/marketEvent.js';
+import { history as MarketHistory } from '../../domain/marketHistory.js';
+import { marketState as DomainMarketState } from '../../domain/marketState.js';
+import { order } from '../../domain/order.js';
+import { portifolio } from '../../domain/portifolio.js';
+import { position } from '../../domain/positions.js';
+import { trade } from '../../domain/trade.js';
 
 const DATA_DIRECTORY = process.env.MARKET_DATA_DIR
   ? path.resolve(process.env.MARKET_DATA_DIR)
   : path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../data');
+
+const toDomainRecords = (Model, records) =>
+  records.map((record) => new Model(record));
+
+const toPortfolioRecords = (records) =>
+  records.map((record) => new portifolio({
+    ...record,
+    positions: Array.isArray(record.positions)
+      ? toDomainRecords(position, record.positions)
+      : [],
+  }));
+
+const domainCollections = {
+  categories: (records) => toDomainRecords(category, records),
+  accounts: (records) => toDomainRecords(account, records),
+  assets: (records) => toDomainRecords(asset, records),
+  portfolios: toPortfolioRecords,
+  orders: (records) => toDomainRecords(order, records),
+  trades: (records) => toDomainRecords(trade, records),
+  marketHistory: (records) => toDomainRecords(MarketHistory, records),
+  marketEvents: (records) => toDomainRecords(MarketEvent, records),
+  marketState: (record) => new DomainMarketState(record),
+};
 
 export const DEFAULT_ASSET_ID = 'SIM';
 export const DEFAULT_ASSET_SYMBOL = 'SIM';
@@ -161,7 +194,7 @@ export class MarketRepository {
    */
   async getAccounts() {
     const list = await readJson(this.paths.accounts, []);
-    return Array.isArray(list) ? list : [];
+    return Array.isArray(list) ? toDomainRecords(account, list) : [];
   }
 
   /**
@@ -207,17 +240,17 @@ export class MarketRepository {
     if (accounts.some((acc) => acc.accountId === accountData.accountId)) {
       throw new Error(`Conta com ID ${accountData.accountId} já existe.`);
     }
-    const newAccount = {
+    const newAccount = new account({
       accountId: accountData.accountId,
       username: accountData.username,
       keyHash: accountData.keyHash,
       balance: roundMoney(accountData.balance ?? 0),
       createdAt: accountData.createdAt || new Date().toISOString(),
       updatedAt: accountData.updatedAt || accountData.createdAt || new Date().toISOString(),
-    };
+    });
     accounts.push(newAccount);
     await writeJson(this.paths.accounts, accounts, validators.accounts);
-    return { ...newAccount };
+    return newAccount;
   }
 
   /**
@@ -232,15 +265,15 @@ export class MarketRepository {
     if (index === -1) throw new Error(`Conta não encontrada: ${accountId}`);
 
     const existing = accounts[index];
-    const updated = {
+    const updated = new account({
       ...existing,
       ...updates,
       balance: updates.balance !== undefined ? roundMoney(updates.balance) : existing.balance,
       updatedAt: new Date().toISOString(),
-    };
+    });
     accounts[index] = updated;
     await writeJson(this.paths.accounts, accounts, validators.accounts);
-    return { ...updated };
+    return updated;
   }
 
   // ==================== OPERAÇÕES DE CATEGORIAS ====================
@@ -249,16 +282,15 @@ export class MarketRepository {
     const list = await readJson(this.paths.categories, []);
     if (list.length === 0) {
       const now = new Date().toISOString();
-      const seeded = DEFAULT_CATEGORIES.map((category) => ({
-        ...category,
-        description: category.description,
+      const seeded = DEFAULT_CATEGORIES.map((categoryData) => new category({
+        ...categoryData,
         createdAt: now,
         updatedAt: now,
       }));
       await writeJson(this.paths.categories, seeded, validators.categories);
       return seeded;
     }
-    return list;
+    return toDomainRecords(category, list);
   }
 
   async getCategoryBySlug(slug) {
@@ -282,7 +314,7 @@ export class MarketRepository {
       throw new Error(`Já existe uma categoria com o slug "${slug}".`);
     }
     const now = new Date().toISOString();
-    const category = {
+    const updatedCategory = new category({
       categoryId: categoryData.categoryId || `cat-${slug}`,
       name: categoryData.name.trim(),
       description: typeof categoryData.description === 'string' ? categoryData.description.trim() : '',
@@ -290,14 +322,14 @@ export class MarketRepository {
       active: categoryData.active !== false,
       createdAt: categoryData.createdAt || (index >= 0 ? categories[index].createdAt : now),
       updatedAt: now,
-    };
+    });
     if (index >= 0) {
-      categories[index] = category;
+      categories[index] = updatedCategory;
     } else {
-      categories.push(category);
+      categories.push(updatedCategory);
     }
     await writeJson(this.paths.categories, categories, validators.categories);
-    return { ...category };
+    return updatedCategory;
   }
 
   // ==================== OPERAÇÕES DE ATIVOS ====================
@@ -308,7 +340,7 @@ export class MarketRepository {
    */
   async getAssets() {
     const list = await readJson(this.paths.assets, []);
-    return Array.isArray(list) ? list : [];
+    return Array.isArray(list) ? toDomainRecords(asset, list) : [];
   }
 
   /**
@@ -365,7 +397,7 @@ export class MarketRepository {
     const volatility = Number.isFinite(rawVolatility) && rawVolatility > 0
       ? Number(rawVolatility)
       : undefined;
-    const updated = {
+    const updated = new asset({
       assetId: assetData.assetId,
       symbol: assetData.symbol,
       name: assetData.name,
@@ -386,14 +418,14 @@ export class MarketRepository {
       ...(volatility !== undefined ? { volatility } : {}),
       createdAt: assetData.createdAt || existing?.createdAt || assetData.updatedAt || new Date().toISOString(),
       updatedAt: assetData.updatedAt || new Date().toISOString(),
-    };
+    });
     if (index >= 0) {
       assets[index] = updated;
     } else {
       assets.push(updated);
     }
     await writeJson(this.paths.assets, assets, validators.assets);
-    return { ...updated };
+    return updated;
   }
 
   /**
@@ -410,7 +442,7 @@ export class MarketRepository {
     for (const ticker of defaults) {
       if (existingIds.has(ticker.assetId)) continue;
       const metadata = inferTickerMetadata(ticker);
-      assets.push({
+      assets.push(new asset({
         ...ticker,
         categorySlug: metadata.categorySlug || ticker.categorySlug || DEFAULT_ASSET_CATEGORY_SLUG,
         market: metadata.market,
@@ -422,7 +454,7 @@ export class MarketRepository {
         referencePrice: roundMoney(ticker.referencePrice ?? ticker.currentPrice),
         createdAt: now,
         updatedAt: now,
-      });
+      }));
       existingIds.add(ticker.assetId);
       added.push(ticker.assetId);
     }
@@ -447,7 +479,7 @@ export class MarketRepository {
     asset.currentPrice = roundMoney(currentPrice);
     asset.updatedAt = updatedAt;
     await writeJson(this.paths.assets, assets, validators.assets);
-    return { ...asset };
+    return asset;
   }
 
   // ==================== OPERAÇÕES DE PORTFÓLIO / POSIÇÃO ====================
@@ -458,7 +490,7 @@ export class MarketRepository {
    */
   async getPortfolios() {
     const list = await readJson(this.paths.portfolios, []);
-    return Array.isArray(list) ? list : [];
+    return Array.isArray(list) ? toPortfolioRecords(list) : [];
   }
 
   /**
@@ -500,13 +532,14 @@ export class MarketRepository {
       : existing?.averagePrice ?? 0;
     const updatedAt = updates.updatedAt || new Date().toISOString();
 
-    const entry = {
+    const entry = new portifolio({
+      ...(existing || {}),
       accountId,
       assetId,
       quantity,
       averagePrice,
       updatedAt,
-    };
+    });
 
     if (index >= 0) {
       portfolios[index] = entry;
@@ -515,7 +548,7 @@ export class MarketRepository {
     }
 
     await writeJson(this.paths.portfolios, portfolios, validators.portfolios);
-    return { ...entry };
+    return entry;
   }
 
   // ==================== OPERAÇÕES DE ORDENS ====================
@@ -526,7 +559,7 @@ export class MarketRepository {
    */
   async getOrders() {
     const list = await readJson(this.paths.orders, []);
-    return Array.isArray(list) ? list : [];
+    return Array.isArray(list) ? toDomainRecords(order, list) : [];
   }
 
   /**
@@ -536,7 +569,7 @@ export class MarketRepository {
    */
   async createOrder(orderData) {
     const orders = await this.getOrders();
-    const newOrder = {
+    const newOrder = new order({
       orderId: orderData.orderId || orderData.id,
       accountId: orderData.accountId,
       assetId: orderData.assetId || DEFAULT_ASSET_ID,
@@ -549,10 +582,10 @@ export class MarketRepository {
       status: orderData.status || 'FILLED',
       createdAt: orderData.createdAt || orderData.timestamp || new Date().toISOString(),
       updatedAt: orderData.updatedAt || orderData.timestamp || new Date().toISOString(),
-    };
+    });
     orders.unshift(newOrder);
     await writeJson(this.paths.orders, orders, validators.orders);
-    return { ...newOrder };
+    return newOrder;
   }
 
   // ==================== OPERAÇÕES DE NEGOCIAÇÕES (TRADES) ====================
@@ -563,7 +596,7 @@ export class MarketRepository {
    */
   async getTrades() {
     const list = await readJson(this.paths.trades, []);
-    return Array.isArray(list) ? list : [];
+    return Array.isArray(list) ? toDomainRecords(trade, list) : [];
   }
 
   /**
@@ -596,7 +629,7 @@ export class MarketRepository {
    */
   async createTrade(tradeData) {
     const trades = await this.getTrades();
-    const newTrade = {
+    const newTrade = new trade({
       tradeId: tradeData.tradeId || tradeData.id,
       orderId: tradeData.orderId || tradeData.id,
       accountId: tradeData.accountId,
@@ -608,10 +641,10 @@ export class MarketRepository {
       total: roundMoney(tradeData.total ?? 0),
       impactPercent: Number(Number(tradeData.impactPercent || 0).toFixed(4)),
       createdAt: tradeData.createdAt || tradeData.timestamp || new Date().toISOString(),
-    };
+    });
     trades.unshift(newTrade);
     await writeJson(this.paths.trades, trades, validators.trades);
-    return { ...newTrade };
+    return newTrade;
   }
 
   // ==================== HISTÓRICO DE PREÇOS DO MERCADO ====================
@@ -627,7 +660,7 @@ export class MarketRepository {
     const filtered = Array.isArray(list)
       ? list.filter((tick) => !tick.assetId || tick.assetId === assetId)
       : [];
-    return filtered.slice(-limit);
+    return toDomainRecords(MarketHistory, filtered.slice(-limit));
   }
 
   /**
@@ -636,7 +669,11 @@ export class MarketRepository {
    * @returns {Promise<void>}
    */
   async saveMarketHistory(history) {
-    await writeJson(this.paths.marketHistory, history, validators.marketHistory);
+    await writeJson(
+      this.paths.marketHistory,
+      toDomainRecords(MarketHistory, history),
+      validators.marketHistory,
+    );
   }
 
   async saveAssetMarketHistory(assetId, history) {
@@ -649,7 +686,7 @@ export class MarketRepository {
     );
     const assetHistory = history
       .filter((tick) => Number.isInteger(tick.sequence) && Number.isFinite(tick.price) && tick.price > 0)
-      .map((tick) => ({
+      .map((tick) => new MarketHistory({
         assetId,
         sequence: tick.sequence,
         price: roundMoney(tick.price),
@@ -658,7 +695,11 @@ export class MarketRepository {
     const combined = assetId === DEFAULT_ASSET_ID
       ? [...preserved, ...legacyWithoutAsset, ...assetHistory]
       : [...preserved, ...assetHistory];
-    await writeJson(this.paths.marketHistory, combined, validators.marketHistory);
+    await writeJson(
+      this.paths.marketHistory,
+      toDomainRecords(MarketHistory, combined),
+      validators.marketHistory,
+    );
   }
 
   // ==================== EVENTOS DE MERCADO ====================
@@ -670,7 +711,9 @@ export class MarketRepository {
    */
   async getMarketEvents(limit = 50) {
     const list = await readJson(this.paths.marketEvents, []);
-    return Array.isArray(list) ? list.slice(0, limit) : [];
+    return Array.isArray(list)
+      ? toDomainRecords(MarketEvent, list.slice(0, limit))
+      : [];
   }
 
   /**
@@ -680,7 +723,7 @@ export class MarketRepository {
    */
   async appendMarketEvent(eventData) {
     const events = await this.getMarketEvents();
-    const newEvent = {
+    const newEvent = new MarketEvent({
       eventId: eventData.eventId || eventData.id || `ev-${Date.now()}`,
       assetId: eventData.assetId || DEFAULT_ASSET_ID,
       category: eventData.category,
@@ -688,10 +731,10 @@ export class MarketRepository {
       description: eventData.description,
       impactPercent: Number(Number(eventData.impactPercent || 0).toFixed(4)),
       occurredAt: eventData.occurredAt || new Date().toISOString(),
-    };
+    });
     events.unshift(newEvent);
     await writeJson(this.paths.marketEvents, events, validators.marketEvents);
-    return { ...newEvent };
+    return newEvent;
   }
 
   // ==================== ESTADO OPERACIONAL DO MERCADO ====================
@@ -701,7 +744,10 @@ export class MarketRepository {
    * @returns {Promise<object | null>}
    */
   async getMarketState() {
-    return readJson(this.paths.marketState, null);
+    const state = await readJson(this.paths.marketState, null);
+    return state && typeof state === 'object'
+      ? new DomainMarketState(state)
+      : null;
   }
 
   /**
@@ -710,7 +756,11 @@ export class MarketRepository {
    * @returns {Promise<void>}
    */
   async updateMarketState(stateData) {
-    await writeJson(this.paths.marketState, stateData, validators.marketState);
+    await writeJson(
+      this.paths.marketState,
+      new DomainMarketState(stateData),
+      validators.marketState,
+    );
   }
 
   // ==================== AGREGAÇÃO E COMPATIBILIDADE ====================
@@ -764,8 +814,8 @@ export class MarketRepository {
       this.getPortfolios(),
       this.getOrders(),
       this.getTrades(),
-      readJson(this.paths.marketHistory, []),
-      readJson(this.paths.marketEvents, []),
+      this.getMarketHistory(DEFAULT_ASSET_ID, Infinity),
+      this.getMarketEvents(Infinity),
       this.getMarketState(),
     ]);
 
@@ -791,31 +841,35 @@ export class MarketRepository {
     const writes = [];
 
     if (snapshot.categories) {
-      writes.push(writeJson(this.paths.categories, snapshot.categories, validators.categories));
+      writes.push(writeJson(this.paths.categories, domainCollections.categories(snapshot.categories), validators.categories));
     }
     if (snapshot.accounts) {
-      writes.push(writeJson(this.paths.accounts, snapshot.accounts, validators.accounts));
+      writes.push(writeJson(this.paths.accounts, domainCollections.accounts(snapshot.accounts), validators.accounts));
     }
     if (snapshot.assets) {
-      writes.push(writeJson(this.paths.assets, snapshot.assets, validators.assets));
+      writes.push(writeJson(this.paths.assets, domainCollections.assets(snapshot.assets), validators.assets));
     }
     if (snapshot.portfolios) {
-      writes.push(writeJson(this.paths.portfolios, snapshot.portfolios, validators.portfolios));
+      writes.push(writeJson(this.paths.portfolios, domainCollections.portfolios(snapshot.portfolios), validators.portfolios));
     }
     if (snapshot.orders) {
-      writes.push(writeJson(this.paths.orders, snapshot.orders, validators.orders));
+      writes.push(writeJson(this.paths.orders, domainCollections.orders(snapshot.orders), validators.orders));
     }
     if (snapshot.trades) {
-      writes.push(writeJson(this.paths.trades, snapshot.trades, validators.trades));
+      writes.push(writeJson(this.paths.trades, domainCollections.trades(snapshot.trades), validators.trades));
     }
     if (snapshot.marketHistory) {
-      writes.push(writeJson(this.paths.marketHistory, snapshot.marketHistory, validators.marketHistory));
+      writes.push(writeJson(this.paths.marketHistory, domainCollections.marketHistory(snapshot.marketHistory), validators.marketHistory));
     }
     if (snapshot.marketEvents) {
-      writes.push(writeJson(this.paths.marketEvents, snapshot.marketEvents, validators.marketEvents));
+      writes.push(writeJson(this.paths.marketEvents, domainCollections.marketEvents(snapshot.marketEvents), validators.marketEvents));
     }
     if (snapshot.marketState) {
-      writes.push(writeJson(this.paths.marketState, snapshot.marketState, validators.marketState));
+      writes.push(writeJson(
+        this.paths.marketState,
+        domainCollections.marketState(snapshot.marketState),
+        validators.marketState,
+      ));
     }
 
     await Promise.all(writes);
@@ -832,9 +886,17 @@ export class MarketRepository {
     for (const [name, validator] of collections) {
       if (!validator(snapshot?.[name])) throw new Error(`Snapshot inválido: campo ${name} ausente ou inválido.`);
     }
-    await Promise.all(collections.map(([name, validator]) => writeJson(this.paths[name], snapshot[name], validator)));
+    await Promise.all(collections.map(([name, validator]) => writeJson(
+      this.paths[name],
+      domainCollections[name]?.(snapshot[name]) || snapshot[name],
+      validator,
+    )));
     if (snapshot.categories && validators.categories(snapshot.categories)) {
-      await writeJson(this.paths.categories, snapshot.categories, validators.categories);
+      await writeJson(
+        this.paths.categories,
+        domainCollections.categories(snapshot.categories),
+        validators.categories,
+      );
     } else {
       await this.getCategories();
     }

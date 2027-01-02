@@ -36,6 +36,7 @@ Useful local smoke check: `curl http://localhost:3001/api/market/status`.
 - `src/data/atomicJsonStore.js` validates JSON data, writes temporary files, renames them into place with Windows retry/copy fallback, and serializes concurrent writes per file.
 - `src/services/marketSyncService.js` implements standalone/master/node reconciliation. `syncRevision` provides optimistic concurrency; node snapshot pushes with stale revisions are rejected.
 - Static UI assets are in `public/`; API-facing behavior and route contracts must remain consistent with the existing UI.
+- Domain classes in `domain/*.js` must use explicit constructors that receive all parameters used to initialize the class. Initialize every field directly inside the constructor and do not use `Object.assign()` to construct or update domain instances.
 
 ## Persistence and state
 

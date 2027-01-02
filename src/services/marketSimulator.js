@@ -70,6 +70,15 @@ import {
   normalizeMarketHistory,
   normalizeMarketAccounts,
 } from "./marketStateService.js";
+import { account as DomainAccount } from "../../domain/account.js";
+import { asset as DomainAsset } from "../../domain/asset.js";
+import { event as MarketEvent } from "../../domain/marketEvent.js";
+import { history as MarketHistory } from "../../domain/marketHistory.js";
+import { marketState as DomainMarketState } from "../../domain/marketState.js";
+import { order as DomainOrder } from "../../domain/order.js";
+import { portifolio as DomainPortfolio } from "../../domain/portifolio.js";
+import { position as DomainPosition } from "../../domain/positions.js";
+import { trade as DomainTrade } from "../../domain/trade.js";
 
 // Funções centralizadas para arredondamento e operações monetárias.
 // A utilização desses métodos ajuda a reduzir inconsistências de ponto flutuante.
@@ -109,6 +118,45 @@ if (
   throw new Error(`Catálogo de eventos inválido: ${MARKET_EVENTS_FILE}`);
 }
 
+const ORDER_RESPONSE_FIELDS = [
+  "id",
+  "orderId",
+  "assetId",
+  "timestamp",
+  "executedAt",
+  "type",
+  "side",
+  "requestedPrice",
+  "executionPrice",
+  "price",
+  "amount",
+  "quantity",
+  "total",
+  "commission",
+  "status",
+  "clientOrderId",
+  "realizedProfit",
+  "impactPercent",
+  "accountId",
+  "username",
+  "positionId",
+  "buyPrice",
+  "realizedProfitPercent",
+];
+
+const toOrderResponse = (order) =>
+  Object.fromEntries(
+    ORDER_RESPONSE_FIELDS.flatMap((field) => {
+      const value = order[field];
+      if (value === undefined || (["orderId", "assetId"].includes(field) && !value)) {
+        return [];
+      }
+      if (field === "quantity" && !order.executedAt) return [];
+      if (field === "status" && !order.executedAt) return [];
+      return [[field, value]];
+    }),
+  );
+
 /**
  * Simulador de mercado com carteiras virtuais e ordens de compra e venda.
  *
@@ -131,7 +179,12 @@ class MarketSimulator {
 
     // Histórico inicial utilizado antes da recuperação do estado persistido.
     this.history = [
-      { sequence: 0, price: 100, updatedAt: new Date().toISOString() },
+      new MarketHistory({
+        assetId: "SIM",
+        sequence: 0,
+        price: 100,
+        updatedAt: new Date().toISOString(),
+      }),
     ];
 
     // Identificador do temporizador responsável por executar os ticks.
@@ -198,24 +251,24 @@ class MarketSimulator {
 
     // Restaura o histórico de eventos decorridos do mercado.
     this.events = Array.isArray(state.marketEvents)
-      ? state.marketEvents.map((event) => ({ ...event }))
+      ? state.marketEvents.map((event) => new MarketEvent(event))
       : Array.isArray(state.events)
-        ? state.events.map((event) => ({ ...event }))
+        ? state.events.map((event) => new MarketEvent(event))
         : [];
 
     // Restaura o evento mais recente quando há um título válido.
     this.latestEvent =
       state.latestMarketEvent &&
       typeof state.latestMarketEvent.title === "string"
-        ? state.latestMarketEvent
+        ? new MarketEvent(state.latestMarketEvent)
         : this.events[0] || null;
 
     if (this.latestEvent && this.events.length === 0) {
-      this.events.push({
+      this.events.push(new MarketEvent({
+        ...this.latestEvent,
         eventId: this.latestEvent.eventId || `ev-${Date.now()}`,
         assetId: "SIM",
-        ...this.latestEvent,
-      });
+      }));
     }
 
     // Só aceita uma data de próximo evento que possa ser interpretada.
@@ -249,11 +302,11 @@ class MarketSimulator {
 
       if (this.history.length > 50) this.history.shift();
 
-      const eventRecord = {
+      const eventRecord = new MarketEvent({
+        ...event,
         eventId: randomUUID(),
         assetId: "SIM",
-        ...event,
-      };
+      });
 
       this.events.unshift(eventRecord);
       this.latestEvent = eventRecord;
@@ -550,7 +603,7 @@ class MarketSimulator {
       }
 
       // Cria a conta administrativa com saldo virtual inicial.
-      account = {
+      account = new DomainAccount({
         accountId: randomUUID(),
         username,
         keyHash: hashApiKey(generatedToken),
@@ -559,12 +612,14 @@ class MarketSimulator {
         balance: INITIAL_VIRTUAL_BALANCE,
         assetBalance: 0,
         averagePrice: 0,
+        positions: [],
         positionsByAsset: {},
         watchedAssetIds: ["SIM"],
         favoriteAssetIds: ["SIM"],
         history: [],
         createdAt: new Date().toISOString(),
-      };
+        updatedAt: new Date().toISOString(),
+      });
 
       registerAccountApiKey(account, generatedToken);
       this.accounts.set(account.accountId, account);
@@ -983,7 +1038,7 @@ class MarketSimulator {
     if (!account) return null;
 
     // Copia os registros para evitar expor diretamente o array interno.
-    return account.history.map((trade) => ({ ...trade }));
+    return account.history.map(toOrderResponse);
   }
 
   /**
@@ -1014,7 +1069,7 @@ class MarketSimulator {
         administratorId,
       );
 
-      const previous = { ...account };
+      const previous = new DomainAccount(account);
 
       account.username = username;
       account.isAdmin = isAdmin;
@@ -1023,7 +1078,7 @@ class MarketSimulator {
       try {
         await this.persist();
       } catch (error) {
-        Object.assign(account, previous);
+        this.accounts.set(accountId, previous);
         throw error;
       }
 
@@ -1215,24 +1270,26 @@ class MarketSimulator {
         }
 
         if (!account.positionsByAsset) account.positionsByAsset = {};
-        const existing = account.positionsByAsset[requestedAssetId] || {
+        const existing = account.positionsByAsset[requestedAssetId] || new DomainPortfolio({
+          accountId: account.accountId,
+          assetId: requestedAssetId,
           quantity: 0,
           averagePrice: 0,
           positions: [],
           realizedProfit: 0,
-        };
+        });
         const accountSnapshot = {
           balance: account.balance,
           positionsByAsset: {
             ...account.positionsByAsset,
-            [requestedAssetId]: {
+            [requestedAssetId]: new DomainPortfolio({
+              accountId: account.accountId,
+              assetId: requestedAssetId,
               quantity: existing.quantity,
               averagePrice: existing.averagePrice,
               realizedProfit: existing.realizedProfit,
-              positions: existing.positions.map((position) => ({
-                ...position,
-              })),
-            },
+              positions: existing.positions.map((position) => new DomainPosition(position)),
+            }),
           },
           history: account.history,
         };
@@ -1244,7 +1301,7 @@ class MarketSimulator {
         if (side === "BUY") {
           account.balance = subtractMoney(account.balance, total);
           existing.quantity = addAsset(existing.quantity, amount);
-          existing.positions.push({
+          existing.positions.push(new DomainPosition({
             positionId: randomUUID(),
             orderId,
             assetId: requestedAssetId,
@@ -1253,7 +1310,7 @@ class MarketSimulator {
             initialQuantity: amount,
             totalCost: total,
             createdAt: timestamp,
-          });
+          }));
           existing.averagePrice = roundMoney(
             existing.positions.reduce(
               (sum, position) => sum + position.totalCost,
@@ -1298,7 +1355,7 @@ class MarketSimulator {
         account.positionsByAsset[requestedAssetId] = existing;
 
         const signedImpact = 0;
-        const order = {
+        const order = new DomainOrder({
           id: orderId,
           orderId,
           assetId: requestedAssetId,
@@ -1322,7 +1379,9 @@ class MarketSimulator {
           impactPercent: 0,
           accountId: account.accountId,
           username: account.username,
-        };
+          createdAt: timestamp,
+          updatedAt: timestamp,
+        });
 
         account.history = [order, ...account.history].slice(
           0,
@@ -1346,7 +1405,7 @@ class MarketSimulator {
 
         await this.persist();
         return {
-          order,
+          order: toOrderResponse(order),
           account: this.getAccount(accountId),
           market: this.getStatus(),
         };
@@ -1380,13 +1439,14 @@ class MarketSimulator {
       const timestamp = new Date().toISOString();
 
       // Monta o registro da ordem executada.
-      const order = {
+      const order = new DomainOrder({
         id: randomUUID(),
         timestamp,
         type: input.side,
         side: input.side,
         price: current.price,
         amount,
+        quantity: amount,
         total,
         impactPercent: Number(signedImpact.toFixed(4)),
         accountId: account.accountId,
@@ -1394,13 +1454,15 @@ class MarketSimulator {
           typeof account.username === "string" && account.username.trim()
             ? account.username
             : account.accountId,
-      };
+        createdAt: timestamp,
+        updatedAt: timestamp,
+      });
 
       // Guarda o estado anterior para permitir rollback em caso de falha.
       const accountBefore = {
         ...account,
         positions: Array.isArray(account.positions)
-          ? account.positions.map((p) => ({ ...p }))
+          ? account.positions.map((p) => new DomainPosition(p))
           : [],
         history: account.history,
       };
@@ -1412,7 +1474,7 @@ class MarketSimulator {
         account.balance = subtractMoney(account.balance, total);
         account.assetBalance = addAsset(account.assetBalance, amount);
 
-        const newPosition = {
+        const newPosition = new DomainPosition({
           positionId: randomUUID(),
           orderId: order.id,
           buyPrice: current.price,
@@ -1420,7 +1482,7 @@ class MarketSimulator {
           initialQuantity: amount,
           totalCost: total,
           createdAt: timestamp,
-        };
+        });
 
         if (!Array.isArray(account.positions)) {
           account.positions = [];
@@ -1536,11 +1598,12 @@ class MarketSimulator {
       // Atualiza o histórico global de preços.
       this.history = [
         ...this.history,
-        {
+        new MarketHistory({
+          assetId: current.assetId || "SIM",
           sequence: current.sequence + 1,
           price: updatedPrice,
           updatedAt: timestamp,
-        },
+        }),
       ].slice(-50);
 
       // Publica o resumo da negociação.
@@ -1565,10 +1628,7 @@ class MarketSimulator {
       } catch (error) {
         // Restaura os dados anteriores se a persistência falhar.
         if (!error.syncConflict) {
-          Object.assign(account, accountBefore);
-          account.positions = Array.isArray(accountBefore.positions)
-            ? accountBefore.positions.map((p) => ({ ...p }))
-            : [];
+          this.accounts.set(accountId, new DomainAccount(accountBefore));
           this.history = historyBefore;
           this.recentTrades = tradesBefore;
           [this.totalVolume, this.buyVolume, this.sellVolume] = volumesBefore;
@@ -1589,7 +1649,7 @@ class MarketSimulator {
       });
 
       return {
-        order,
+        order: toOrderResponse(order),
         account: this.getAccount(accountId),
         market: this.getStatus(),
       };
@@ -1718,12 +1778,15 @@ class MarketSimulator {
         }
 
         // Usa o último tick como referência para o preço atual.
-        const latestTick = backupData.marketHistory.at(-1);
+        const latestTick = new MarketHistory({
+          assetId: "SIM",
+          ...backupData.marketHistory.at(-1),
+        });
 
         // Converte negociações antigas para o modelo de dados atual.
         const trades = (
           Array.isArray(backupData.recentTrades) ? backupData.recentTrades : []
-        ).map((trade) => ({
+        ).map((trade) => new DomainTrade({
           tradeId: trade.id || trade.tradeId,
           orderId: trade.id || trade.orderId || trade.tradeId,
           accountId: trade.accountId,
@@ -1735,18 +1798,20 @@ class MarketSimulator {
           total: trade.total,
           impactPercent: trade.impactPercent || 0,
           createdAt: trade.timestamp || trade.createdAt,
+          updatedAt: trade.timestamp || trade.createdAt,
         }));
 
         // Monta um snapshot compatível com o formato completo do repositório.
         // As coleções ausentes no backup antigo são inicializadas explicitamente.
         snapshotToRestore = {
           accounts: backupData.accounts.map(
-            ({ assetBalance, averagePrice, history, ...account }) => account,
+            ({ assetBalance, averagePrice, history, ...accountData }) =>
+              new DomainAccount(accountData),
           ),
 
           // O formato legado utiliza um único ativo simulado, identificado por SIM.
           assets: [
-            {
+            new DomainAsset({
               assetId: "SIM",
               symbol: "SIM",
               name: "Ativo Simulado",
@@ -1760,11 +1825,11 @@ class MarketSimulator {
               currentPrice: latestTick.price,
               createdAt: latestTick.updatedAt,
               updatedAt: latestTick.updatedAt,
-            },
+            }),
           ],
 
           // Transforma os saldos de ativo das contas em posições de carteira.
-          portfolios: backupData.accounts.map((account) => ({
+          portfolios: backupData.accounts.map((account) => new DomainPortfolio({
             accountId: account.accountId,
             assetId: "SIM",
             quantity: account.assetBalance || 0,
@@ -1773,7 +1838,7 @@ class MarketSimulator {
           })),
 
           // Reconstrói as ordens a partir das negociações disponíveis.
-          orders: trades.map((trade) => ({
+          orders: trades.map((trade) => new DomainOrder({
             orderId: trade.orderId,
             accountId: trade.accountId,
             assetId: trade.assetId,
@@ -1791,7 +1856,7 @@ class MarketSimulator {
           trades,
 
           // Acrescenta o identificador do ativo aos ticks antigos.
-          marketHistory: backupData.marketHistory.map((tick) => ({
+          marketHistory: backupData.marketHistory.map((tick) => new MarketHistory({
             assetId: "SIM",
             ...tick,
           })),
@@ -1799,19 +1864,19 @@ class MarketSimulator {
           // Reconstitui o catálogo de eventos usando o último evento conhecido.
           marketEvents: backupData.latestMarketEvent
             ? [
-                {
-                  eventId: `ev-${Date.now()}`,
-                  assetId: "SIM",
+                new MarketEvent({
                   ...backupData.latestMarketEvent,
+                  eventId: backupData.latestMarketEvent.eventId || `ev-${Date.now()}`,
+                  assetId: "SIM",
                   occurredAt:
                     backupData.latestMarketEvent.occurredAt ||
                     latestTick.updatedAt,
-                },
+                }),
               ]
             : [],
 
           // Reconstrói o resumo do estado do mercado.
-          marketState: {
+          marketState: new DomainMarketState({
             assetId: "SIM",
             currentPrice: latestTick.price,
             sequence: latestTick.sequence,
@@ -1821,7 +1886,7 @@ class MarketSimulator {
             latestMarketEvent: backupData.latestMarketEvent || null,
             nextMarketEventAt: backupData.nextMarketEventAt || null,
             updatedAt: latestTick.updatedAt,
-          },
+          }),
         };
       }
 
@@ -1926,7 +1991,11 @@ class MarketSimulator {
       updatedAt: current.updatedAt,
 
       // Retorna cópias para não expor diretamente os arrays internos.
-      history: this.history.map((tick) => ({ ...tick })),
+      history: this.history.map(({ sequence, price, updatedAt }) => ({
+        sequence,
+        price,
+        updatedAt,
+      })),
       recentTrades: this.recentTrades.map((trade) => ({ ...trade })),
 
       // Agrupa os volumes para facilitar o consumo pela interface.

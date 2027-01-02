@@ -1,18 +1,59 @@
 export class order {
-    constructor() {
-        this.orderId = "";
-        this.accountId = "";
-        this.assetId = "";
-        this.side = "";
-        this.quantity = 0;
-        this.price = 0;
-        this.limitPrice = null;
-        this.total = 0;
-        this.impactPercent = 0;
-        this.status = "FILLED";
-        this.createdAt = new Date();
-        this.updatedAt = new Date();
-    }
+  constructor({
+    id = undefined,
+    orderId = "",
+    accountId = "",
+    assetId = "",
+    side = "",
+    type = undefined,
+    quantity = 0,
+    amount = undefined,
+    price = 0,
+    requestedPrice = undefined,
+    executionPrice = undefined,
+    limitPrice = null,
+    total = 0,
+    impactPercent = 0,
+    status = "FILLED",
+    timestamp = undefined,
+    executedAt = undefined,
+    commission = undefined,
+    clientOrderId = undefined,
+    realizedProfit = undefined,
+    positionId = undefined,
+    buyPrice = undefined,
+    realizedProfitPercent = undefined,
+    username = undefined,
+    createdAt = new Date(),
+    updatedAt = new Date(),
+  } = {}) {
+    this.id = id;
+    this.orderId = orderId;
+    this.accountId = accountId;
+    this.assetId = assetId;
+    this.side = side;
+    this.type = type;
+    this.quantity = quantity;
+    this.amount = amount;
+    this.price = price;
+    this.requestedPrice = requestedPrice;
+    this.executionPrice = executionPrice;
+    this.limitPrice = limitPrice;
+    this.total = total;
+    this.impactPercent = impactPercent;
+    this.status = status;
+    this.timestamp = timestamp;
+    this.executedAt = executedAt;
+    this.commission = commission;
+    this.clientOrderId = clientOrderId;
+    this.realizedProfit = realizedProfit;
+    this.positionId = positionId;
+    this.buyPrice = buyPrice;
+    this.realizedProfitPercent = realizedProfitPercent;
+    this.username = username;
+    this.createdAt = createdAt;
+    this.updatedAt = updatedAt;
+  }
 }
 
 // {
