@@ -2,6 +2,8 @@ import { randomUUID } from 'node:crypto';
 import { marketRepository } from '../data/marketRepository.js';
 import { computeMarketIndicators } from '../utils/marketIndicators.js';
 import { logger } from '../utils/logger.js';
+import { asset as DomainAsset } from '../../domain/asset.js';
+import { history as MarketHistory } from '../../domain/marketHistory.js';
 import {
   ExternalPriceProvider,
   PRICE_PROVIDER_TYPES,
@@ -12,7 +14,7 @@ import {
 export class TickerContext {
   constructor(asset, provider, intervalMs = 2000, repository = marketRepository) {
     this.assetId = asset.assetId;
-    this.asset = { ...asset };
+    this.asset = new DomainAsset(asset);
     this.provider = provider;
     this.providerType = provider.getType();
     this.intervalMs = intervalMs;
@@ -51,11 +53,12 @@ export class TickerContext {
   }
 
   get status() {
-    const current = this.history.at(-1) || {
+    const current = this.history.at(-1) || new MarketHistory({
+      assetId: this.assetId,
       sequence: 0,
       price: this.asset.currentPrice,
       updatedAt: this.asset.updatedAt,
-    };
+    });
     const uptimeMs = this.metrics.startedAt && this.state === 'active'
       ? Date.now() - this.metrics.startedAt
       : this.metrics.uptimeMs;
@@ -82,12 +85,12 @@ export class TickerContext {
     try {
       const result = await this.provider.update(this);
       if (!result || !result.tick) return false;
-      const tick = {
+      const tick = new MarketHistory({
         assetId: this.assetId,
         sequence: Number(result.tick.sequence),
         price: Number(result.tick.price),
         updatedAt: result.tick.updatedAt || new Date().toISOString(),
-      };
+      });
       if (!Number.isInteger(tick.sequence) || !Number.isFinite(tick.price) || tick.price <= 0) {
         throw new Error('Preço inválido retornado pelo provedor.');
       }
@@ -201,14 +204,14 @@ export class MultiTickerManager {
 
     const context = new TickerContext(asset, provider, 2000, this.repository);
     const savedHistory = await this.repository.getMarketHistory(asset.assetId, 50);
-    context.history = savedHistory.map((tick) => ({ ...tick }));
+    context.history = savedHistory.map((tick) => new MarketHistory(tick));
     if (context.history.length === 0) {
-      context.history.push({
+      context.history.push(new MarketHistory({
         assetId: asset.assetId,
         sequence: 0,
         price: asset.currentPrice,
         updatedAt: asset.updatedAt || new Date().toISOString(),
-      });
+      }));
     }
     this.contexts.set(asset.assetId, context);
     context.recordLog('info', 'Contexto operacional criado');

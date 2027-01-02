@@ -1,10 +1,25 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { access } from 'node:fs/promises';
-import { MarketRepository, DEFAULT_ASSET_ID } from '../data/marketRepository.js';
+import {
+  MarketRepository,
+  DEFAULT_ASSET_CATEGORY_SLUG,
+  DEFAULT_ASSET_ID,
+  DEFAULT_ASSET_NAME,
+  DEFAULT_ASSET_SYMBOL,
+} from '../data/marketRepository.js';
 import { runMigration } from '../scripts/migrateDatabase.js';
 import { roundMoney, roundAsset } from '../utils/money.js';
 import { logger } from '../utils/logger.js';
+import { account as DomainAccount } from '../../domain/account.js';
+import { asset as DomainAsset } from '../../domain/asset.js';
+import { event as MarketEvent } from '../../domain/marketEvent.js';
+import { history as MarketHistory } from '../../domain/marketHistory.js';
+import { marketState as DomainMarketState } from '../../domain/marketState.js';
+import { order as DomainOrder } from '../../domain/order.js';
+import { portifolio as DomainPortfolio } from '../../domain/portifolio.js';
+import { position as DomainPosition } from '../../domain/positions.js';
+import { trade as DomainTrade } from '../../domain/trade.js';
 
 const DEFAULT_STATE_FILE = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -97,32 +112,38 @@ export class JsonStateStore {
             .filter((position) => position.accountId === acc.accountId && position.assetId !== DEFAULT_ASSET_ID)
             .map((position) => [
               position.assetId,
-              {
+              new DomainPortfolio({
                 quantity: position.quantity,
                 averagePrice: position.averagePrice,
                 realizedProfit: position.realizedProfit || 0,
-                positions: Array.isArray(position.positions) ? position.positions : [],
-              },
+                positions: Array.isArray(position.positions)
+                  ? position.positions.map((lot) => new DomainPosition(lot))
+                  : [],
+              }),
             ]),
         );
         const accountTrades = tradesList
           .filter((t) => t.accountId === acc.accountId)
           .slice(0, 100)
-          .map((t) => ({
+          .map((t) => new DomainOrder({
             id: t.tradeId || t.orderId,
+            orderId: t.orderId || t.tradeId,
             timestamp: t.createdAt,
             type: t.side,
             side: t.side,
             assetId: t.assetId || DEFAULT_ASSET_ID,
             price: t.price,
             amount: t.quantity,
+            quantity: t.quantity,
             total: t.total,
             impactPercent: t.impactPercent,
             accountId: t.accountId,
             username: t.username,
+            createdAt: t.createdAt,
+            updatedAt: t.createdAt,
           }));
 
-        return {
+        return new DomainAccount({
           accountId: acc.accountId,
           username: acc.username,
           keyHash: acc.keyHash,
@@ -131,14 +152,16 @@ export class JsonStateStore {
           balance: acc.balance,
           assetBalance: portfolio ? portfolio.quantity : 0,
           averagePrice: portfolio ? portfolio.averagePrice : 0,
-          positions: Array.isArray(portfolio?.positions) ? portfolio.positions : [],
+          positions: Array.isArray(portfolio?.positions)
+            ? portfolio.positions.map((position) => new DomainPosition(position))
+            : [],
           positionsByAsset,
           watchedAssetIds: Array.isArray(acc.watchedAssetIds) ? acc.watchedAssetIds : ["SIM"],
           favoriteAssetIds: Array.isArray(acc.favoriteAssetIds) ? acc.favoriteAssetIds : ["SIM"],
           history: accountTrades,
           createdAt: acc.createdAt,
           updatedAt: acc.updatedAt,
-        };
+        });
       });
 
       const recentTrades = tradesList.slice(0, 50).map((t) => ({
@@ -157,7 +180,8 @@ export class JsonStateStore {
       const aggregatedState = {
         categories: categoriesList,
         assets: fullState.assets || [],
-        marketHistory: historyList.map((h) => ({
+        marketHistory: historyList.map((h) => new MarketHistory({
+          assetId: h.assetId || DEFAULT_ASSET_ID,
           sequence: h.sequence,
           price: h.price,
           updatedAt: h.updatedAt,
@@ -169,7 +193,7 @@ export class JsonStateStore {
         sellVolume: marketState.sellVolume ?? 0,
         latestMarketEvent: marketState.latestMarketEvent ?? null,
         nextMarketEventAt: marketState.nextMarketEventAt ?? null,
-        marketEvents: eventsList.map((e) => ({
+        marketEvents: eventsList.map((e) => new MarketEvent({
           eventId: e.eventId,
           assetId: e.assetId || DEFAULT_ASSET_ID,
           category: e.category,
@@ -209,7 +233,7 @@ export class JsonStateStore {
     const currentUpdatedAt = history.length > 0 ? history[history.length - 1].updatedAt : new Date().toISOString();
 
     // 1. Prepara accounts.json
-    const accountsData = accounts.map((acc) => ({
+    const accountsData = accounts.map((acc) => new DomainAccount({
       accountId: acc.accountId,
       username: acc.username,
       keyHash: acc.keyHash,
@@ -225,37 +249,41 @@ export class JsonStateStore {
     // 2. Prepara portfolios.json
     const portfoliosData = [];
     for (const acc of accounts) {
-      portfoliosData.push({
+      portfoliosData.push(new DomainPortfolio({
         accountId: acc.accountId,
         assetId: DEFAULT_ASSET_ID,
         quantity: roundAsset(acc.assetBalance),
         averagePrice: roundMoney(acc.averagePrice || 0),
-        positions: Array.isArray(acc.positions) ? acc.positions : [],
+        positions: Array.isArray(acc.positions)
+          ? acc.positions.map((position) => new DomainPosition(position))
+          : [],
         realizedProfit: 0,
         updatedAt: acc.updatedAt || new Date().toISOString(),
-      });
+      }));
       for (const [assetId, position] of Object.entries(acc.positionsByAsset || {})) {
         if (assetId === DEFAULT_ASSET_ID) continue;
-        portfoliosData.push({
+        portfoliosData.push(new DomainPortfolio({
           accountId: acc.accountId,
           assetId,
           quantity: roundAsset(position.quantity || 0),
           averagePrice: roundMoney(position.averagePrice || 0),
-          positions: Array.isArray(position.positions) ? position.positions : [],
+          positions: Array.isArray(position.positions)
+            ? position.positions.map((lot) => new DomainPosition(lot))
+            : [],
           realizedProfit: roundMoney(position.realizedProfit || 0),
           updatedAt: acc.updatedAt || new Date().toISOString(),
-        });
+        }));
       }
     }
 
     // 3. Prepara assets.json
     const assetsData = [
-      {
+      new DomainAsset({
         assetId: DEFAULT_ASSET_ID,
-        symbol: 'SIM',
-        name: 'Ativo Simulado',
+        symbol: DEFAULT_ASSET_SYMBOL,
+        name: DEFAULT_ASSET_NAME,
         description: 'Ativo fictício operacional usado pelo simulador de mercado.',
-        categorySlug: 'stocks',
+        categorySlug: DEFAULT_ASSET_CATEGORY_SLUG,
         assetType: 'simulated',
         quoteCurrency: 'USD',
         dataSource: 'simulated',
@@ -264,7 +292,7 @@ export class JsonStateStore {
         createdAt: this.state.assets?.find?.((asset) => asset.assetId === DEFAULT_ASSET_ID)?.createdAt
           || currentUpdatedAt,
         updatedAt: currentUpdatedAt,
-      },
+      }),
     ];
 
     // 4. Prepara trades.json e orders.json
@@ -282,7 +310,7 @@ export class JsonStateStore {
       for (const t of this.state.recentTrades) {
         const id = t.id || t.tradeId;
         if (!tradesMap.has(id)) {
-          tradesMap.set(id, {
+          tradesMap.set(id, new DomainTrade({
             tradeId: id,
             orderId: id,
             accountId: t.accountId,
@@ -294,7 +322,8 @@ export class JsonStateStore {
             total: roundMoney(t.total),
             impactPercent: Number(Number(t.impactPercent || 0).toFixed(4)),
             createdAt: t.timestamp || t.createdAt || new Date().toISOString(),
-          });
+            updatedAt: t.timestamp || t.createdAt || new Date().toISOString(),
+          }));
         }
       }
     }
@@ -303,7 +332,7 @@ export class JsonStateStore {
       Date.parse(b.createdAt) - Date.parse(a.createdAt)
     );
 
-    const ordersData = tradesData.map((t) => ({
+    const ordersData = tradesData.map((t) => new DomainOrder({
       orderId: t.orderId,
       accountId: t.accountId,
       assetId: t.assetId,
@@ -319,7 +348,7 @@ export class JsonStateStore {
     }));
 
     // 5. Prepara market-history.json
-    const marketHistoryData = history.map((tick) => ({
+    const marketHistoryData = history.map((tick) => new MarketHistory({
       assetId: DEFAULT_ASSET_ID,
       sequence: tick.sequence,
       price: roundMoney(tick.price),
@@ -339,7 +368,7 @@ export class JsonStateStore {
       for (const e of this.state.marketEvents) {
         const key = e.eventId || `${e.title}_${e.occurredAt}`;
         if (!eventsMap.has(key)) {
-          eventsMap.set(key, {
+          eventsMap.set(key, new MarketEvent({
             eventId: e.eventId || `ev-${Date.now()}`,
             assetId: DEFAULT_ASSET_ID,
             category: e.category || 'Geral',
@@ -347,7 +376,7 @@ export class JsonStateStore {
             description: e.description || '',
             impactPercent: Number(Number(e.impactPercent || 0).toFixed(4)),
             occurredAt: e.occurredAt || new Date().toISOString(),
-          });
+          }));
         }
       }
     }
@@ -356,7 +385,7 @@ export class JsonStateStore {
       const latest = this.state.latestMarketEvent;
       const key = latest.eventId || `${latest.title}_${latest.occurredAt}`;
       if (!eventsMap.has(key)) {
-        eventsMap.set(key, {
+        eventsMap.set(key, new MarketEvent({
           eventId: latest.eventId || `ev-${Date.now()}`,
           assetId: DEFAULT_ASSET_ID,
           category: latest.category || 'Geral',
@@ -364,7 +393,7 @@ export class JsonStateStore {
           description: latest.description || '',
           impactPercent: Number(Number(latest.impactPercent || 0).toFixed(4)),
           occurredAt: latest.occurredAt || new Date().toISOString(),
-        });
+        }));
       }
     }
 
@@ -373,7 +402,7 @@ export class JsonStateStore {
     );
 
     // 7. Prepara market-state.json
-    const marketStateData = {
+    const marketStateData = new DomainMarketState({
       assetId: DEFAULT_ASSET_ID,
       currentPrice: roundMoney(currentPrice),
       sequence: currentSequence,
@@ -384,7 +413,7 @@ export class JsonStateStore {
       nextMarketEventAt: this.state.nextMarketEventAt || null,
       syncRevision: this.state.syncRevision,
       updatedAt: currentUpdatedAt,
-    };
+    });
 
     // Persiste todas as coleções de forma atômica e coordenada
     await this.repository.saveFullSnapshot({

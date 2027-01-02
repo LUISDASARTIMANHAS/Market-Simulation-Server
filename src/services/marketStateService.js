@@ -1,3 +1,9 @@
+import { account as DomainAccount } from "../../domain/account.js";
+import { history as MarketHistory } from "../../domain/marketHistory.js";
+import { order as DomainOrder } from "../../domain/order.js";
+import { portifolio as DomainPortfolio } from "../../domain/portifolio.js";
+import { position as DomainPosition } from "../../domain/positions.js";
+
 export const normalizeMarketHistory = (marketHistory) => {
 	if (!Array.isArray(marketHistory)) {
 		return null;
@@ -11,7 +17,9 @@ export const normalizeMarketHistory = (marketHistory) => {
 			typeof tick.updatedAt === "string",
 	);
 
-	return validHistory.length > 0 ? validHistory.slice(-50) : null;
+	return validHistory.length > 0
+		? validHistory.slice(-50).map((tick) => new MarketHistory(tick))
+		: null;
 };
 
 import { MAX_ACCOUNT_HISTORY } from "../config/constants.js";
@@ -49,7 +57,7 @@ export const normalizeMarketAccounts = (savedAccounts) => {
 									Number.isFinite(p.quantity) &&
 									p.quantity > 0,
 							)
-							.map((p) => ({
+							.map((p) => new DomainPosition({
 								positionId: p.positionId,
 								orderId: p.orderId || p.positionId,
 								buyPrice: roundMoney(Number.isFinite(p.buyPrice) ? p.buyPrice : 0),
@@ -77,14 +85,16 @@ export const normalizeMarketAccounts = (savedAccounts) => {
 								)
 								.map(([assetId, position]) => [
 									assetId,
-									{
+									new DomainPortfolio({
+										accountId: account.accountId,
+										assetId,
 										quantity: roundAsset(position.quantity),
 										averagePrice: roundMoney(position.averagePrice || 0),
 										realizedProfit: roundMoney(position.realizedProfit || 0),
 										positions: Array.isArray(position.positions)
-											? position.positions.map((lot) => ({ ...lot }))
+											? position.positions.map((lot) => new DomainPosition(lot))
 											: [],
-									},
+									}),
 								]),
 						)
 						: {};
@@ -97,7 +107,7 @@ export const normalizeMarketAccounts = (savedAccounts) => {
 
 				// Se houver saldo de ativos sem posições individualizadas registradas, cria um lote inicial
 				if (positions.length === 0 && account.assetBalance > 0) {
-					positions.push({
+					positions.push(new DomainPosition({
 						positionId: `pos-${account.accountId}-init`,
 						orderId: `init-${account.accountId}`,
 						buyPrice: roundMoney(Number.isFinite(account.averagePrice) && account.averagePrice > 0 ? account.averagePrice : 100),
@@ -108,12 +118,12 @@ export const normalizeMarketAccounts = (savedAccounts) => {
 								(Number.isFinite(account.averagePrice) && account.averagePrice > 0 ? account.averagePrice : 100),
 						),
 						createdAt: account.updatedAt || account.createdAt || new Date().toISOString(),
-					});
+					}));
 				}
 
 				return [
 					account.accountId,
-					{
+					new DomainAccount({
 						...account,
 						username,
 						averagePrice: Number.isFinite(account.averagePrice)
@@ -124,9 +134,11 @@ export const normalizeMarketAccounts = (savedAccounts) => {
 						watchedAssetIds,
 						favoriteAssetIds,
 						history: Array.isArray(account.history)
-							? account.history.slice(0, MAX_ACCOUNT_HISTORY)
+							? account.history
+									.slice(0, MAX_ACCOUNT_HISTORY)
+									.map((item) => new DomainOrder(item))
 							: [],
-					},
+					}),
 				];
 			}),
 	);

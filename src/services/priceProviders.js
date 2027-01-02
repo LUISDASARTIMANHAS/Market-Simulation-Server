@@ -1,4 +1,5 @@
 import { roundMoney } from '../utils/money.js';
+import { history as MarketHistory } from '../../domain/marketHistory.js';
 
 export const PRICE_PROVIDER_TYPES = Object.freeze({
   SIMULATED: 'SIMULATED',
@@ -27,11 +28,12 @@ export class SimulatedPriceProvider extends PriceProvider {
   }
 
   async update(context) {
-    const previous = context.history.at(-1) || {
+    const previous = context.history.at(-1) || new MarketHistory({
+      assetId: context.assetId,
       sequence: 0,
       price: context.currentPrice ?? context.asset?.currentPrice ?? 100,
       updatedAt: new Date().toISOString(),
-    };
+    });
     const sequence = previous.sequence + 1;
     const rawAnchor = context.asset?.referencePrice ?? context.history?.[0]?.price ?? previous.price;
     const anchorPrice = Number.isFinite(rawAnchor) && rawAnchor > 0 ? rawAnchor : 100;
@@ -41,12 +43,12 @@ export class SimulatedPriceProvider extends PriceProvider {
     const meanReversion = (anchorPrice - previous.price) * 0.01;
     const price = roundMoney(Math.max(0.01, previous.price * (1 + drift) + meanReversion));
     return {
-      tick: {
+      tick: new MarketHistory({
         assetId: context.assetId,
         sequence,
         price,
         updatedAt: new Date().toISOString(),
-      },
+      }),
       event: null,
     };
   }

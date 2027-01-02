@@ -6,6 +6,7 @@ export class asset {
     description = "",
     categorySlug = "",
     assetType = "",
+    providerType = undefined,
     market = "",
     instrumentClass = "",
     quoteCurrency = "",
@@ -26,6 +27,7 @@ export class asset {
     this.description = description;
     this.categorySlug = categorySlug;
     this.assetType = assetType;
+    this.providerType = providerType;
     this.market = market;
     this.instrumentClass = instrumentClass;
     this.quoteCurrency = quoteCurrency;

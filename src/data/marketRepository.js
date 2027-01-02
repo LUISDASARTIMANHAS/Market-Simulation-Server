@@ -10,6 +10,7 @@ import { asset } from '../../domain/asset.js';
 import { category } from '../../domain/category.js';
 import { event as MarketEvent } from '../../domain/marketEvent.js';
 import { history as MarketHistory } from '../../domain/marketHistory.js';
+import { marketState as DomainMarketState } from '../../domain/marketState.js';
 import { order } from '../../domain/order.js';
 import { portifolio } from '../../domain/portifolio.js';
 import { position } from '../../domain/positions.js';
@@ -39,6 +40,7 @@ const domainCollections = {
   trades: (records) => toDomainRecords(trade, records),
   marketHistory: (records) => toDomainRecords(MarketHistory, records),
   marketEvents: (records) => toDomainRecords(MarketEvent, records),
+  marketState: (record) => new DomainMarketState(record),
 };
 
 export const DEFAULT_ASSET_ID = 'SIM';
@@ -248,7 +250,7 @@ export class MarketRepository {
     });
     accounts.push(newAccount);
     await writeJson(this.paths.accounts, accounts, validators.accounts);
-    return { ...newAccount };
+    return newAccount;
   }
 
   /**
@@ -271,7 +273,7 @@ export class MarketRepository {
     });
     accounts[index] = updated;
     await writeJson(this.paths.accounts, accounts, validators.accounts);
-    return { ...updated };
+    return updated;
   }
 
   // ==================== OPERAÇÕES DE CATEGORIAS ====================
@@ -327,7 +329,7 @@ export class MarketRepository {
       categories.push(updatedCategory);
     }
     await writeJson(this.paths.categories, categories, validators.categories);
-    return { ...updatedCategory };
+    return updatedCategory;
   }
 
   // ==================== OPERAÇÕES DE ATIVOS ====================
@@ -423,7 +425,7 @@ export class MarketRepository {
       assets.push(updated);
     }
     await writeJson(this.paths.assets, assets, validators.assets);
-    return { ...updated };
+    return updated;
   }
 
   /**
@@ -477,7 +479,7 @@ export class MarketRepository {
     asset.currentPrice = roundMoney(currentPrice);
     asset.updatedAt = updatedAt;
     await writeJson(this.paths.assets, assets, validators.assets);
-    return { ...asset };
+    return asset;
   }
 
   // ==================== OPERAÇÕES DE PORTFÓLIO / POSIÇÃO ====================
@@ -546,7 +548,7 @@ export class MarketRepository {
     }
 
     await writeJson(this.paths.portfolios, portfolios, validators.portfolios);
-    return { ...entry };
+    return entry;
   }
 
   // ==================== OPERAÇÕES DE ORDENS ====================
@@ -583,7 +585,7 @@ export class MarketRepository {
     });
     orders.unshift(newOrder);
     await writeJson(this.paths.orders, orders, validators.orders);
-    return { ...newOrder };
+    return newOrder;
   }
 
   // ==================== OPERAÇÕES DE NEGOCIAÇÕES (TRADES) ====================
@@ -642,7 +644,7 @@ export class MarketRepository {
     });
     trades.unshift(newTrade);
     await writeJson(this.paths.trades, trades, validators.trades);
-    return { ...newTrade };
+    return newTrade;
   }
 
   // ==================== HISTÓRICO DE PREÇOS DO MERCADO ====================
@@ -693,7 +695,11 @@ export class MarketRepository {
     const combined = assetId === DEFAULT_ASSET_ID
       ? [...preserved, ...legacyWithoutAsset, ...assetHistory]
       : [...preserved, ...assetHistory];
-    await writeJson(this.paths.marketHistory, combined, validators.marketHistory);
+    await writeJson(
+      this.paths.marketHistory,
+      toDomainRecords(MarketHistory, combined),
+      validators.marketHistory,
+    );
   }
 
   // ==================== EVENTOS DE MERCADO ====================
@@ -728,7 +734,7 @@ export class MarketRepository {
     });
     events.unshift(newEvent);
     await writeJson(this.paths.marketEvents, events, validators.marketEvents);
-    return { ...newEvent };
+    return newEvent;
   }
 
   // ==================== ESTADO OPERACIONAL DO MERCADO ====================
@@ -738,7 +744,10 @@ export class MarketRepository {
    * @returns {Promise<object | null>}
    */
   async getMarketState() {
-    return readJson(this.paths.marketState, null);
+    const state = await readJson(this.paths.marketState, null);
+    return state && typeof state === 'object'
+      ? new DomainMarketState(state)
+      : null;
   }
 
   /**
@@ -747,7 +756,11 @@ export class MarketRepository {
    * @returns {Promise<void>}
    */
   async updateMarketState(stateData) {
-    await writeJson(this.paths.marketState, stateData, validators.marketState);
+    await writeJson(
+      this.paths.marketState,
+      new DomainMarketState(stateData),
+      validators.marketState,
+    );
   }
 
   // ==================== AGREGAÇÃO E COMPATIBILIDADE ====================
@@ -852,7 +865,11 @@ export class MarketRepository {
       writes.push(writeJson(this.paths.marketEvents, domainCollections.marketEvents(snapshot.marketEvents), validators.marketEvents));
     }
     if (snapshot.marketState) {
-      writes.push(writeJson(this.paths.marketState, snapshot.marketState, validators.marketState));
+      writes.push(writeJson(
+        this.paths.marketState,
+        domainCollections.marketState(snapshot.marketState),
+        validators.marketState,
+      ));
     }
 
     await Promise.all(writes);

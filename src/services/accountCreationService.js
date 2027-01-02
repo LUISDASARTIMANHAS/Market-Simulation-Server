@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { INITIAL_VIRTUAL_BALANCE } from "../config/constants.js";
 import { hashApiKey } from "./authenticationService.js";
+import { account as DomainAccount } from "../../domain/account.js";
 import {
 	normalizeUsername,
 	assertUsernameAvailable,
@@ -22,7 +23,8 @@ export const createAccountRecord = (accounts, input = {}, isAdmin = false) => {
 
 	assertUsernameAvailable(accounts, username);
 
-	const account = {
+	const createdAt = new Date().toISOString();
+	const account = new DomainAccount({
 		accountId,
 		username,
 		keyHash: hashApiKey(apiKey),
@@ -35,8 +37,9 @@ export const createAccountRecord = (accounts, input = {}, isAdmin = false) => {
 		watchedAssetIds: ["SIM"],
 		favoriteAssetIds: ["SIM"],
 		history: [],
-		createdAt: new Date().toISOString(),
-	};
+		createdAt,
+		updatedAt: createdAt,
+	});
 
 	registerAccountApiKey(account, apiKey);
 

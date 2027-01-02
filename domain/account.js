@@ -6,6 +6,11 @@ export class account {
     isAdmin = false,
     isSystemAdmin = false,
     balance = 0,
+    assetBalance = undefined,
+    averagePrice = undefined,
+    positions = undefined,
+    positionsByAsset = undefined,
+    history = undefined,
     watchedAssetIds = ["SIM"],
     favoriteAssetIds = ["SIM"],
     createdAt = new Date(),
@@ -18,6 +23,11 @@ export class account {
     this.isAdmin = isAdmin;
     this.isSystemAdmin = isSystemAdmin;
     this.balance = balance;
+    this.assetBalance = assetBalance;
+    this.averagePrice = averagePrice;
+    this.positions = positions;
+    this.positionsByAsset = positionsByAsset;
+    this.history = history;
     this.watchedAssetIds = watchedAssetIds;
     this.favoriteAssetIds = favoriteAssetIds;
     this.createdAt = createdAt;
