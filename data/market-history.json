@@ -1,39 +1,4797 @@
 [
   {
-    "assetId": "SIM",
+    "assetId": "KNRI11",
     "sequence": 7,
-    "price": 12.86,
-    "updatedAt": "2026-12-26T01:58:58.401Z"
+    "price": 144.1,
+    "updatedAt": "2027-01-02T16:29:17.064Z"
   },
   {
-    "assetId": "SIM",
+    "assetId": "KNRI11",
     "sequence": 8,
-    "price": 12.79,
-    "updatedAt": "2026-12-26T01:59:00.404Z"
+    "price": 144.09,
+    "updatedAt": "2027-01-02T16:29:51.488Z"
   },
   {
-    "assetId": "SIM",
+    "assetId": "KNRI11",
     "sequence": 9,
-    "price": 12.82,
-    "updatedAt": "2026-12-26T01:59:02.419Z"
+    "price": 144.1,
+    "updatedAt": "2027-01-02T16:30:21.548Z"
   },
   {
-    "assetId": "SIM",
+    "assetId": "KNRI11",
     "sequence": 10,
-    "price": 12.81,
-    "updatedAt": "2026-12-26T01:59:04.422Z"
+    "price": 144.01,
+    "updatedAt": "2027-01-02T16:30:50.894Z"
   },
   {
-    "assetId": "SIM",
+    "assetId": "KNRI11",
     "sequence": 11,
-    "price": 12.84,
-    "updatedAt": "2026-12-26T01:59:06.432Z"
+    "price": 143.62,
+    "updatedAt": "2027-01-02T16:31:41.467Z"
   },
   {
-    "assetId": "SIM",
+    "assetId": "KNRI11",
     "sequence": 12,
+    "price": 143.94,
+    "updatedAt": "2027-01-02T16:32:28.153Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 13,
+    "price": 144.18,
+    "updatedAt": "2027-01-02T16:33:22.305Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 14,
+    "price": 144.05,
+    "updatedAt": "2027-01-02T16:34:35.033Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 15,
+    "price": 144.34,
+    "updatedAt": "2027-01-02T16:36:30.432Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 16,
+    "price": 144.44,
+    "updatedAt": "2027-01-02T16:36:35.560Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 17,
+    "price": 144.69,
+    "updatedAt": "2027-01-02T16:36:46.886Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 18,
+    "price": 144.26,
+    "updatedAt": "2027-01-02T16:36:58.263Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 19,
+    "price": 144.43,
+    "updatedAt": "2027-01-02T16:37:11.220Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 20,
+    "price": 144.44,
+    "updatedAt": "2027-01-02T16:37:39.431Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 21,
+    "price": 144.77,
+    "updatedAt": "2027-01-02T16:37:53.109Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 22,
+    "price": 145.15,
+    "updatedAt": "2027-01-02T16:38:13.541Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 23,
+    "price": 145.46,
+    "updatedAt": "2027-01-02T16:38:34.239Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 24,
+    "price": 145.05,
+    "updatedAt": "2027-01-02T16:39:01.550Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 25,
+    "price": 145.18,
+    "updatedAt": "2027-01-02T16:39:41.176Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 26,
+    "price": 145.42,
+    "updatedAt": "2027-01-02T16:40:18.507Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 27,
+    "price": 145.12,
+    "updatedAt": "2027-01-02T16:41:06.187Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 28,
+    "price": 145.46,
+    "updatedAt": "2027-01-02T16:41:33.207Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 29,
+    "price": 145.14,
+    "updatedAt": "2027-01-02T16:41:52.328Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 30,
+    "price": 145.45,
+    "updatedAt": "2027-01-02T16:42:32.153Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 31,
+    "price": 145.52,
+    "updatedAt": "2027-01-02T16:43:00.620Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 32,
+    "price": 145.35,
+    "updatedAt": "2027-01-02T16:43:30.253Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 33,
+    "price": 145.56,
+    "updatedAt": "2027-01-02T16:44:22.491Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 34,
+    "price": 145.83,
+    "updatedAt": "2027-01-02T16:44:44.288Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 35,
+    "price": 145.44,
+    "updatedAt": "2027-01-02T16:45:17.249Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 36,
+    "price": 145.28,
+    "updatedAt": "2027-01-02T16:45:40.495Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 37,
+    "price": 145.03,
+    "updatedAt": "2027-01-02T16:47:36.157Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 38,
+    "price": 144.83,
+    "updatedAt": "2027-01-02T16:47:47.805Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 39,
+    "price": 145.19,
+    "updatedAt": "2027-01-02T16:48:05.292Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 40,
+    "price": 145.58,
+    "updatedAt": "2027-01-02T16:48:24.914Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 41,
+    "price": 145.41,
+    "updatedAt": "2027-01-02T16:48:44.136Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 42,
+    "price": 145.19,
+    "updatedAt": "2027-01-02T16:49:07.240Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 43,
+    "price": 145.5,
+    "updatedAt": "2027-01-02T16:49:26.636Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 44,
+    "price": 145.55,
+    "updatedAt": "2027-01-02T16:49:42.951Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 45,
+    "price": 145.86,
+    "updatedAt": "2027-01-02T16:52:09.109Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 46,
+    "price": 145.55,
+    "updatedAt": "2027-01-02T16:52:18.063Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 47,
+    "price": 145.49,
+    "updatedAt": "2027-01-02T16:52:31.272Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 48,
+    "price": 145.07,
+    "updatedAt": "2027-01-02T16:52:46.257Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 49,
+    "price": 145.23,
+    "updatedAt": "2027-01-02T16:53:03.232Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 50,
+    "price": 145.18,
+    "updatedAt": "2027-01-02T16:54:31.423Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 51,
+    "price": 145.58,
+    "updatedAt": "2027-01-02T16:54:41.780Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 52,
+    "price": 145.18,
+    "updatedAt": "2027-01-02T16:54:57.161Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 53,
+    "price": 144.95,
+    "updatedAt": "2027-01-02T16:55:13.329Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 54,
+    "price": 145.05,
+    "updatedAt": "2027-01-02T16:55:37.692Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 55,
+    "price": 144.81,
+    "updatedAt": "2027-01-02T16:56:00.549Z"
+  },
+  {
+    "assetId": "KNRI11",
+    "sequence": 56,
+    "price": 144.54,
+    "updatedAt": "2027-01-02T16:56:24.375Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 0,
+    "price": 28.6,
+    "updatedAt": "2026-12-30T19:15:08.506Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 1,
+    "price": 28.69,
+    "updatedAt": "2027-01-02T16:25:55.605Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 2,
+    "price": 28.62,
+    "updatedAt": "2027-01-02T16:26:16.932Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 3,
+    "price": 28.69,
+    "updatedAt": "2027-01-02T16:26:31.989Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 4,
+    "price": 28.84,
+    "updatedAt": "2027-01-02T16:26:47.812Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 5,
+    "price": 28.73,
+    "updatedAt": "2027-01-02T16:28:31.546Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 6,
+    "price": 28.65,
+    "updatedAt": "2027-01-02T16:29:00.275Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 7,
+    "price": 28.5,
+    "updatedAt": "2027-01-02T16:29:30.477Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 8,
+    "price": 28.55,
+    "updatedAt": "2027-01-02T16:30:04.277Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 9,
+    "price": 28.43,
+    "updatedAt": "2027-01-02T16:30:34.735Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 10,
+    "price": 28.41,
+    "updatedAt": "2027-01-02T16:31:07.021Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 11,
+    "price": 28.53,
+    "updatedAt": "2027-01-02T16:31:51.849Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 12,
+    "price": 28.56,
+    "updatedAt": "2027-01-02T16:32:47.820Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 13,
+    "price": 28.67,
+    "updatedAt": "2027-01-02T16:33:50.167Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 14,
+    "price": 28.64,
+    "updatedAt": "2027-01-02T16:35:19.849Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 15,
+    "price": 28.49,
+    "updatedAt": "2027-01-02T16:36:32.567Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 16,
+    "price": 28.46,
+    "updatedAt": "2027-01-02T16:36:42.625Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 17,
+    "price": 28.53,
+    "updatedAt": "2027-01-02T16:36:54.396Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 18,
+    "price": 28.62,
+    "updatedAt": "2027-01-02T16:37:07.155Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 19,
+    "price": 28.73,
+    "updatedAt": "2027-01-02T16:37:34.231Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 20,
+    "price": 28.57,
+    "updatedAt": "2027-01-02T16:37:48.343Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 21,
+    "price": 28.53,
+    "updatedAt": "2027-01-02T16:38:07.304Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 22,
+    "price": 28.47,
+    "updatedAt": "2027-01-02T16:38:27.309Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 23,
+    "price": 28.31,
+    "updatedAt": "2027-01-02T16:38:46.418Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 24,
+    "price": 28.38,
+    "updatedAt": "2027-01-02T16:39:33.142Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 25,
+    "price": 28.47,
+    "updatedAt": "2027-01-02T16:39:59.988Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 26,
+    "price": 28.51,
+    "updatedAt": "2027-01-02T16:40:46.096Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 27,
+    "price": 28.68,
+    "updatedAt": "2027-01-02T16:41:28.197Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 28,
+    "price": 28.81,
+    "updatedAt": "2027-01-02T16:41:47.161Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 29,
+    "price": 28.81,
+    "updatedAt": "2027-01-02T16:42:05.480Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 30,
+    "price": 28.91,
+    "updatedAt": "2027-01-02T16:42:52.068Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 31,
+    "price": 29.06,
+    "updatedAt": "2027-01-02T16:43:20.168Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 32,
+    "price": 28.96,
+    "updatedAt": "2027-01-02T16:44:09.838Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 33,
+    "price": 29.07,
+    "updatedAt": "2027-01-02T16:44:34.953Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 34,
+    "price": 29.06,
+    "updatedAt": "2027-01-02T16:45:11.125Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 35,
+    "price": 29.15,
+    "updatedAt": "2027-01-02T16:45:35.049Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 36,
+    "price": 29.13,
+    "updatedAt": "2027-01-02T16:48:59.994Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 37,
+    "price": 29.26,
+    "updatedAt": "2027-01-02T16:49:19.255Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 38,
+    "price": 29.2,
+    "updatedAt": "2027-01-02T16:49:37.032Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 39,
+    "price": 29.04,
+    "updatedAt": "2027-01-02T16:52:58.769Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 40,
+    "price": 28.91,
+    "updatedAt": "2027-01-02T16:53:23.121Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 41,
+    "price": 28.82,
+    "updatedAt": "2027-01-02T16:55:15.354Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 42,
+    "price": 28.69,
+    "updatedAt": "2027-01-02T16:55:39.319Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 43,
+    "price": 28.83,
+    "updatedAt": "2027-01-02T16:56:02.101Z"
+  },
+  {
+    "assetId": "SANB11",
+    "sequence": 44,
+    "price": 28.83,
+    "updatedAt": "2027-01-02T16:56:26.111Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 6,
+    "price": 100.62,
+    "updatedAt": "2027-01-02T16:28:46.983Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 7,
+    "price": 100.49,
+    "updatedAt": "2027-01-02T16:29:21.167Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 8,
+    "price": 100.27,
+    "updatedAt": "2027-01-02T16:29:54.657Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 9,
+    "price": 100.69,
+    "updatedAt": "2027-01-02T16:30:28.511Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 10,
+    "price": 101.24,
+    "updatedAt": "2027-01-02T16:30:54.922Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 11,
+    "price": 101.62,
+    "updatedAt": "2027-01-02T16:31:44.072Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 12,
+    "price": 101.08,
+    "updatedAt": "2027-01-02T16:32:32.541Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 13,
+    "price": 101.15,
+    "updatedAt": "2027-01-02T16:33:33.002Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 14,
+    "price": 100.93,
+    "updatedAt": "2027-01-02T16:34:34.040Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 15,
+    "price": 100.99,
+    "updatedAt": "2027-01-02T16:36:01.600Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 16,
+    "price": 100.98,
+    "updatedAt": "2027-01-02T16:36:30.670Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 17,
+    "price": 101.21,
+    "updatedAt": "2027-01-02T16:36:36.423Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 18,
+    "price": 100.77,
+    "updatedAt": "2027-01-02T16:36:47.742Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 19,
+    "price": 100.24,
+    "updatedAt": "2027-01-02T16:36:59.971Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 20,
+    "price": 100.3,
+    "updatedAt": "2027-01-02T16:37:24.820Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 21,
+    "price": 100.74,
+    "updatedAt": "2027-01-02T16:37:41.868Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 22,
+    "price": 100.39,
+    "updatedAt": "2027-01-02T16:37:55.690Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 23,
+    "price": 100.05,
+    "updatedAt": "2027-01-02T16:38:16.131Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 24,
+    "price": 100.47,
+    "updatedAt": "2027-01-02T16:38:37.050Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 25,
+    "price": 100.18,
+    "updatedAt": "2027-01-02T16:39:11.700Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 26,
+    "price": 100.62,
+    "updatedAt": "2027-01-02T16:39:45.982Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 27,
+    "price": 101.21,
+    "updatedAt": "2027-01-02T16:40:27.795Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 28,
+    "price": 100.98,
+    "updatedAt": "2027-01-02T16:41:15.806Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 29,
+    "price": 100.51,
+    "updatedAt": "2027-01-02T16:41:36.649Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 30,
+    "price": 100.99,
+    "updatedAt": "2027-01-02T16:41:55.631Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 31,
+    "price": 100.65,
+    "updatedAt": "2027-01-02T16:42:36.056Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 32,
+    "price": 100.12,
+    "updatedAt": "2027-01-02T16:43:05.873Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 33,
+    "price": 99.62,
+    "updatedAt": "2027-01-02T16:43:35.845Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 34,
+    "price": 99.27,
+    "updatedAt": "2027-01-02T16:44:25.605Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 35,
+    "price": 99.36,
+    "updatedAt": "2027-01-02T16:44:46.989Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 36,
+    "price": 99.03,
+    "updatedAt": "2027-01-02T16:45:25.637Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 37,
+    "price": 99.63,
+    "updatedAt": "2027-01-02T16:47:45.097Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 38,
+    "price": 99.72,
+    "updatedAt": "2027-01-02T16:48:01.825Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 39,
+    "price": 99.58,
+    "updatedAt": "2027-01-02T16:48:21.597Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 40,
+    "price": 99.35,
+    "updatedAt": "2027-01-02T16:48:40.614Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 41,
+    "price": 99.18,
+    "updatedAt": "2027-01-02T16:49:04.430Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 42,
+    "price": 99.27,
+    "updatedAt": "2027-01-02T16:49:23.022Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 43,
+    "price": 99.53,
+    "updatedAt": "2027-01-02T16:49:40.344Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 44,
+    "price": 99.6,
+    "updatedAt": "2027-01-02T16:52:09.615Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 45,
+    "price": 100.2,
+    "updatedAt": "2027-01-02T16:52:20.179Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 46,
+    "price": 100.45,
+    "updatedAt": "2027-01-02T16:52:35.004Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 47,
+    "price": 100.33,
+    "updatedAt": "2027-01-02T16:52:50.393Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 48,
+    "price": 100.46,
+    "updatedAt": "2027-01-02T16:53:11.073Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 49,
+    "price": 100.66,
+    "updatedAt": "2027-01-02T16:54:31.642Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 50,
+    "price": 100.67,
+    "updatedAt": "2027-01-02T16:54:42.968Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 51,
+    "price": 101.2,
+    "updatedAt": "2027-01-02T16:54:59.038Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 52,
+    "price": 101.78,
+    "updatedAt": "2027-01-02T16:55:19.580Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 53,
+    "price": 102.06,
+    "updatedAt": "2027-01-02T16:55:40.749Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 54,
+    "price": 102.12,
+    "updatedAt": "2027-01-02T16:56:03.627Z"
+  },
+  {
+    "assetId": "MSFT34",
+    "sequence": 55,
+    "price": 101.63,
+    "updatedAt": "2027-01-02T16:56:28.567Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 0,
+    "price": 13.53,
+    "updatedAt": "2026-12-30T19:14:42.348Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 1,
+    "price": 13.66,
+    "updatedAt": "2027-01-02T16:25:55.596Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 2,
+    "price": 13.64,
+    "updatedAt": "2027-01-02T16:26:15.817Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 3,
+    "price": 13.76,
+    "updatedAt": "2027-01-02T16:26:31.220Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 4,
+    "price": 13.79,
+    "updatedAt": "2027-01-02T16:26:47.023Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 5,
+    "price": 13.84,
+    "updatedAt": "2027-01-02T16:28:19.919Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 6,
+    "price": 13.94,
+    "updatedAt": "2027-01-02T16:28:49.841Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 7,
+    "price": 13.97,
+    "updatedAt": "2027-01-02T16:29:21.961Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 8,
+    "price": 14,
+    "updatedAt": "2027-01-02T16:29:57.460Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 9,
+    "price": 14.02,
+    "updatedAt": "2027-01-02T16:30:29.449Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 10,
+    "price": 13.97,
+    "updatedAt": "2027-01-02T16:30:55.795Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 11,
+    "price": 13.9,
+    "updatedAt": "2027-01-02T16:31:48.742Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 12,
+    "price": 13.8,
+    "updatedAt": "2027-01-02T16:32:34.889Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 13,
+    "price": 13.71,
+    "updatedAt": "2027-01-02T16:33:35.887Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 14,
+    "price": 13.6,
+    "updatedAt": "2027-01-02T16:34:45.743Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 15,
+    "price": 13.55,
+    "updatedAt": "2027-01-02T16:36:31.353Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 16,
+    "price": 13.63,
+    "updatedAt": "2027-01-02T16:36:40.395Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 17,
+    "price": 13.55,
+    "updatedAt": "2027-01-02T16:36:52.439Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 18,
+    "price": 13.64,
+    "updatedAt": "2027-01-02T16:37:04.771Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 19,
+    "price": 13.76,
+    "updatedAt": "2027-01-02T16:37:31.574Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 20,
+    "price": 13.8,
+    "updatedAt": "2027-01-02T16:37:46.501Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 21,
+    "price": 13.75,
+    "updatedAt": "2027-01-02T16:38:05.300Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 22,
+    "price": 13.63,
+    "updatedAt": "2027-01-02T16:38:22.741Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 23,
+    "price": 13.59,
+    "updatedAt": "2027-01-02T16:38:43.379Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 24,
+    "price": 13.7,
+    "updatedAt": "2027-01-02T16:39:26.750Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 25,
+    "price": 13.64,
+    "updatedAt": "2027-01-02T16:39:53.263Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 26,
+    "price": 13.63,
+    "updatedAt": "2027-01-02T16:40:37.941Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 27,
+    "price": 13.51,
+    "updatedAt": "2027-01-02T16:41:25.290Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 28,
+    "price": 13.63,
+    "updatedAt": "2027-01-02T16:41:42.392Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 29,
+    "price": 13.57,
+    "updatedAt": "2027-01-02T16:42:02.555Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 30,
+    "price": 13.45,
+    "updatedAt": "2027-01-02T16:42:48.361Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 31,
+    "price": 13.34,
+    "updatedAt": "2027-01-02T16:43:15.910Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 32,
+    "price": 13.35,
+    "updatedAt": "2027-01-02T16:44:07.068Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 33,
+    "price": 13.3,
+    "updatedAt": "2027-01-02T16:44:31.990Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 34,
+    "price": 13.39,
+    "updatedAt": "2027-01-02T16:44:54.257Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 35,
+    "price": 13.34,
+    "updatedAt": "2027-01-02T16:45:31.671Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 36,
+    "price": 13.25,
+    "updatedAt": "2027-01-02T16:48:40.595Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 37,
+    "price": 13.15,
+    "updatedAt": "2027-01-02T16:49:02.929Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 38,
+    "price": 13.06,
+    "updatedAt": "2027-01-02T16:49:21.807Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 39,
+    "price": 13.16,
+    "updatedAt": "2027-01-02T16:49:39.167Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 40,
+    "price": 13.15,
+    "updatedAt": "2027-01-02T16:52:44.016Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 41,
+    "price": 13.27,
+    "updatedAt": "2027-01-02T16:52:59.975Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 42,
+    "price": 13.39,
+    "updatedAt": "2027-01-02T16:55:00.359Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 43,
+    "price": 13.45,
+    "updatedAt": "2027-01-02T16:55:21.200Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 44,
+    "price": 13.48,
+    "updatedAt": "2027-01-02T16:55:41.814Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 45,
+    "price": 13.56,
+    "updatedAt": "2027-01-02T16:56:04.914Z"
+  },
+  {
+    "assetId": "ROXO34",
+    "sequence": 46,
+    "price": 13.46,
+    "updatedAt": "2027-01-02T16:56:29.744Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 111,
+    "price": 13.41,
+    "updatedAt": "2027-01-02T16:27:00.406Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 112,
+    "price": 13.31,
+    "updatedAt": "2027-01-02T16:28:47.851Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 113,
+    "price": 13.38,
+    "updatedAt": "2027-01-02T16:29:20.130Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 114,
+    "price": 13.29,
+    "updatedAt": "2027-01-02T16:29:53.534Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 115,
+    "price": 13.26,
+    "updatedAt": "2027-01-02T16:30:22.369Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 116,
+    "price": 13.19,
+    "updatedAt": "2027-01-02T16:30:52.952Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 117,
+    "price": 13.24,
+    "updatedAt": "2027-01-02T16:31:39.968Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 118,
+    "price": 13.22,
+    "updatedAt": "2027-01-02T16:32:26.083Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 119,
+    "price": 13.19,
+    "updatedAt": "2027-01-02T16:33:21.461Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 120,
+    "price": 13.17,
+    "updatedAt": "2027-01-02T16:34:31.893Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 121,
+    "price": 13.25,
+    "updatedAt": "2027-01-02T16:35:55.260Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 122,
+    "price": 13.31,
+    "updatedAt": "2027-01-02T16:36:30.830Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 123,
+    "price": 13.23,
+    "updatedAt": "2027-01-02T16:36:37.644Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 124,
+    "price": 13.3,
+    "updatedAt": "2027-01-02T16:36:49.316Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 125,
+    "price": 13.4,
+    "updatedAt": "2027-01-02T16:37:01.474Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 126,
+    "price": 13.35,
+    "updatedAt": "2027-01-02T16:37:28.690Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 127,
+    "price": 13.33,
+    "updatedAt": "2027-01-02T16:37:43.321Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 128,
+    "price": 13.25,
+    "updatedAt": "2027-01-02T16:37:58.470Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 129,
+    "price": 13.14,
+    "updatedAt": "2027-01-02T16:38:17.723Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 130,
+    "price": 13.25,
+    "updatedAt": "2027-01-02T16:38:39.484Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 131,
+    "price": 13.34,
+    "updatedAt": "2027-01-02T16:39:18.248Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 132,
+    "price": 13.28,
+    "updatedAt": "2027-01-02T16:39:47.509Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 133,
+    "price": 13.3,
+    "updatedAt": "2027-01-02T16:40:30.036Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 134,
+    "price": 13.21,
+    "updatedAt": "2027-01-02T16:41:17.664Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 135,
+    "price": 13.09,
+    "updatedAt": "2027-01-02T16:41:38.494Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 136,
+    "price": 13.09,
+    "updatedAt": "2027-01-02T16:41:57.848Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 137,
+    "price": 13.02,
+    "updatedAt": "2027-01-02T16:42:37.971Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 138,
+    "price": 12.93,
+    "updatedAt": "2027-01-02T16:43:08.452Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 139,
+    "price": 12.95,
+    "updatedAt": "2027-01-02T16:43:47.953Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 140,
+    "price": 12.88,
+    "updatedAt": "2027-01-02T16:44:28.080Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 141,
+    "price": 12.88,
+    "updatedAt": "2027-01-02T16:44:48.639Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 142,
+    "price": 12.93,
+    "updatedAt": "2027-01-02T16:45:27.506Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 143,
+    "price": 12.91,
+    "updatedAt": "2027-01-02T16:47:58.001Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 144,
+    "price": 12.8,
+    "updatedAt": "2027-01-02T16:48:15.671Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 145,
+    "price": 12.85,
+    "updatedAt": "2027-01-02T16:48:35.160Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 146,
+    "price": 12.82,
+    "updatedAt": "2027-01-02T16:48:57.828Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 147,
+    "price": 12.82,
+    "updatedAt": "2027-01-02T16:49:16.893Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 148,
+    "price": 12.89,
+    "updatedAt": "2027-01-02T16:49:34.436Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 149,
     "price": 12.87,
-    "updatedAt": "2026-12-26T01:59:08.444Z"
+    "updatedAt": "2027-01-02T16:52:11.500Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 150,
+    "price": 12.89,
+    "updatedAt": "2027-01-02T16:52:22.639Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 151,
+    "price": 12.79,
+    "updatedAt": "2027-01-02T16:52:37.742Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 152,
+    "price": 12.86,
+    "updatedAt": "2027-01-02T16:52:53.897Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 153,
+    "price": 12.91,
+    "updatedAt": "2027-01-02T16:53:14.673Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 154,
+    "price": 12.85,
+    "updatedAt": "2027-01-02T16:54:31.864Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 155,
+    "price": 12.74,
+    "updatedAt": "2027-01-02T16:54:44.425Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 156,
+    "price": 12.69,
+    "updatedAt": "2027-01-02T16:55:00.406Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 157,
+    "price": 12.79,
+    "updatedAt": "2027-01-02T16:55:22.434Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 158,
+    "price": 12.9,
+    "updatedAt": "2027-01-02T16:55:43.161Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 159,
+    "price": 12.89,
+    "updatedAt": "2027-01-02T16:56:06.576Z"
+  },
+  {
+    "assetId": "NU",
+    "sequence": 160,
+    "price": 12.88,
+    "updatedAt": "2027-01-02T16:56:32.557Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 13,
+    "price": 222.58,
+    "updatedAt": "2027-01-02T16:33:04.493Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 14,
+    "price": 223.95,
+    "updatedAt": "2027-01-02T16:33:59.060Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 15,
+    "price": 224.68,
+    "updatedAt": "2027-01-02T16:35:25.709Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 16,
+    "price": 225.56,
+    "updatedAt": "2027-01-02T16:36:29.203Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 17,
+    "price": 226.74,
+    "updatedAt": "2027-01-02T16:36:31.353Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 18,
+    "price": 227.95,
+    "updatedAt": "2027-01-02T16:36:39.680Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 19,
+    "price": 227.1,
+    "updatedAt": "2027-01-02T16:36:51.578Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 20,
+    "price": 226.21,
+    "updatedAt": "2027-01-02T16:37:03.994Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 21,
+    "price": 227.42,
+    "updatedAt": "2027-01-02T16:37:30.969Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 22,
+    "price": 226.77,
+    "updatedAt": "2027-01-02T16:37:45.792Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 23,
+    "price": 227.14,
+    "updatedAt": "2027-01-02T16:38:04.740Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 24,
+    "price": 226.54,
+    "updatedAt": "2027-01-02T16:38:21.847Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 25,
+    "price": 225.47,
+    "updatedAt": "2027-01-02T16:38:42.623Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 26,
+    "price": 225.33,
+    "updatedAt": "2027-01-02T16:39:25.230Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 27,
+    "price": 224.23,
+    "updatedAt": "2027-01-02T16:39:52.277Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 28,
+    "price": 223.48,
+    "updatedAt": "2027-01-02T16:40:36.267Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 29,
+    "price": 222.34,
+    "updatedAt": "2027-01-02T16:41:24.495Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 30,
+    "price": 221.79,
+    "updatedAt": "2027-01-02T16:41:41.426Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 31,
+    "price": 223.22,
+    "updatedAt": "2027-01-02T16:42:01.742Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 32,
+    "price": 221.88,
+    "updatedAt": "2027-01-02T16:42:47.304Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 33,
+    "price": 222.86,
+    "updatedAt": "2027-01-02T16:43:13.922Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 34,
+    "price": 223.09,
+    "updatedAt": "2027-01-02T16:44:06.530Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 35,
+    "price": 223.37,
+    "updatedAt": "2027-01-02T16:44:31.324Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 36,
+    "price": 222.51,
+    "updatedAt": "2027-01-02T16:44:52.360Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 37,
+    "price": 222.92,
+    "updatedAt": "2027-01-02T16:45:30.977Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 38,
+    "price": 223.86,
+    "updatedAt": "2027-01-02T16:47:03.135Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 39,
+    "price": 223.01,
+    "updatedAt": "2027-01-02T16:47:07.233Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 40,
+    "price": 223.61,
+    "updatedAt": "2027-01-02T16:47:19.714Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 41,
+    "price": 224.72,
+    "updatedAt": "2027-01-02T16:47:33.381Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 42,
+    "price": 225.53,
+    "updatedAt": "2027-01-02T16:47:43.461Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 43,
+    "price": 225.18,
+    "updatedAt": "2027-01-02T16:47:59.219Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 44,
+    "price": 224.08,
+    "updatedAt": "2027-01-02T16:48:19.501Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 45,
+    "price": 224.25,
+    "updatedAt": "2027-01-02T16:48:38.551Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 46,
+    "price": 223.54,
+    "updatedAt": "2027-01-02T16:49:00.853Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 47,
+    "price": 223.99,
+    "updatedAt": "2027-01-02T16:49:20.971Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 48,
+    "price": 224.66,
+    "updatedAt": "2027-01-02T16:49:38.216Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 49,
+    "price": 224.56,
+    "updatedAt": "2027-01-02T16:52:07.226Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 50,
+    "price": 224.87,
+    "updatedAt": "2027-01-02T16:52:09.615Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 51,
+    "price": 223.62,
+    "updatedAt": "2027-01-02T16:52:18.999Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 52,
+    "price": 224.23,
+    "updatedAt": "2027-01-02T16:52:33.508Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 53,
+    "price": 225.59,
+    "updatedAt": "2027-01-02T16:52:49.392Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 54,
+    "price": 226.77,
+    "updatedAt": "2027-01-02T16:53:07.861Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 55,
+    "price": 227.66,
+    "updatedAt": "2027-01-02T16:54:29.852Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 56,
+    "price": 228.96,
+    "updatedAt": "2027-01-02T16:54:32.125Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 57,
+    "price": 229.01,
+    "updatedAt": "2027-01-02T16:54:45.633Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 58,
+    "price": 227.89,
+    "updatedAt": "2027-01-02T16:55:01.844Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 59,
+    "price": 228,
+    "updatedAt": "2027-01-02T16:55:23.643Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 60,
+    "price": 227.36,
+    "updatedAt": "2027-01-02T16:55:44.633Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 61,
+    "price": 227.64,
+    "updatedAt": "2027-01-02T16:56:08.038Z"
+  },
+  {
+    "assetId": "AAPL",
+    "sequence": 62,
+    "price": 226.62,
+    "updatedAt": "2027-01-02T16:56:34.177Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 60,
+    "price": 2.03,
+    "updatedAt": "2026-12-26T02:04:26.676Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 61,
+    "price": 2.02,
+    "updatedAt": "2027-01-02T16:25:55.467Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 62,
+    "price": 2.03,
+    "updatedAt": "2027-01-02T16:26:14.373Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 63,
+    "price": 2.04,
+    "updatedAt": "2027-01-02T16:26:30.350Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 64,
+    "price": 2.05,
+    "updatedAt": "2027-01-02T16:26:46.195Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 65,
+    "price": 2.07,
+    "updatedAt": "2027-01-02T16:28:20.654Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 66,
+    "price": 2.06,
+    "updatedAt": "2027-01-02T16:28:52.849Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 67,
+    "price": 2.03,
+    "updatedAt": "2027-01-02T16:29:25.511Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 68,
+    "price": 2,
+    "updatedAt": "2027-01-02T16:29:59.266Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 69,
+    "price": 2.02,
+    "updatedAt": "2027-01-02T16:30:27.014Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 70,
+    "price": 1.99,
+    "updatedAt": "2027-01-02T16:30:53.937Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 71,
+    "price": 1.98,
+    "updatedAt": "2027-01-02T16:31:42.638Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 72,
+    "price": 1.97,
+    "updatedAt": "2027-01-02T16:32:33.741Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 73,
+    "price": 1.96,
+    "updatedAt": "2027-01-02T16:33:34.475Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 74,
+    "price": 1.95,
+    "updatedAt": "2027-01-02T16:34:43.591Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 75,
+    "price": 1.95,
+    "updatedAt": "2027-01-02T16:36:31.159Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 76,
+    "price": 1.94,
+    "updatedAt": "2027-01-02T16:36:39.167Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 77,
+    "price": 1.93,
+    "updatedAt": "2027-01-02T16:36:50.875Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 78,
+    "price": 1.93,
+    "updatedAt": "2027-01-02T16:37:03.292Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 79,
+    "price": 1.92,
+    "updatedAt": "2027-01-02T16:37:30.032Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 80,
+    "price": 1.95,
+    "updatedAt": "2027-01-02T16:37:45.016Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 81,
+    "price": 1.96,
+    "updatedAt": "2027-01-02T16:38:03.993Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 82,
+    "price": 1.94,
+    "updatedAt": "2027-01-02T16:38:20.631Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 83,
+    "price": 1.91,
+    "updatedAt": "2027-01-02T16:38:41.886Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 84,
+    "price": 1.9,
+    "updatedAt": "2027-01-02T16:39:20.431Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 85,
+    "price": 1.93,
+    "updatedAt": "2027-01-02T16:39:50.054Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 86,
+    "price": 1.93,
+    "updatedAt": "2027-01-02T16:40:34.324Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 87,
+    "price": 1.91,
+    "updatedAt": "2027-01-02T16:41:23.627Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 88,
+    "price": 1.94,
+    "updatedAt": "2027-01-02T16:41:40.621Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 89,
+    "price": 1.95,
+    "updatedAt": "2027-01-02T16:42:00.725Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 90,
+    "price": 1.93,
+    "updatedAt": "2027-01-02T16:42:46.438Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 91,
+    "price": 1.94,
+    "updatedAt": "2027-01-02T16:43:12.909Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 92,
+    "price": 1.95,
+    "updatedAt": "2027-01-02T16:44:04.825Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 93,
+    "price": 1.92,
+    "updatedAt": "2027-01-02T16:44:30.622Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 94,
+    "price": 1.9,
+    "updatedAt": "2027-01-02T16:44:50.525Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 95,
+    "price": 1.89,
+    "updatedAt": "2027-01-02T16:45:29.998Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 96,
+    "price": 1.86,
+    "updatedAt": "2027-01-02T16:48:23.975Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 97,
+    "price": 1.86,
+    "updatedAt": "2027-01-02T16:48:42.657Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 98,
+    "price": 1.83,
+    "updatedAt": "2027-01-02T16:49:06.461Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 99,
+    "price": 1.82,
+    "updatedAt": "2027-01-02T16:49:25.898Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 100,
+    "price": 1.8,
+    "updatedAt": "2027-01-02T16:49:41.995Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 101,
+    "price": 1.81,
+    "updatedAt": "2027-01-02T16:52:31.241Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 102,
+    "price": 1.8,
+    "updatedAt": "2027-01-02T16:52:45.300Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 103,
+    "price": 1.81,
+    "updatedAt": "2027-01-02T16:53:02.125Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 104,
+    "price": 1.8,
+    "updatedAt": "2027-01-02T16:54:46.653Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 105,
+    "price": 1.83,
+    "updatedAt": "2027-01-02T16:55:03.090Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 106,
+    "price": 1.83,
+    "updatedAt": "2027-01-02T16:55:24.844Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 107,
+    "price": 1.81,
+    "updatedAt": "2027-01-02T16:55:46.070Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 108,
+    "price": 1.79,
+    "updatedAt": "2027-01-02T16:56:09.822Z"
+  },
+  {
+    "assetId": "PETRA45",
+    "sequence": 109,
+    "price": 1.76,
+    "updatedAt": "2027-01-02T16:56:38.863Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 13,
+    "price": 67.91,
+    "updatedAt": "2027-01-02T16:33:19.563Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 14,
+    "price": 67.5,
+    "updatedAt": "2027-01-02T16:34:20.770Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 15,
+    "price": 67.34,
+    "updatedAt": "2027-01-02T16:35:47.782Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 16,
+    "price": 66.91,
+    "updatedAt": "2027-01-02T16:36:29.403Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 17,
+    "price": 66.95,
+    "updatedAt": "2027-01-02T16:36:31.519Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 18,
+    "price": 67.04,
+    "updatedAt": "2027-01-02T16:36:41.060Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 19,
+    "price": 66.81,
+    "updatedAt": "2027-01-02T16:36:53.143Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 20,
+    "price": 66.52,
+    "updatedAt": "2027-01-02T16:37:05.486Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 21,
+    "price": 66.2,
+    "updatedAt": "2027-01-02T16:37:32.382Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 22,
+    "price": 66.41,
+    "updatedAt": "2027-01-02T16:37:47.217Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 23,
+    "price": 66.58,
+    "updatedAt": "2027-01-02T16:38:05.869Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 24,
+    "price": 66.4,
+    "updatedAt": "2027-01-02T16:38:24.572Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 25,
+    "price": 66.57,
+    "updatedAt": "2027-01-02T16:38:44.128Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 26,
+    "price": 66.44,
+    "updatedAt": "2027-01-02T16:39:30.763Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 27,
+    "price": 66.59,
+    "updatedAt": "2027-01-02T16:39:53.847Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 28,
+    "price": 66.19,
+    "updatedAt": "2027-01-02T16:40:43.613Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 29,
+    "price": 66.2,
+    "updatedAt": "2027-01-02T16:41:26.120Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 30,
+    "price": 65.91,
+    "updatedAt": "2027-01-02T16:41:43.402Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 31,
+    "price": 65.81,
+    "updatedAt": "2027-01-02T16:42:03.401Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 32,
+    "price": 65.46,
+    "updatedAt": "2027-01-02T16:42:50.186Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 33,
+    "price": 65.75,
+    "updatedAt": "2027-01-02T16:43:17.265Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 34,
+    "price": 65.6,
+    "updatedAt": "2027-01-02T16:44:07.923Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 35,
+    "price": 66.03,
+    "updatedAt": "2027-01-02T16:44:32.874Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 36,
+    "price": 65.91,
+    "updatedAt": "2027-01-02T16:44:56.495Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 37,
+    "price": 65.83,
+    "updatedAt": "2027-01-02T16:45:32.838Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 38,
+    "price": 65.69,
+    "updatedAt": "2027-01-02T16:47:03.825Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 39,
+    "price": 65.95,
+    "updatedAt": "2027-01-02T16:47:12.488Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 40,
+    "price": 66.09,
+    "updatedAt": "2027-01-02T16:47:22.345Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 41,
+    "price": 66.31,
+    "updatedAt": "2027-01-02T16:47:36.319Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 42,
+    "price": 66.35,
+    "updatedAt": "2027-01-02T16:47:48.714Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 43,
+    "price": 66.14,
+    "updatedAt": "2027-01-02T16:48:06.797Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 44,
+    "price": 66,
+    "updatedAt": "2027-01-02T16:48:26.164Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 45,
+    "price": 66.07,
+    "updatedAt": "2027-01-02T16:48:46.816Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 46,
+    "price": 66.49,
+    "updatedAt": "2027-01-02T16:49:09.065Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 47,
+    "price": 66.53,
+    "updatedAt": "2027-01-02T16:49:27.558Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 48,
+    "price": 66.28,
+    "updatedAt": "2027-01-02T16:49:44.159Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 49,
+    "price": 66.03,
+    "updatedAt": "2027-01-02T16:52:07.685Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 50,
+    "price": 65.82,
+    "updatedAt": "2027-01-02T16:52:10.145Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 51,
+    "price": 65.49,
+    "updatedAt": "2027-01-02T16:52:21.436Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 52,
+    "price": 65.9,
+    "updatedAt": "2027-01-02T16:52:36.334Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 53,
+    "price": 65.54,
+    "updatedAt": "2027-01-02T16:52:52.610Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 54,
+    "price": 65.21,
+    "updatedAt": "2027-01-02T16:53:12.059Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 55,
+    "price": 65.52,
+    "updatedAt": "2027-01-02T16:54:30.087Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 56,
+    "price": 65.74,
+    "updatedAt": "2027-01-02T16:54:33.116Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 57,
+    "price": 65.6,
+    "updatedAt": "2027-01-02T16:54:46.935Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 58,
+    "price": 65.55,
+    "updatedAt": "2027-01-02T16:55:04.428Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 59,
+    "price": 65.63,
+    "updatedAt": "2027-01-02T16:55:26.170Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 60,
+    "price": 66.03,
+    "updatedAt": "2027-01-02T16:55:47.347Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 61,
+    "price": 66.25,
+    "updatedAt": "2027-01-02T16:56:11.386Z"
+  },
+  {
+    "assetId": "AAPL34",
+    "sequence": 62,
+    "price": 66.47,
+    "updatedAt": "2027-01-02T16:56:40.550Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 65,
+    "price": 37.38,
+    "updatedAt": "2027-01-02T16:26:29.396Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 66,
+    "price": 37.24,
+    "updatedAt": "2027-01-02T16:26:45.334Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 67,
+    "price": 37.11,
+    "updatedAt": "2027-01-02T16:28:12.408Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 68,
+    "price": 36.98,
+    "updatedAt": "2027-01-02T16:28:48.924Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 69,
+    "price": 36.8,
+    "updatedAt": "2027-01-02T16:29:23.013Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 70,
+    "price": 36.91,
+    "updatedAt": "2027-01-02T16:29:58.314Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 71,
+    "price": 36.88,
+    "updatedAt": "2027-01-02T16:30:30.294Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 72,
+    "price": 36.65,
+    "updatedAt": "2027-01-02T16:31:04.344Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 73,
+    "price": 36.52,
+    "updatedAt": "2027-01-02T16:31:50.152Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 74,
+    "price": 36.51,
+    "updatedAt": "2027-01-02T16:32:35.913Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 75,
+    "price": 36.53,
+    "updatedAt": "2027-01-02T16:33:40.978Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 76,
+    "price": 36.69,
+    "updatedAt": "2027-01-02T16:35:02.527Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 77,
+    "price": 36.78,
+    "updatedAt": "2027-01-02T16:36:30.992Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 78,
+    "price": 36.92,
+    "updatedAt": "2027-01-02T16:36:38.485Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 79,
+    "price": 36.75,
+    "updatedAt": "2027-01-02T16:36:50.189Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 80,
+    "price": 37.04,
+    "updatedAt": "2027-01-02T16:37:02.378Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 81,
+    "price": 36.85,
+    "updatedAt": "2027-01-02T16:37:29.233Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 82,
+    "price": 36.72,
+    "updatedAt": "2027-01-02T16:37:44.073Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 83,
+    "price": 36.77,
+    "updatedAt": "2027-01-02T16:37:59.182Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 84,
+    "price": 36.56,
+    "updatedAt": "2027-01-02T16:38:18.347Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 85,
+    "price": 36.73,
+    "updatedAt": "2027-01-02T16:38:40.751Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 86,
+    "price": 37.02,
+    "updatedAt": "2027-01-02T16:39:19.162Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 87,
+    "price": 36.8,
+    "updatedAt": "2027-01-02T16:39:48.641Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 88,
+    "price": 36.71,
+    "updatedAt": "2027-01-02T16:40:33.013Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 89,
+    "price": 36.65,
+    "updatedAt": "2027-01-02T16:41:18.256Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 90,
+    "price": 36.64,
+    "updatedAt": "2027-01-02T16:41:39.574Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 91,
+    "price": 36.74,
+    "updatedAt": "2027-01-02T16:41:59.876Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 92,
+    "price": 36.47,
+    "updatedAt": "2027-01-02T16:42:44.376Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 93,
+    "price": 36.32,
+    "updatedAt": "2027-01-02T16:43:10.920Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 94,
+    "price": 36.47,
+    "updatedAt": "2027-01-02T16:44:00.802Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 95,
+    "price": 36.3,
+    "updatedAt": "2027-01-02T16:44:29.337Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 96,
+    "price": 36.34,
+    "updatedAt": "2027-01-02T16:44:49.657Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 97,
+    "price": 36.24,
+    "updatedAt": "2027-01-02T16:45:28.602Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 98,
+    "price": 36.41,
+    "updatedAt": "2027-01-02T16:48:09.469Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 99,
+    "price": 36.58,
+    "updatedAt": "2027-01-02T16:48:30.529Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 100,
+    "price": 36.86,
+    "updatedAt": "2027-01-02T16:48:51.429Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 101,
+    "price": 37.14,
+    "updatedAt": "2027-01-02T16:49:11.972Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 102,
+    "price": 37.06,
+    "updatedAt": "2027-01-02T16:49:30.802Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 103,
+    "price": 37.08,
+    "updatedAt": "2027-01-02T16:49:46.566Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 104,
+    "price": 37.38,
+    "updatedAt": "2027-01-02T16:52:18.717Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 105,
+    "price": 37.58,
+    "updatedAt": "2027-01-02T16:52:32.541Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 106,
+    "price": 37.67,
+    "updatedAt": "2027-01-02T16:52:48.402Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 107,
+    "price": 37.71,
+    "updatedAt": "2027-01-02T16:53:04.572Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 108,
+    "price": 37.8,
+    "updatedAt": "2027-01-02T16:54:34.140Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 109,
+    "price": 37.75,
+    "updatedAt": "2027-01-02T16:54:48.216Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 110,
+    "price": 37.66,
+    "updatedAt": "2027-01-02T16:55:05.480Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 111,
+    "price": 37.64,
+    "updatedAt": "2027-01-02T16:55:27.511Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 112,
+    "price": 37.78,
+    "updatedAt": "2027-01-02T16:55:48.651Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 113,
+    "price": 37.87,
+    "updatedAt": "2027-01-02T16:56:12.919Z"
+  },
+  {
+    "assetId": "PETR4",
+    "sequence": 114,
+    "price": 37.76,
+    "updatedAt": "2027-01-02T16:56:42.371Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 13,
+    "price": 10.89,
+    "updatedAt": "2027-01-02T16:33:12.513Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 14,
+    "price": 10.93,
+    "updatedAt": "2027-01-02T16:34:14.044Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 15,
+    "price": 10.93,
+    "updatedAt": "2027-01-02T16:35:45.564Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 16,
+    "price": 11,
+    "updatedAt": "2027-01-02T16:36:29.575Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 17,
+    "price": 10.95,
+    "updatedAt": "2027-01-02T16:36:32.243Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 18,
+    "price": 10.97,
+    "updatedAt": "2027-01-02T16:36:41.790Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 19,
+    "price": 10.91,
+    "updatedAt": "2027-01-02T16:36:53.687Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 20,
+    "price": 10.91,
+    "updatedAt": "2027-01-02T16:37:06.420Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 21,
+    "price": 10.99,
+    "updatedAt": "2027-01-02T16:37:33.387Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 22,
+    "price": 11.03,
+    "updatedAt": "2027-01-02T16:37:47.789Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 23,
+    "price": 11.06,
+    "updatedAt": "2027-01-02T16:38:06.599Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 24,
+    "price": 11.02,
+    "updatedAt": "2027-01-02T16:38:25.562Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 25,
+    "price": 11.07,
+    "updatedAt": "2027-01-02T16:38:45.464Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 26,
+    "price": 11.01,
+    "updatedAt": "2027-01-02T16:39:31.652Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 27,
+    "price": 11,
+    "updatedAt": "2027-01-02T16:39:59.029Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 28,
+    "price": 11.05,
+    "updatedAt": "2027-01-02T16:40:44.561Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 29,
+    "price": 11.05,
+    "updatedAt": "2027-01-02T16:41:26.979Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 30,
+    "price": 11.1,
+    "updatedAt": "2027-01-02T16:41:46.292Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 31,
+    "price": 11.11,
+    "updatedAt": "2027-01-02T16:42:04.234Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 32,
+    "price": 11.03,
+    "updatedAt": "2027-01-02T16:42:50.769Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 33,
+    "price": 11.08,
+    "updatedAt": "2027-01-02T16:43:18.851Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 34,
+    "price": 11.13,
+    "updatedAt": "2027-01-02T16:44:08.796Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 35,
+    "price": 11.16,
+    "updatedAt": "2027-01-02T16:44:33.784Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 36,
+    "price": 11.1,
+    "updatedAt": "2027-01-02T16:45:06.195Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 37,
+    "price": 11.03,
+    "updatedAt": "2027-01-02T16:45:33.912Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 38,
+    "price": 11.11,
+    "updatedAt": "2027-01-02T16:47:04.505Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 39,
+    "price": 11.11,
+    "updatedAt": "2027-01-02T16:47:14.917Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 40,
+    "price": 11.16,
+    "updatedAt": "2027-01-02T16:47:24.181Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 41,
+    "price": 11.15,
+    "updatedAt": "2027-01-02T16:47:38.110Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 42,
+    "price": 11.19,
+    "updatedAt": "2027-01-02T16:47:52.399Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 43,
+    "price": 11.23,
+    "updatedAt": "2027-01-02T16:48:08.321Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 44,
+    "price": 11.16,
+    "updatedAt": "2027-01-02T16:48:28.289Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 45,
+    "price": 11.21,
+    "updatedAt": "2027-01-02T16:48:47.851Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 46,
+    "price": 11.21,
+    "updatedAt": "2027-01-02T16:49:10.624Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 47,
+    "price": 11.19,
+    "updatedAt": "2027-01-02T16:49:29.036Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 48,
+    "price": 11.18,
+    "updatedAt": "2027-01-02T16:49:45.129Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 49,
+    "price": 11.18,
+    "updatedAt": "2027-01-02T16:52:07.945Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 50,
+    "price": 11.22,
+    "updatedAt": "2027-01-02T16:52:12.560Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 51,
+    "price": 11.15,
+    "updatedAt": "2027-01-02T16:52:25.542Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 52,
+    "price": 11.23,
+    "updatedAt": "2027-01-02T16:52:38.946Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 53,
+    "price": 11.18,
+    "updatedAt": "2027-01-02T16:52:55.082Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 54,
+    "price": 11.11,
+    "updatedAt": "2027-01-02T16:53:17.696Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 55,
+    "price": 11.16,
+    "updatedAt": "2027-01-02T16:54:30.157Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 56,
+    "price": 11.12,
+    "updatedAt": "2027-01-02T16:54:34.661Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 57,
+    "price": 11.05,
+    "updatedAt": "2027-01-02T16:54:49.639Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 58,
+    "price": 10.99,
+    "updatedAt": "2027-01-02T16:55:07.017Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 59,
+    "price": 11.03,
+    "updatedAt": "2027-01-02T16:55:28.821Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 60,
+    "price": 11.02,
+    "updatedAt": "2027-01-02T16:55:50.775Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 61,
+    "price": 11.11,
+    "updatedAt": "2027-01-02T16:56:14.321Z"
+  },
+  {
+    "assetId": "B3SA3",
+    "sequence": 62,
+    "price": 11.07,
+    "updatedAt": "2027-01-02T16:56:44.456Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 12,
+    "price": 128.73,
+    "updatedAt": "2027-01-02T16:32:20.519Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 13,
+    "price": 128.08,
+    "updatedAt": "2027-01-02T16:33:18.483Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 14,
+    "price": 127.82,
+    "updatedAt": "2027-01-02T16:34:22.235Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 15,
+    "price": 127.53,
+    "updatedAt": "2027-01-02T16:35:53.031Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 16,
+    "price": 127.86,
+    "updatedAt": "2027-01-02T16:36:29.755Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 17,
+    "price": 127.29,
+    "updatedAt": "2027-01-02T16:36:32.592Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 18,
+    "price": 127.47,
+    "updatedAt": "2027-01-02T16:36:43.364Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 19,
+    "price": 127.99,
+    "updatedAt": "2027-01-02T16:36:55.252Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 20,
+    "price": 127.37,
+    "updatedAt": "2027-01-02T16:37:08.049Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 21,
+    "price": 127.24,
+    "updatedAt": "2027-01-02T16:37:35.033Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 22,
+    "price": 127.5,
+    "updatedAt": "2027-01-02T16:37:49.076Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 23,
+    "price": 128.12,
+    "updatedAt": "2027-01-02T16:38:08.032Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 24,
+    "price": 128.37,
+    "updatedAt": "2027-01-02T16:38:28.118Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 25,
+    "price": 127.97,
+    "updatedAt": "2027-01-02T16:38:47.133Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 26,
+    "price": 128.57,
+    "updatedAt": "2027-01-02T16:39:36.606Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 27,
+    "price": 128.05,
+    "updatedAt": "2027-01-02T16:40:03.167Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 28,
+    "price": 128.65,
+    "updatedAt": "2027-01-02T16:40:47.718Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 29,
+    "price": 129.02,
+    "updatedAt": "2027-01-02T16:41:29.265Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 30,
+    "price": 128.36,
+    "updatedAt": "2027-01-02T16:41:47.975Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 31,
+    "price": 127.84,
+    "updatedAt": "2027-01-02T16:42:06.467Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 32,
+    "price": 127.88,
+    "updatedAt": "2027-01-02T16:42:53.074Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 33,
+    "price": 127.74,
+    "updatedAt": "2027-01-02T16:43:21.114Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 34,
+    "price": 127.8,
+    "updatedAt": "2027-01-02T16:44:10.718Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 35,
+    "price": 128.04,
+    "updatedAt": "2027-01-02T16:44:36.087Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 36,
+    "price": 127.86,
+    "updatedAt": "2027-01-02T16:45:12.579Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 37,
+    "price": 127.23,
+    "updatedAt": "2027-01-02T16:45:36.224Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 38,
+    "price": 127.74,
+    "updatedAt": "2027-01-02T16:47:05.241Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 39,
+    "price": 127.62,
+    "updatedAt": "2027-01-02T16:47:18.109Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 40,
+    "price": 127.71,
+    "updatedAt": "2027-01-02T16:47:28.130Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 41,
+    "price": 127.73,
+    "updatedAt": "2027-01-02T16:47:42.565Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 42,
+    "price": 127.61,
+    "updatedAt": "2027-01-02T16:47:58.721Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 43,
+    "price": 126.99,
+    "updatedAt": "2027-01-02T16:48:17.028Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 44,
+    "price": 126.37,
+    "updatedAt": "2027-01-02T16:48:36.231Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 45,
+    "price": 126.37,
+    "updatedAt": "2027-01-02T16:48:59.662Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 46,
+    "price": 125.95,
+    "updatedAt": "2027-01-02T16:49:18.094Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 47,
+    "price": 126.57,
+    "updatedAt": "2027-01-02T16:49:36.108Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 48,
+    "price": 126.41,
+    "updatedAt": "2027-01-02T16:52:08.411Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 49,
+    "price": 126.19,
+    "updatedAt": "2027-01-02T16:52:14.023Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 50,
+    "price": 126.18,
+    "updatedAt": "2027-01-02T16:52:27.047Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 51,
+    "price": 126.18,
+    "updatedAt": "2027-01-02T16:52:40.590Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 52,
+    "price": 125.97,
+    "updatedAt": "2027-01-02T16:52:56.597Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 53,
+    "price": 125.66,
+    "updatedAt": "2027-01-02T16:53:20.945Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 54,
+    "price": 125.74,
+    "updatedAt": "2027-01-02T16:54:30.470Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 55,
+    "price": 125.56,
+    "updatedAt": "2027-01-02T16:54:36.025Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 56,
+    "price": 125.03,
+    "updatedAt": "2027-01-02T16:54:51.527Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 57,
+    "price": 125.09,
+    "updatedAt": "2027-01-02T16:55:08.422Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 58,
+    "price": 124.48,
+    "updatedAt": "2027-01-02T16:55:30.179Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 59,
+    "price": 124.24,
+    "updatedAt": "2027-01-02T16:55:52.189Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 60,
+    "price": 124.56,
+    "updatedAt": "2027-01-02T16:56:15.779Z"
+  },
+  {
+    "assetId": "BOVA11",
+    "sequence": 61,
+    "price": 124.37,
+    "updatedAt": "2027-01-02T16:56:45.577Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 0,
+    "price": 51.95,
+    "updatedAt": "2026-12-30T19:15:10.507Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 1,
+    "price": 51.84,
+    "updatedAt": "2027-01-02T16:25:56.088Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 2,
+    "price": 51.64,
+    "updatedAt": "2027-01-02T16:26:20.096Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 3,
+    "price": 51.41,
+    "updatedAt": "2027-01-02T16:26:35.232Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 4,
+    "price": 51.29,
+    "updatedAt": "2027-01-02T16:26:51.056Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 5,
+    "price": 51.41,
+    "updatedAt": "2027-01-02T16:28:37.467Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 6,
+    "price": 51.25,
+    "updatedAt": "2027-01-02T16:29:06.056Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 7,
+    "price": 51.08,
+    "updatedAt": "2027-01-02T16:29:36.098Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 8,
+    "price": 51.08,
+    "updatedAt": "2027-01-02T16:30:14.355Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 9,
+    "price": 51.36,
+    "updatedAt": "2027-01-02T16:30:43.780Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 10,
+    "price": 51.15,
+    "updatedAt": "2027-01-02T16:31:15.199Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 11,
+    "price": 51.27,
+    "updatedAt": "2027-01-02T16:32:08.447Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 12,
+    "price": 51.39,
+    "updatedAt": "2027-01-02T16:33:06.449Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 13,
+    "price": 51.49,
+    "updatedAt": "2027-01-02T16:34:00.451Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 14,
+    "price": 51.47,
+    "updatedAt": "2027-01-02T16:35:32.834Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 15,
+    "price": 51.59,
+    "updatedAt": "2027-01-02T16:37:10.669Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 16,
+    "price": 51.61,
+    "updatedAt": "2027-01-02T16:37:38.421Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 17,
+    "price": 51.8,
+    "updatedAt": "2027-01-02T16:37:52.409Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 18,
+    "price": 52.07,
+    "updatedAt": "2027-01-02T16:38:12.789Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 19,
+    "price": 51.98,
+    "updatedAt": "2027-01-02T16:38:33.424Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 20,
+    "price": 52.19,
+    "updatedAt": "2027-01-02T16:38:58.566Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 21,
+    "price": 52.03,
+    "updatedAt": "2027-01-02T16:39:40.399Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 22,
+    "price": 52.06,
+    "updatedAt": "2027-01-02T16:40:12.013Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 23,
+    "price": 52.07,
+    "updatedAt": "2027-01-02T16:40:55.781Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 24,
+    "price": 52.28,
+    "updatedAt": "2027-01-02T16:41:32.444Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 25,
+    "price": 52.38,
+    "updatedAt": "2027-01-02T16:41:51.498Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 26,
+    "price": 52.45,
+    "updatedAt": "2027-01-02T16:42:26.506Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 27,
+    "price": 52.62,
+    "updatedAt": "2027-01-02T16:42:59.934Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 28,
+    "price": 52.63,
+    "updatedAt": "2027-01-02T16:43:28.388Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 29,
+    "price": 52.75,
+    "updatedAt": "2027-01-02T16:44:21.238Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 30,
+    "price": 52.64,
+    "updatedAt": "2027-01-02T16:44:40.186Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 31,
+    "price": 52.35,
+    "updatedAt": "2027-01-02T16:45:16.304Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 32,
+    "price": 52.09,
+    "updatedAt": "2027-01-02T16:45:39.742Z"
+  },
+  {
+    "assetId": "WEGE3",
+    "sequence": 33,
+    "price": 52.32,
+    "updatedAt": "2027-01-02T16:56:48.022Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 12,
+    "price": 157.64,
+    "updatedAt": "2027-01-02T16:32:18.428Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 13,
+    "price": 157.2,
+    "updatedAt": "2027-01-02T16:33:17.465Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 14,
+    "price": 157.56,
+    "updatedAt": "2027-01-02T16:34:18.238Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 15,
+    "price": 157.38,
+    "updatedAt": "2027-01-02T16:35:49.029Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 16,
+    "price": 157.06,
+    "updatedAt": "2027-01-02T16:36:30.089Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 17,
+    "price": 156.86,
+    "updatedAt": "2027-01-02T16:36:33.439Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 18,
+    "price": 156.53,
+    "updatedAt": "2027-01-02T16:36:44.046Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 19,
+    "price": 156.21,
+    "updatedAt": "2027-01-02T16:36:56.232Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 20,
+    "price": 156.48,
+    "updatedAt": "2027-01-02T16:37:08.728Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 21,
+    "price": 156.17,
+    "updatedAt": "2027-01-02T16:37:35.780Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 22,
+    "price": 156.26,
+    "updatedAt": "2027-01-02T16:37:50.215Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 23,
+    "price": 156.16,
+    "updatedAt": "2027-01-02T16:38:08.910Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 24,
+    "price": 155.77,
+    "updatedAt": "2027-01-02T16:38:29.310Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 25,
+    "price": 155.67,
+    "updatedAt": "2027-01-02T16:38:50.844Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 26,
+    "price": 155.61,
+    "updatedAt": "2027-01-02T16:39:37.539Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 27,
+    "price": 156.04,
+    "updatedAt": "2027-01-02T16:40:03.942Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 28,
+    "price": 155.63,
+    "updatedAt": "2027-01-02T16:40:48.552Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 29,
+    "price": 155.41,
+    "updatedAt": "2027-01-02T16:41:29.902Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 30,
+    "price": 155.06,
+    "updatedAt": "2027-01-02T16:41:48.933Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 31,
+    "price": 154.72,
+    "updatedAt": "2027-01-02T16:42:08.729Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 32,
+    "price": 154.62,
+    "updatedAt": "2027-01-02T16:42:56.055Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 33,
+    "price": 154.25,
+    "updatedAt": "2027-01-02T16:43:22.513Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 34,
+    "price": 154.24,
+    "updatedAt": "2027-01-02T16:44:11.851Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 35,
+    "price": 154.46,
+    "updatedAt": "2027-01-02T16:44:37.004Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 36,
+    "price": 154.1,
+    "updatedAt": "2027-01-02T16:45:13.489Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 37,
+    "price": 154.47,
+    "updatedAt": "2027-01-02T16:45:37.402Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 38,
+    "price": 154.7,
+    "updatedAt": "2027-01-02T16:47:10.982Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 39,
+    "price": 154.95,
+    "updatedAt": "2027-01-02T16:47:20.979Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 40,
+    "price": 155.03,
+    "updatedAt": "2027-01-02T16:47:34.230Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 41,
+    "price": 155.06,
+    "updatedAt": "2027-01-02T16:47:46.192Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 42,
+    "price": 155.52,
+    "updatedAt": "2027-01-02T16:48:03.712Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 43,
+    "price": 155.28,
+    "updatedAt": "2027-01-02T16:48:23.574Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 44,
+    "price": 154.86,
+    "updatedAt": "2027-01-02T16:48:41.569Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 45,
+    "price": 155.3,
+    "updatedAt": "2027-01-02T16:49:05.134Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 46,
+    "price": 155.19,
+    "updatedAt": "2027-01-02T16:49:24.211Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 47,
+    "price": 155.31,
+    "updatedAt": "2027-01-02T16:49:41.071Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 48,
+    "price": 155.13,
+    "updatedAt": "2027-01-02T16:52:08.411Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 49,
+    "price": 155.44,
+    "updatedAt": "2027-01-02T16:52:14.785Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 50,
+    "price": 155.4,
+    "updatedAt": "2027-01-02T16:52:27.781Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 51,
+    "price": 155.37,
+    "updatedAt": "2027-01-02T16:52:41.851Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 52,
+    "price": 155.13,
+    "updatedAt": "2027-01-02T16:52:57.819Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 53,
+    "price": 155.42,
+    "updatedAt": "2027-01-02T16:53:21.923Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 54,
+    "price": 155.4,
+    "updatedAt": "2027-01-02T16:54:30.694Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 55,
+    "price": 155.03,
+    "updatedAt": "2027-01-02T16:54:37.080Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 56,
+    "price": 155.26,
+    "updatedAt": "2027-01-02T16:54:52.931Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 57,
+    "price": 155.39,
+    "updatedAt": "2027-01-02T16:55:09.728Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 58,
+    "price": 155.14,
+    "updatedAt": "2027-01-02T16:55:32.068Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 59,
+    "price": 155.38,
+    "updatedAt": "2027-01-02T16:55:53.949Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 60,
+    "price": 155.17,
+    "updatedAt": "2027-01-02T16:56:17.889Z"
+  },
+  {
+    "assetId": "HGLG11",
+    "sequence": 61,
+    "price": 155.63,
+    "updatedAt": "2027-01-02T16:56:48.593Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 11,
+    "price": 34.28,
+    "updatedAt": "2027-01-02T16:31:30.982Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 12,
+    "price": 34.31,
+    "updatedAt": "2027-01-02T16:32:19.391Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 13,
+    "price": 34.2,
+    "updatedAt": "2027-01-02T16:33:20.568Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 14,
+    "price": 34.27,
+    "updatedAt": "2027-01-02T16:34:23.992Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 15,
+    "price": 34.27,
+    "updatedAt": "2027-01-02T16:35:54.369Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 16,
+    "price": 34.26,
+    "updatedAt": "2027-01-02T16:36:30.089Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 17,
+    "price": 34.17,
+    "updatedAt": "2027-01-02T16:36:33.979Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 18,
+    "price": 34.23,
+    "updatedAt": "2027-01-02T16:36:45.137Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 19,
+    "price": 34.34,
+    "updatedAt": "2027-01-02T16:36:56.753Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 20,
+    "price": 34.53,
+    "updatedAt": "2027-01-02T16:37:09.631Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 21,
+    "price": 34.39,
+    "updatedAt": "2027-01-02T16:37:36.550Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 22,
+    "price": 34.56,
+    "updatedAt": "2027-01-02T16:37:50.955Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 23,
+    "price": 34.62,
+    "updatedAt": "2027-01-02T16:38:09.841Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 24,
+    "price": 34.45,
+    "updatedAt": "2027-01-02T16:38:30.500Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 25,
+    "price": 34.47,
+    "updatedAt": "2027-01-02T16:38:51.618Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 26,
+    "price": 34.47,
+    "updatedAt": "2027-01-02T16:39:38.533Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 27,
+    "price": 34.62,
+    "updatedAt": "2027-01-02T16:40:05.071Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 28,
+    "price": 34.61,
+    "updatedAt": "2027-01-02T16:40:51.223Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 29,
+    "price": 34.68,
+    "updatedAt": "2027-01-02T16:41:30.665Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 30,
+    "price": 34.74,
+    "updatedAt": "2027-01-02T16:41:50.122Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 31,
+    "price": 34.83,
+    "updatedAt": "2027-01-02T16:42:12.133Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 32,
+    "price": 34.73,
+    "updatedAt": "2027-01-02T16:42:57.131Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 33,
+    "price": 34.71,
+    "updatedAt": "2027-01-02T16:43:24.175Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 34,
+    "price": 34.9,
+    "updatedAt": "2027-01-02T16:44:19.030Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 35,
+    "price": 34.74,
+    "updatedAt": "2027-01-02T16:44:38.417Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 36,
+    "price": 34.86,
+    "updatedAt": "2027-01-02T16:45:14.424Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 37,
+    "price": 34.81,
+    "updatedAt": "2027-01-02T16:45:38.139Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 38,
+    "price": 34.71,
+    "updatedAt": "2027-01-02T16:47:17.471Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 39,
+    "price": 34.7,
+    "updatedAt": "2027-01-02T16:47:25.220Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 40,
+    "price": 34.55,
+    "updatedAt": "2027-01-02T16:47:39.830Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 41,
+    "price": 34.59,
+    "updatedAt": "2027-01-02T16:47:53.830Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 42,
+    "price": 34.68,
+    "updatedAt": "2027-01-02T16:48:12.365Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 43,
+    "price": 34.61,
+    "updatedAt": "2027-01-02T16:48:31.343Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 44,
+    "price": 34.62,
+    "updatedAt": "2027-01-02T16:48:52.150Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 45,
+    "price": 34.74,
+    "updatedAt": "2027-01-02T16:49:13.900Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 46,
+    "price": 34.78,
+    "updatedAt": "2027-01-02T16:49:32.265Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 47,
+    "price": 34.72,
+    "updatedAt": "2027-01-02T16:52:08.847Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 48,
+    "price": 34.67,
+    "updatedAt": "2027-01-02T16:52:16.335Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 49,
+    "price": 34.76,
+    "updatedAt": "2027-01-02T16:52:29.041Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 50,
+    "price": 34.71,
+    "updatedAt": "2027-01-02T16:52:43.108Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 51,
+    "price": 34.56,
+    "updatedAt": "2027-01-02T16:52:58.796Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 52,
+    "price": 34.72,
+    "updatedAt": "2027-01-02T16:53:25.006Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 53,
+    "price": 34.64,
+    "updatedAt": "2027-01-02T16:54:30.956Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 54,
+    "price": 34.56,
+    "updatedAt": "2027-01-02T16:54:38.440Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 55,
+    "price": 34.71,
+    "updatedAt": "2027-01-02T16:54:54.194Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 56,
+    "price": 34.62,
+    "updatedAt": "2027-01-02T16:55:10.684Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 57,
+    "price": 34.66,
+    "updatedAt": "2027-01-02T16:55:33.471Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 58,
+    "price": 34.6,
+    "updatedAt": "2027-01-02T16:55:56.446Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 59,
+    "price": 34.47,
+    "updatedAt": "2027-01-02T16:56:19.251Z"
+  },
+  {
+    "assetId": "ITUB4",
+    "sequence": 60,
+    "price": 34.64,
+    "updatedAt": "2027-01-02T16:56:53.944Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 0,
+    "price": 64.05,
+    "updatedAt": "2026-12-30T19:14:46.401Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 1,
+    "price": 64.2,
+    "updatedAt": "2027-01-02T16:25:56.088Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 2,
+    "price": 63.92,
+    "updatedAt": "2027-01-02T16:26:19.388Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 3,
+    "price": 64.06,
+    "updatedAt": "2027-01-02T16:26:34.440Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 4,
+    "price": 64.12,
+    "updatedAt": "2027-01-02T16:26:50.090Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 5,
+    "price": 64.21,
+    "updatedAt": "2027-01-02T16:28:36.467Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 6,
+    "price": 63.99,
+    "updatedAt": "2027-01-02T16:29:05.007Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 7,
+    "price": 63.57,
+    "updatedAt": "2027-01-02T16:29:35.282Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 8,
+    "price": 63.94,
+    "updatedAt": "2027-01-02T16:30:12.600Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 9,
+    "price": 63.79,
+    "updatedAt": "2027-01-02T16:30:39.107Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 10,
+    "price": 63.79,
+    "updatedAt": "2027-01-02T16:31:16.061Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 11,
+    "price": 63.35,
+    "updatedAt": "2027-01-02T16:32:15.224Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 12,
+    "price": 63.45,
+    "updatedAt": "2027-01-02T16:33:10.708Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 13,
+    "price": 63.69,
+    "updatedAt": "2027-01-02T16:34:08.762Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 14,
+    "price": 63.27,
+    "updatedAt": "2027-01-02T16:35:43.449Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 15,
+    "price": 63.25,
+    "updatedAt": "2027-01-02T16:36:58.773Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 16,
+    "price": 62.92,
+    "updatedAt": "2027-01-02T16:37:19.267Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 17,
+    "price": 62.96,
+    "updatedAt": "2027-01-02T16:37:40.411Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 18,
+    "price": 62.52,
+    "updatedAt": "2027-01-02T16:37:54.091Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 19,
+    "price": 62.57,
+    "updatedAt": "2027-01-02T16:38:14.374Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 20,
+    "price": 62.5,
+    "updatedAt": "2027-01-02T16:38:35.179Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 21,
+    "price": 62.67,
+    "updatedAt": "2027-01-02T16:39:03.673Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 22,
+    "price": 62.34,
+    "updatedAt": "2027-01-02T16:39:42.790Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 23,
+    "price": 62.6,
+    "updatedAt": "2027-01-02T16:40:24.300Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 24,
+    "price": 62.5,
+    "updatedAt": "2027-01-02T16:41:10.749Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 25,
+    "price": 62.59,
+    "updatedAt": "2027-01-02T16:41:34.040Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 26,
+    "price": 62.94,
+    "updatedAt": "2027-01-02T16:41:53.152Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 27,
+    "price": 62.78,
+    "updatedAt": "2027-01-02T16:42:34.190Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 28,
+    "price": 63.19,
+    "updatedAt": "2027-01-02T16:43:02.237Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 29,
+    "price": 62.76,
+    "updatedAt": "2027-01-02T16:43:31.243Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 30,
+    "price": 62.56,
+    "updatedAt": "2027-01-02T16:44:23.480Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 31,
+    "price": 62.8,
+    "updatedAt": "2027-01-02T16:44:45.347Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 32,
+    "price": 62.56,
+    "updatedAt": "2027-01-02T16:45:17.949Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 33,
+    "price": 62.85,
+    "updatedAt": "2027-01-02T16:56:20.110Z"
+  },
+  {
+    "assetId": "VALE3F",
+    "sequence": 34,
+    "price": 62.92,
+    "updatedAt": "2027-01-02T16:56:56.545Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 9,
+    "price": 372.37,
+    "updatedAt": "2027-01-02T16:30:20.730Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 10,
+    "price": 371.33,
+    "updatedAt": "2027-01-02T16:30:50.032Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 11,
+    "price": 370.97,
+    "updatedAt": "2027-01-02T16:31:36.759Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 12,
+    "price": 370.25,
+    "updatedAt": "2027-01-02T16:32:29.391Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 13,
+    "price": 371.27,
+    "updatedAt": "2027-01-02T16:33:31.793Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 14,
+    "price": 372.44,
+    "updatedAt": "2027-01-02T16:34:30.464Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 15,
+    "price": 370.83,
+    "updatedAt": "2027-01-02T16:35:56.831Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 16,
+    "price": 372.6,
+    "updatedAt": "2027-01-02T16:36:30.265Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 17,
+    "price": 372.47,
+    "updatedAt": "2027-01-02T16:36:34.712Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 18,
+    "price": 371.08,
+    "updatedAt": "2027-01-02T16:36:45.571Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 19,
+    "price": 369.67,
+    "updatedAt": "2027-01-02T16:36:57.682Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 20,
+    "price": 368.9,
+    "updatedAt": "2027-01-02T16:37:10.498Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 21,
+    "price": 369.34,
+    "updatedAt": "2027-01-02T16:37:37.538Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 22,
+    "price": 369.07,
+    "updatedAt": "2027-01-02T16:37:51.677Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 23,
+    "price": 367.75,
+    "updatedAt": "2027-01-02T16:38:10.896Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 24,
+    "price": 367.55,
+    "updatedAt": "2027-01-02T16:38:31.456Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 25,
+    "price": 367.96,
+    "updatedAt": "2027-01-02T16:38:57.946Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 26,
+    "price": 367.87,
+    "updatedAt": "2027-01-02T16:39:39.359Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 27,
+    "price": 368.5,
+    "updatedAt": "2027-01-02T16:40:08.250Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 28,
+    "price": 370.27,
+    "updatedAt": "2027-01-02T16:40:54.013Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 29,
+    "price": 372.07,
+    "updatedAt": "2027-01-02T16:41:31.435Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 30,
+    "price": 371.25,
+    "updatedAt": "2027-01-02T16:41:50.723Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 31,
+    "price": 369.51,
+    "updatedAt": "2027-01-02T16:42:20.116Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 32,
+    "price": 368.29,
+    "updatedAt": "2027-01-02T16:42:58.459Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 33,
+    "price": 368.29,
+    "updatedAt": "2027-01-02T16:43:26.463Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 34,
+    "price": 369.08,
+    "updatedAt": "2027-01-02T16:44:20.396Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 35,
+    "price": 370.59,
+    "updatedAt": "2027-01-02T16:44:39.330Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 36,
+    "price": 369.87,
+    "updatedAt": "2027-01-02T16:45:15.380Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 37,
+    "price": 371.47,
+    "updatedAt": "2027-01-02T16:45:38.807Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 38,
+    "price": 370.32,
+    "updatedAt": "2027-01-02T16:47:26.173Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 39,
+    "price": 369.41,
+    "updatedAt": "2027-01-02T16:47:41.140Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 40,
+    "price": 368.76,
+    "updatedAt": "2027-01-02T16:47:55.293Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 41,
+    "price": 369.29,
+    "updatedAt": "2027-01-02T16:48:14.141Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 42,
+    "price": 368.67,
+    "updatedAt": "2027-01-02T16:48:33.535Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 43,
+    "price": 366.98,
+    "updatedAt": "2027-01-02T16:48:55.130Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 44,
+    "price": 366.69,
+    "updatedAt": "2027-01-02T16:49:15.675Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 45,
+    "price": 367.02,
+    "updatedAt": "2027-01-02T16:49:33.233Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 46,
+    "price": 365.74,
+    "updatedAt": "2027-01-02T16:52:08.847Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 47,
+    "price": 365.31,
+    "updatedAt": "2027-01-02T16:52:17.060Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 48,
+    "price": 364.72,
+    "updatedAt": "2027-01-02T16:52:30.021Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 49,
+    "price": 364.44,
+    "updatedAt": "2027-01-02T16:52:44.280Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 50,
+    "price": 364.76,
+    "updatedAt": "2027-01-02T16:53:00.897Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 51,
+    "price": 363.02,
+    "updatedAt": "2027-01-02T16:54:31.423Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 52,
+    "price": 364.01,
+    "updatedAt": "2027-01-02T16:54:39.984Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 53,
+    "price": 362.72,
+    "updatedAt": "2027-01-02T16:54:55.399Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 54,
+    "price": 363.3,
+    "updatedAt": "2027-01-02T16:55:11.973Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 55,
+    "price": 364.55,
+    "updatedAt": "2027-01-02T16:55:35.420Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 56,
+    "price": 363.52,
+    "updatedAt": "2027-01-02T16:55:57.953Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 57,
+    "price": 362.2,
+    "updatedAt": "2027-01-02T16:56:20.399Z"
+  },
+  {
+    "assetId": "IVVB11",
+    "sequence": 58,
+    "price": 362.68,
+    "updatedAt": "2027-01-02T16:57:08.709Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 0,
+    "price": 62.99,
+    "updatedAt": "2026-12-30T19:15:02.475Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 1,
+    "price": 62.89,
+    "updatedAt": "2027-01-02T16:25:55.858Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 2,
+    "price": 63.05,
+    "updatedAt": "2027-01-02T16:26:18.770Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 3,
+    "price": 63.32,
+    "updatedAt": "2027-01-02T16:26:33.682Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 4,
+    "price": 63.55,
+    "updatedAt": "2027-01-02T16:26:49.392Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 5,
+    "price": 63.35,
+    "updatedAt": "2027-01-02T16:28:23.648Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 6,
+    "price": 63.24,
+    "updatedAt": "2027-01-02T16:28:58.103Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 7,
+    "price": 63.58,
+    "updatedAt": "2027-01-02T16:29:27.123Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 8,
+    "price": 63.94,
+    "updatedAt": "2027-01-02T16:30:02.476Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 9,
+    "price": 63.48,
+    "updatedAt": "2027-01-02T16:30:32.969Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 10,
+    "price": 63.27,
+    "updatedAt": "2027-01-02T16:31:06.121Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 11,
+    "price": 62.94,
+    "updatedAt": "2027-01-02T16:31:53.202Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 12,
+    "price": 63.09,
+    "updatedAt": "2027-01-02T16:32:44.624Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 13,
+    "price": 62.77,
+    "updatedAt": "2027-01-02T16:33:43.466Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 14,
+    "price": 62.71,
+    "updatedAt": "2027-01-02T16:35:14.884Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 15,
+    "price": 62.61,
+    "updatedAt": "2027-01-02T16:36:47.560Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 16,
+    "price": 62.53,
+    "updatedAt": "2027-01-02T16:36:59.145Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 17,
+    "price": 62.15,
+    "updatedAt": "2027-01-02T16:37:22.217Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 18,
+    "price": 61.88,
+    "updatedAt": "2027-01-02T16:37:41.134Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 19,
+    "price": 61.66,
+    "updatedAt": "2027-01-02T16:37:55.084Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 20,
+    "price": 61.4,
+    "updatedAt": "2027-01-02T16:38:15.238Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 21,
+    "price": 61.07,
+    "updatedAt": "2027-01-02T16:38:36.112Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 22,
+    "price": 60.77,
+    "updatedAt": "2027-01-02T16:39:05.037Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 23,
+    "price": 61.19,
+    "updatedAt": "2027-01-02T16:39:43.515Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 24,
+    "price": 61.04,
+    "updatedAt": "2027-01-02T16:40:26.407Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 25,
+    "price": 60.78,
+    "updatedAt": "2027-01-02T16:41:14.519Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 26,
+    "price": 60.38,
+    "updatedAt": "2027-01-02T16:41:35.257Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 27,
+    "price": 60.56,
+    "updatedAt": "2027-01-02T16:41:55.005Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 28,
+    "price": 60.78,
+    "updatedAt": "2027-01-02T16:42:35.102Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 29,
+    "price": 60.49,
+    "updatedAt": "2027-01-02T16:43:03.855Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 30,
+    "price": 60.7,
+    "updatedAt": "2027-01-02T16:43:33.482Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 31,
+    "price": 60.76,
+    "updatedAt": "2027-01-02T16:44:24.588Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 32,
+    "price": 60.97,
+    "updatedAt": "2027-01-02T16:44:46.052Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 33,
+    "price": 60.59,
+    "updatedAt": "2027-01-02T16:45:18.861Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 34,
+    "price": 60.54,
+    "updatedAt": "2027-01-02T16:49:35.374Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 35,
+    "price": 60.72,
+    "updatedAt": "2027-01-02T16:55:58.484Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 36,
+    "price": 60.51,
+    "updatedAt": "2027-01-02T16:56:21.484Z"
+  },
+  {
+    "assetId": "VALE3",
+    "sequence": 37,
+    "price": 60.62,
+    "updatedAt": "2027-01-02T16:57:12.982Z"
   },
   {
     "assetId": "SIM",
@@ -300,1126 +5058,40 @@
     "updatedAt": "2027-01-02T16:37:10.848Z"
   },
   {
-    "assetId": "HGLG11",
-    "sequence": 0,
-    "price": 156.26,
-    "updatedAt": "2026-12-30T19:15:04.490Z"
+    "assetId": "SIM",
+    "sequence": 8272,
+    "price": 96.17,
+    "updatedAt": "2027-01-02T16:38:44.867Z"
   },
   {
-    "assetId": "HGLG11",
-    "sequence": 1,
-    "price": 156.46,
-    "updatedAt": "2027-01-02T16:25:54.644Z"
+    "assetId": "SIM",
+    "sequence": 8273,
+    "price": 95.86,
+    "updatedAt": "2027-01-02T16:40:36.055Z"
   },
   {
-    "assetId": "HGLG11",
-    "sequence": 2,
-    "price": 156.9,
-    "updatedAt": "2027-01-02T16:26:07.676Z"
+    "assetId": "SIM",
+    "sequence": 8274,
+    "price": 95.51,
+    "updatedAt": "2027-01-02T16:41:57.847Z"
   },
   {
-    "assetId": "HGLG11",
-    "sequence": 3,
-    "price": 157.22,
-    "updatedAt": "2027-01-02T16:26:24.263Z"
+    "assetId": "SIM",
+    "sequence": 8275,
+    "price": 94.89,
+    "updatedAt": "2027-01-02T16:43:16.875Z"
   },
   {
-    "assetId": "HGLG11",
-    "sequence": 4,
-    "price": 157.4,
-    "updatedAt": "2027-01-02T16:26:39.530Z"
+    "assetId": "SIM",
+    "sequence": 8276,
+    "price": 95.91,
+    "updatedAt": "2027-01-02T16:44:38.398Z"
   },
   {
-    "assetId": "HGLG11",
-    "sequence": 5,
-    "price": 157.28,
-    "updatedAt": "2027-01-02T16:26:54.598Z"
-  },
-  {
-    "assetId": "HGLG11",
-    "sequence": 6,
-    "price": 157.06,
-    "updatedAt": "2027-01-02T16:28:41.614Z"
-  },
-  {
-    "assetId": "HGLG11",
-    "sequence": 7,
-    "price": 157.12,
-    "updatedAt": "2027-01-02T16:29:07.249Z"
-  },
-  {
-    "assetId": "HGLG11",
-    "sequence": 8,
-    "price": 156.87,
-    "updatedAt": "2027-01-02T16:29:36.886Z"
-  },
-  {
-    "assetId": "HGLG11",
-    "sequence": 9,
-    "price": 156.74,
-    "updatedAt": "2027-01-02T16:30:17.365Z"
-  },
-  {
-    "assetId": "HGLG11",
-    "sequence": 10,
-    "price": 156.93,
-    "updatedAt": "2027-01-02T16:30:44.621Z"
-  },
-  {
-    "assetId": "HGLG11",
-    "sequence": 11,
-    "price": 157.37,
-    "updatedAt": "2027-01-02T16:31:27.770Z"
-  },
-  {
-    "assetId": "HGLG11",
-    "sequence": 12,
-    "price": 157.64,
-    "updatedAt": "2027-01-02T16:32:18.428Z"
-  },
-  {
-    "assetId": "HGLG11",
-    "sequence": 13,
-    "price": 157.2,
-    "updatedAt": "2027-01-02T16:33:17.465Z"
-  },
-  {
-    "assetId": "HGLG11",
-    "sequence": 14,
-    "price": 157.56,
-    "updatedAt": "2027-01-02T16:34:18.238Z"
-  },
-  {
-    "assetId": "HGLG11",
-    "sequence": 15,
-    "price": 157.38,
-    "updatedAt": "2027-01-02T16:35:49.029Z"
-  },
-  {
-    "assetId": "HGLG11",
-    "sequence": 16,
-    "price": 157.06,
-    "updatedAt": "2027-01-02T16:36:30.089Z"
-  },
-  {
-    "assetId": "HGLG11",
-    "sequence": 17,
-    "price": 156.86,
-    "updatedAt": "2027-01-02T16:36:33.439Z"
-  },
-  {
-    "assetId": "HGLG11",
-    "sequence": 18,
-    "price": 156.53,
-    "updatedAt": "2027-01-02T16:36:44.046Z"
-  },
-  {
-    "assetId": "HGLG11",
-    "sequence": 19,
-    "price": 156.21,
-    "updatedAt": "2027-01-02T16:36:56.232Z"
-  },
-  {
-    "assetId": "HGLG11",
-    "sequence": 20,
-    "price": 156.48,
-    "updatedAt": "2027-01-02T16:37:08.728Z"
-  },
-  {
-    "assetId": "HGLG11",
-    "sequence": 21,
-    "price": 156.17,
-    "updatedAt": "2027-01-02T16:37:35.780Z"
-  },
-  {
-    "assetId": "HGLG11",
-    "sequence": 22,
-    "price": 156.26,
-    "updatedAt": "2027-01-02T16:37:50.215Z"
-  },
-  {
-    "assetId": "HGLG11",
-    "sequence": 23,
-    "price": 156.16,
-    "updatedAt": "2027-01-02T16:38:08.910Z"
-  },
-  {
-    "assetId": "HGLG11",
-    "sequence": 24,
-    "price": 155.77,
-    "updatedAt": "2027-01-02T16:38:29.310Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 0,
-    "price": 34.52,
-    "updatedAt": "2026-12-30T19:15:04.490Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 1,
-    "price": 34.47,
-    "updatedAt": "2027-01-02T16:25:54.794Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 2,
-    "price": 34.46,
-    "updatedAt": "2027-01-02T16:26:09.021Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 3,
-    "price": 34.44,
-    "updatedAt": "2027-01-02T16:26:25.366Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 4,
-    "price": 34.28,
-    "updatedAt": "2027-01-02T16:26:40.255Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 5,
-    "price": 34.4,
-    "updatedAt": "2027-01-02T16:26:55.431Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 6,
-    "price": 34.23,
-    "updatedAt": "2027-01-02T16:28:43.564Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 7,
-    "price": 34.13,
-    "updatedAt": "2027-01-02T16:29:12.941Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 8,
-    "price": 34.22,
-    "updatedAt": "2027-01-02T16:29:41.704Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 9,
-    "price": 34.28,
-    "updatedAt": "2027-01-02T16:30:19.919Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 10,
-    "price": 34.37,
-    "updatedAt": "2027-01-02T16:30:48.308Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 11,
-    "price": 34.28,
-    "updatedAt": "2027-01-02T16:31:30.982Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 12,
-    "price": 34.31,
-    "updatedAt": "2027-01-02T16:32:19.391Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 13,
-    "price": 34.2,
-    "updatedAt": "2027-01-02T16:33:20.568Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 14,
-    "price": 34.27,
-    "updatedAt": "2027-01-02T16:34:23.992Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 15,
-    "price": 34.27,
-    "updatedAt": "2027-01-02T16:35:54.369Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 16,
-    "price": 34.26,
-    "updatedAt": "2027-01-02T16:36:30.089Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 17,
-    "price": 34.17,
-    "updatedAt": "2027-01-02T16:36:33.979Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 18,
-    "price": 34.23,
-    "updatedAt": "2027-01-02T16:36:45.137Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 19,
-    "price": 34.34,
-    "updatedAt": "2027-01-02T16:36:56.753Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 20,
-    "price": 34.53,
-    "updatedAt": "2027-01-02T16:37:09.631Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 21,
-    "price": 34.39,
-    "updatedAt": "2027-01-02T16:37:36.550Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 22,
-    "price": 34.56,
-    "updatedAt": "2027-01-02T16:37:50.955Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 23,
-    "price": 34.62,
-    "updatedAt": "2027-01-02T16:38:09.841Z"
-  },
-  {
-    "assetId": "ITUB4",
-    "sequence": 24,
-    "price": 34.45,
-    "updatedAt": "2027-01-02T16:38:30.500Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 0,
-    "price": 367.79,
-    "updatedAt": "2026-12-30T19:14:52.428Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 1,
-    "price": 368.74,
-    "updatedAt": "2027-01-02T16:25:54.931Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 2,
-    "price": 370.43,
-    "updatedAt": "2027-01-02T16:26:09.788Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 3,
-    "price": 371.89,
-    "updatedAt": "2027-01-02T16:26:26.179Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 4,
-    "price": 370.84,
-    "updatedAt": "2027-01-02T16:26:41.508Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 5,
-    "price": 371.16,
-    "updatedAt": "2027-01-02T16:26:56.134Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 6,
-    "price": 372.68,
-    "updatedAt": "2027-01-02T16:28:44.304Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 7,
-    "price": 370.9,
-    "updatedAt": "2027-01-02T16:29:13.896Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 8,
-    "price": 372.41,
-    "updatedAt": "2027-01-02T16:29:49.756Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 9,
-    "price": 372.37,
-    "updatedAt": "2027-01-02T16:30:20.730Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 10,
-    "price": 371.33,
-    "updatedAt": "2027-01-02T16:30:50.032Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 11,
-    "price": 370.97,
-    "updatedAt": "2027-01-02T16:31:36.759Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 12,
-    "price": 370.25,
-    "updatedAt": "2027-01-02T16:32:29.391Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 13,
-    "price": 371.27,
-    "updatedAt": "2027-01-02T16:33:31.793Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 14,
-    "price": 372.44,
-    "updatedAt": "2027-01-02T16:34:30.464Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 15,
-    "price": 370.83,
-    "updatedAt": "2027-01-02T16:35:56.831Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 16,
-    "price": 372.6,
-    "updatedAt": "2027-01-02T16:36:30.265Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 17,
-    "price": 372.47,
-    "updatedAt": "2027-01-02T16:36:34.712Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 18,
-    "price": 371.08,
-    "updatedAt": "2027-01-02T16:36:45.571Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 19,
-    "price": 369.67,
-    "updatedAt": "2027-01-02T16:36:57.682Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 20,
-    "price": 368.9,
-    "updatedAt": "2027-01-02T16:37:10.498Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 21,
-    "price": 369.34,
-    "updatedAt": "2027-01-02T16:37:37.538Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 22,
-    "price": 369.07,
-    "updatedAt": "2027-01-02T16:37:51.677Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 23,
-    "price": 367.75,
-    "updatedAt": "2027-01-02T16:38:10.896Z"
-  },
-  {
-    "assetId": "IVVB11",
-    "sequence": 24,
-    "price": 367.55,
-    "updatedAt": "2027-01-02T16:38:31.456Z"
-  },
-  {
-    "assetId": "WEGE3",
-    "sequence": 0,
-    "price": 51.95,
-    "updatedAt": "2026-12-30T19:15:10.507Z"
-  },
-  {
-    "assetId": "WEGE3",
-    "sequence": 1,
-    "price": 51.84,
-    "updatedAt": "2027-01-02T16:25:56.088Z"
-  },
-  {
-    "assetId": "WEGE3",
-    "sequence": 2,
-    "price": 51.64,
-    "updatedAt": "2027-01-02T16:26:20.096Z"
-  },
-  {
-    "assetId": "WEGE3",
-    "sequence": 3,
-    "price": 51.41,
-    "updatedAt": "2027-01-02T16:26:35.232Z"
-  },
-  {
-    "assetId": "WEGE3",
-    "sequence": 4,
-    "price": 51.29,
-    "updatedAt": "2027-01-02T16:26:51.056Z"
-  },
-  {
-    "assetId": "WEGE3",
-    "sequence": 5,
-    "price": 51.41,
-    "updatedAt": "2027-01-02T16:28:37.467Z"
-  },
-  {
-    "assetId": "WEGE3",
-    "sequence": 6,
-    "price": 51.25,
-    "updatedAt": "2027-01-02T16:29:06.056Z"
-  },
-  {
-    "assetId": "WEGE3",
-    "sequence": 7,
-    "price": 51.08,
-    "updatedAt": "2027-01-02T16:29:36.098Z"
-  },
-  {
-    "assetId": "WEGE3",
-    "sequence": 8,
-    "price": 51.08,
-    "updatedAt": "2027-01-02T16:30:14.355Z"
-  },
-  {
-    "assetId": "WEGE3",
-    "sequence": 9,
-    "price": 51.36,
-    "updatedAt": "2027-01-02T16:30:43.780Z"
-  },
-  {
-    "assetId": "WEGE3",
-    "sequence": 10,
-    "price": 51.15,
-    "updatedAt": "2027-01-02T16:31:15.199Z"
-  },
-  {
-    "assetId": "WEGE3",
-    "sequence": 11,
-    "price": 51.27,
-    "updatedAt": "2027-01-02T16:32:08.447Z"
-  },
-  {
-    "assetId": "WEGE3",
-    "sequence": 12,
-    "price": 51.39,
-    "updatedAt": "2027-01-02T16:33:06.449Z"
-  },
-  {
-    "assetId": "WEGE3",
-    "sequence": 13,
-    "price": 51.49,
-    "updatedAt": "2027-01-02T16:34:00.451Z"
-  },
-  {
-    "assetId": "WEGE3",
-    "sequence": 14,
-    "price": 51.47,
-    "updatedAt": "2027-01-02T16:35:32.834Z"
-  },
-  {
-    "assetId": "WEGE3",
-    "sequence": 15,
-    "price": 51.59,
-    "updatedAt": "2027-01-02T16:37:10.669Z"
-  },
-  {
-    "assetId": "WEGE3",
-    "sequence": 16,
-    "price": 51.61,
-    "updatedAt": "2027-01-02T16:37:38.421Z"
-  },
-  {
-    "assetId": "WEGE3",
-    "sequence": 17,
-    "price": 51.8,
-    "updatedAt": "2027-01-02T16:37:52.409Z"
-  },
-  {
-    "assetId": "WEGE3",
-    "sequence": 18,
-    "price": 52.07,
-    "updatedAt": "2027-01-02T16:38:12.789Z"
-  },
-  {
-    "assetId": "WEGE3",
-    "sequence": 19,
-    "price": 51.98,
-    "updatedAt": "2027-01-02T16:38:33.424Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 0,
-    "price": 144.28,
-    "updatedAt": "2026-12-30T19:14:58.455Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 1,
-    "price": 143.92,
-    "updatedAt": "2027-01-02T16:25:55.047Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 2,
-    "price": 143.88,
-    "updatedAt": "2027-01-02T16:26:10.604Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 3,
-    "price": 143.7,
-    "updatedAt": "2027-01-02T16:26:27.166Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 4,
-    "price": 143.97,
-    "updatedAt": "2027-01-02T16:26:42.480Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 5,
-    "price": 144.19,
-    "updatedAt": "2027-01-02T16:26:57.269Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 6,
-    "price": 144.41,
-    "updatedAt": "2027-01-02T16:28:44.922Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 7,
-    "price": 144.1,
-    "updatedAt": "2027-01-02T16:29:17.064Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 8,
-    "price": 144.09,
-    "updatedAt": "2027-01-02T16:29:51.488Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 9,
-    "price": 144.1,
-    "updatedAt": "2027-01-02T16:30:21.548Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 10,
-    "price": 144.01,
-    "updatedAt": "2027-01-02T16:30:50.894Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 11,
-    "price": 143.62,
-    "updatedAt": "2027-01-02T16:31:41.467Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 12,
-    "price": 143.94,
-    "updatedAt": "2027-01-02T16:32:28.153Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 13,
-    "price": 144.18,
-    "updatedAt": "2027-01-02T16:33:22.305Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 14,
-    "price": 144.05,
-    "updatedAt": "2027-01-02T16:34:35.033Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 15,
-    "price": 144.34,
-    "updatedAt": "2027-01-02T16:36:30.432Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 16,
-    "price": 144.44,
-    "updatedAt": "2027-01-02T16:36:35.560Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 17,
-    "price": 144.69,
-    "updatedAt": "2027-01-02T16:36:46.886Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 18,
-    "price": 144.26,
-    "updatedAt": "2027-01-02T16:36:58.263Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 19,
-    "price": 144.43,
-    "updatedAt": "2027-01-02T16:37:11.220Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 20,
-    "price": 144.44,
-    "updatedAt": "2027-01-02T16:37:39.431Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 21,
-    "price": 144.77,
-    "updatedAt": "2027-01-02T16:37:53.109Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 22,
-    "price": 145.15,
-    "updatedAt": "2027-01-02T16:38:13.541Z"
-  },
-  {
-    "assetId": "KNRI11",
-    "sequence": 23,
-    "price": 145.46,
-    "updatedAt": "2027-01-02T16:38:34.239Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 0,
-    "price": 64.05,
-    "updatedAt": "2026-12-30T19:14:46.401Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 1,
-    "price": 64.2,
-    "updatedAt": "2027-01-02T16:25:56.088Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 2,
-    "price": 63.92,
-    "updatedAt": "2027-01-02T16:26:19.388Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 3,
-    "price": 64.06,
-    "updatedAt": "2027-01-02T16:26:34.440Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 4,
-    "price": 64.12,
-    "updatedAt": "2027-01-02T16:26:50.090Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 5,
-    "price": 64.21,
-    "updatedAt": "2027-01-02T16:28:36.467Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 6,
-    "price": 63.99,
-    "updatedAt": "2027-01-02T16:29:05.007Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 7,
-    "price": 63.57,
-    "updatedAt": "2027-01-02T16:29:35.282Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 8,
-    "price": 63.94,
-    "updatedAt": "2027-01-02T16:30:12.600Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 9,
-    "price": 63.79,
-    "updatedAt": "2027-01-02T16:30:39.107Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 10,
-    "price": 63.79,
-    "updatedAt": "2027-01-02T16:31:16.061Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 11,
-    "price": 63.35,
-    "updatedAt": "2027-01-02T16:32:15.224Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 12,
-    "price": 63.45,
-    "updatedAt": "2027-01-02T16:33:10.708Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 13,
-    "price": 63.69,
-    "updatedAt": "2027-01-02T16:34:08.762Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 14,
-    "price": 63.27,
-    "updatedAt": "2027-01-02T16:35:43.449Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 15,
-    "price": 63.25,
-    "updatedAt": "2027-01-02T16:36:58.773Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 16,
-    "price": 62.92,
-    "updatedAt": "2027-01-02T16:37:19.267Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 17,
-    "price": 62.96,
-    "updatedAt": "2027-01-02T16:37:40.411Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 18,
-    "price": 62.52,
-    "updatedAt": "2027-01-02T16:37:54.091Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 19,
-    "price": 62.57,
-    "updatedAt": "2027-01-02T16:38:14.374Z"
-  },
-  {
-    "assetId": "VALE3F",
-    "sequence": 20,
-    "price": 62.5,
-    "updatedAt": "2027-01-02T16:38:35.179Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 0,
-    "price": 62.99,
-    "updatedAt": "2026-12-30T19:15:02.475Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 1,
-    "price": 62.89,
-    "updatedAt": "2027-01-02T16:25:55.858Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 2,
-    "price": 63.05,
-    "updatedAt": "2027-01-02T16:26:18.770Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 3,
-    "price": 63.32,
-    "updatedAt": "2027-01-02T16:26:33.682Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 4,
-    "price": 63.55,
-    "updatedAt": "2027-01-02T16:26:49.392Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 5,
-    "price": 63.35,
-    "updatedAt": "2027-01-02T16:28:23.648Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 6,
-    "price": 63.24,
-    "updatedAt": "2027-01-02T16:28:58.103Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 7,
-    "price": 63.58,
-    "updatedAt": "2027-01-02T16:29:27.123Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 8,
-    "price": 63.94,
-    "updatedAt": "2027-01-02T16:30:02.476Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 9,
-    "price": 63.48,
-    "updatedAt": "2027-01-02T16:30:32.969Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 10,
-    "price": 63.27,
-    "updatedAt": "2027-01-02T16:31:06.121Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 11,
-    "price": 62.94,
-    "updatedAt": "2027-01-02T16:31:53.202Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 12,
-    "price": 63.09,
-    "updatedAt": "2027-01-02T16:32:44.624Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 13,
-    "price": 62.77,
-    "updatedAt": "2027-01-02T16:33:43.466Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 14,
-    "price": 62.71,
-    "updatedAt": "2027-01-02T16:35:14.884Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 15,
-    "price": 62.61,
-    "updatedAt": "2027-01-02T16:36:47.560Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 16,
-    "price": 62.53,
-    "updatedAt": "2027-01-02T16:36:59.145Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 17,
-    "price": 62.15,
-    "updatedAt": "2027-01-02T16:37:22.217Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 18,
-    "price": 61.88,
-    "updatedAt": "2027-01-02T16:37:41.134Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 19,
-    "price": 61.66,
-    "updatedAt": "2027-01-02T16:37:55.084Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 20,
-    "price": 61.4,
-    "updatedAt": "2027-01-02T16:38:15.238Z"
-  },
-  {
-    "assetId": "VALE3",
-    "sequence": 21,
-    "price": 61.07,
-    "updatedAt": "2027-01-02T16:38:36.112Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 0,
-    "price": 99.52,
-    "updatedAt": "2026-12-30T19:14:58.455Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 1,
-    "price": 99.51,
-    "updatedAt": "2027-01-02T16:25:55.156Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 2,
-    "price": 99.12,
-    "updatedAt": "2027-01-02T16:26:11.541Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 3,
-    "price": 99.64,
-    "updatedAt": "2027-01-02T16:26:27.752Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 4,
-    "price": 99.92,
-    "updatedAt": "2027-01-02T16:26:43.338Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 5,
-    "price": 100.13,
-    "updatedAt": "2027-01-02T16:26:59.072Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 6,
-    "price": 100.62,
-    "updatedAt": "2027-01-02T16:28:46.983Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 7,
-    "price": 100.49,
-    "updatedAt": "2027-01-02T16:29:21.167Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 8,
-    "price": 100.27,
-    "updatedAt": "2027-01-02T16:29:54.657Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 9,
-    "price": 100.69,
-    "updatedAt": "2027-01-02T16:30:28.511Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 10,
-    "price": 101.24,
-    "updatedAt": "2027-01-02T16:30:54.922Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 11,
-    "price": 101.62,
-    "updatedAt": "2027-01-02T16:31:44.072Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 12,
-    "price": 101.08,
-    "updatedAt": "2027-01-02T16:32:32.541Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 13,
-    "price": 101.15,
-    "updatedAt": "2027-01-02T16:33:33.002Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 14,
-    "price": 100.93,
-    "updatedAt": "2027-01-02T16:34:34.040Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 15,
-    "price": 100.99,
-    "updatedAt": "2027-01-02T16:36:01.600Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 16,
-    "price": 100.98,
-    "updatedAt": "2027-01-02T16:36:30.670Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 17,
-    "price": 101.21,
-    "updatedAt": "2027-01-02T16:36:36.423Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 18,
-    "price": 100.77,
-    "updatedAt": "2027-01-02T16:36:47.742Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 19,
-    "price": 100.24,
-    "updatedAt": "2027-01-02T16:36:59.971Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 20,
-    "price": 100.3,
-    "updatedAt": "2027-01-02T16:37:24.820Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 21,
-    "price": 100.74,
-    "updatedAt": "2027-01-02T16:37:41.868Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 22,
-    "price": 100.39,
-    "updatedAt": "2027-01-02T16:37:55.690Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 23,
-    "price": 100.05,
-    "updatedAt": "2027-01-02T16:38:16.131Z"
-  },
-  {
-    "assetId": "MSFT34",
-    "sequence": 24,
-    "price": 100.47,
-    "updatedAt": "2027-01-02T16:38:37.050Z"
+    "assetId": "SIM",
+    "sequence": 8277,
+    "price": 97.03,
+    "updatedAt": "2027-01-02T16:56:48.024Z"
   },
   {
     "assetId": "TSLA",
@@ -1560,1808 +5232,117 @@
     "updatedAt": "2027-01-02T16:38:38.346Z"
   },
   {
-    "assetId": "NU",
-    "sequence": 81,
-    "price": 13.45,
-    "updatedAt": "2026-12-26T02:03:38.486Z"
+    "assetId": "TSLA",
+    "sequence": 23,
+    "price": 319.54,
+    "updatedAt": "2027-01-02T16:39:15.782Z"
   },
   {
-    "assetId": "NU",
-    "sequence": 82,
-    "price": 13.55,
-    "updatedAt": "2026-12-26T02:03:40.490Z"
+    "assetId": "TSLA",
+    "sequence": 24,
+    "price": 320.06,
+    "updatedAt": "2027-01-02T16:39:46.839Z"
   },
   {
-    "assetId": "NU",
-    "sequence": 83,
-    "price": 13.49,
-    "updatedAt": "2026-12-26T02:03:42.501Z"
+    "assetId": "TSLA",
+    "sequence": 25,
+    "price": 317.88,
+    "updatedAt": "2027-01-02T16:40:29.010Z"
   },
   {
-    "assetId": "NU",
-    "sequence": 84,
-    "price": 13.45,
-    "updatedAt": "2026-12-26T02:03:44.512Z"
+    "assetId": "TSLA",
+    "sequence": 26,
+    "price": 315.78,
+    "updatedAt": "2027-01-02T16:41:16.837Z"
   },
   {
-    "assetId": "NU",
-    "sequence": 85,
-    "price": 13.43,
-    "updatedAt": "2026-12-26T02:03:46.528Z"
+    "assetId": "TSLA",
+    "sequence": 27,
+    "price": 318.53,
+    "updatedAt": "2027-01-02T16:41:37.627Z"
   },
   {
-    "assetId": "NU",
-    "sequence": 86,
-    "price": 13.52,
-    "updatedAt": "2026-12-26T02:03:48.536Z"
+    "assetId": "TSLA",
+    "sequence": 28,
+    "price": 315.33,
+    "updatedAt": "2027-01-02T16:41:57.005Z"
   },
   {
-    "assetId": "NU",
-    "sequence": 87,
-    "price": 13.48,
-    "updatedAt": "2026-12-26T02:03:50.546Z"
+    "assetId": "TSLA",
+    "sequence": 29,
+    "price": 317.68,
+    "updatedAt": "2027-01-02T16:42:36.960Z"
   },
   {
-    "assetId": "NU",
-    "sequence": 88,
-    "price": 13.51,
-    "updatedAt": "2026-12-26T02:03:52.555Z"
+    "assetId": "TSLA",
+    "sequence": 30,
+    "price": 317.21,
+    "updatedAt": "2027-01-02T16:43:07.133Z"
   },
   {
-    "assetId": "NU",
-    "sequence": 89,
-    "price": 13.59,
-    "updatedAt": "2026-12-26T02:03:54.564Z"
+    "assetId": "TSLA",
+    "sequence": 31,
+    "price": 319.92,
+    "updatedAt": "2027-01-02T16:43:38.086Z"
   },
   {
-    "assetId": "NU",
-    "sequence": 90,
-    "price": 13.47,
-    "updatedAt": "2026-12-26T02:03:56.571Z"
+    "assetId": "TSLA",
+    "sequence": 32,
+    "price": 320.32,
+    "updatedAt": "2027-01-02T16:44:26.147Z"
   },
   {
-    "assetId": "NU",
-    "sequence": 91,
-    "price": 13.42,
-    "updatedAt": "2026-12-26T02:03:58.572Z"
+    "assetId": "TSLA",
+    "sequence": 33,
+    "price": 323.8,
+    "updatedAt": "2027-01-02T16:44:47.717Z"
   },
   {
-    "assetId": "NU",
-    "sequence": 92,
-    "price": 13.42,
-    "updatedAt": "2026-12-26T02:04:00.581Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 93,
-    "price": 13.47,
-    "updatedAt": "2026-12-26T02:04:02.594Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 94,
-    "price": 13.54,
-    "updatedAt": "2026-12-26T02:04:04.598Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 95,
-    "price": 13.62,
-    "updatedAt": "2026-12-26T02:04:06.601Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 96,
-    "price": 13.5,
-    "updatedAt": "2026-12-26T02:04:08.611Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 97,
-    "price": 13.49,
-    "updatedAt": "2026-12-26T02:04:10.625Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 98,
-    "price": 13.49,
-    "updatedAt": "2026-12-26T02:04:12.626Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 99,
-    "price": 13.42,
-    "updatedAt": "2026-12-26T02:04:14.634Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 100,
-    "price": 13.45,
-    "updatedAt": "2026-12-26T02:04:16.639Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 101,
-    "price": 13.4,
-    "updatedAt": "2026-12-26T02:04:18.644Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 102,
-    "price": 13.42,
-    "updatedAt": "2026-12-26T02:04:20.655Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 103,
-    "price": 13.45,
-    "updatedAt": "2026-12-26T02:04:22.661Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 104,
-    "price": 13.48,
-    "updatedAt": "2026-12-26T02:04:24.675Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 105,
-    "price": 13.42,
-    "updatedAt": "2026-12-26T02:04:26.676Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 106,
-    "price": 13.39,
-    "updatedAt": "2026-12-26T02:04:28.693Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 107,
-    "price": 13.46,
-    "updatedAt": "2027-01-02T16:25:55.261Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 108,
-    "price": 13.51,
-    "updatedAt": "2027-01-02T16:26:12.249Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 109,
-    "price": 13.44,
-    "updatedAt": "2027-01-02T16:26:28.566Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 110,
-    "price": 13.43,
-    "updatedAt": "2027-01-02T16:26:43.936Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 111,
-    "price": 13.41,
-    "updatedAt": "2027-01-02T16:27:00.406Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 112,
-    "price": 13.31,
-    "updatedAt": "2027-01-02T16:28:47.851Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 113,
-    "price": 13.38,
-    "updatedAt": "2027-01-02T16:29:20.130Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 114,
-    "price": 13.29,
-    "updatedAt": "2027-01-02T16:29:53.534Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 115,
-    "price": 13.26,
-    "updatedAt": "2027-01-02T16:30:22.369Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 116,
-    "price": 13.19,
-    "updatedAt": "2027-01-02T16:30:52.952Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 117,
-    "price": 13.24,
-    "updatedAt": "2027-01-02T16:31:39.968Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 118,
-    "price": 13.22,
-    "updatedAt": "2027-01-02T16:32:26.083Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 119,
-    "price": 13.19,
-    "updatedAt": "2027-01-02T16:33:21.461Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 120,
-    "price": 13.17,
-    "updatedAt": "2027-01-02T16:34:31.893Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 121,
-    "price": 13.25,
-    "updatedAt": "2027-01-02T16:35:55.260Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 122,
-    "price": 13.31,
-    "updatedAt": "2027-01-02T16:36:30.830Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 123,
-    "price": 13.23,
-    "updatedAt": "2027-01-02T16:36:37.644Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 124,
-    "price": 13.3,
-    "updatedAt": "2027-01-02T16:36:49.316Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 125,
-    "price": 13.4,
-    "updatedAt": "2027-01-02T16:37:01.474Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 126,
-    "price": 13.35,
-    "updatedAt": "2027-01-02T16:37:28.690Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 127,
-    "price": 13.33,
-    "updatedAt": "2027-01-02T16:37:43.321Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 128,
-    "price": 13.25,
-    "updatedAt": "2027-01-02T16:37:58.470Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 129,
-    "price": 13.14,
-    "updatedAt": "2027-01-02T16:38:17.723Z"
-  },
-  {
-    "assetId": "NU",
-    "sequence": 130,
-    "price": 13.25,
-    "updatedAt": "2027-01-02T16:38:39.484Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 36,
-    "price": 37,
-    "updatedAt": "2026-12-26T02:03:38.483Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 37,
-    "price": 36.94,
-    "updatedAt": "2026-12-26T02:03:40.489Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 38,
-    "price": 37.06,
-    "updatedAt": "2026-12-26T02:03:42.500Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 39,
-    "price": 36.83,
-    "updatedAt": "2026-12-26T02:03:44.510Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 40,
-    "price": 37,
-    "updatedAt": "2026-12-26T02:03:46.525Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 41,
-    "price": 36.81,
-    "updatedAt": "2026-12-26T02:03:48.535Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 42,
-    "price": 36.66,
-    "updatedAt": "2026-12-26T02:03:50.545Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 43,
-    "price": 36.59,
-    "updatedAt": "2026-12-26T02:03:52.552Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 44,
-    "price": 36.74,
-    "updatedAt": "2026-12-26T02:03:54.563Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 45,
-    "price": 36.78,
-    "updatedAt": "2026-12-26T02:03:56.570Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 46,
-    "price": 36.77,
-    "updatedAt": "2026-12-26T02:03:58.571Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 47,
-    "price": 36.94,
-    "updatedAt": "2026-12-26T02:04:00.579Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 48,
-    "price": 37.13,
-    "updatedAt": "2026-12-26T02:04:02.592Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 49,
-    "price": 37.02,
-    "updatedAt": "2026-12-26T02:04:04.596Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 50,
-    "price": 37.16,
-    "updatedAt": "2026-12-26T02:04:06.599Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 51,
-    "price": 37.43,
-    "updatedAt": "2026-12-26T02:04:08.610Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 52,
-    "price": 37.39,
-    "updatedAt": "2026-12-26T02:04:10.622Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 53,
-    "price": 37.66,
-    "updatedAt": "2026-12-26T02:04:12.625Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 54,
-    "price": 37.57,
-    "updatedAt": "2026-12-26T02:04:14.631Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 55,
-    "price": 37.35,
-    "updatedAt": "2026-12-26T02:04:16.637Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 56,
-    "price": 37.56,
-    "updatedAt": "2026-12-26T02:04:18.643Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 57,
-    "price": 37.4,
-    "updatedAt": "2026-12-26T02:04:20.653Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 58,
-    "price": 37.12,
-    "updatedAt": "2026-12-26T02:04:22.660Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 59,
-    "price": 37.39,
-    "updatedAt": "2026-12-26T02:04:24.674Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 60,
-    "price": 37.39,
-    "updatedAt": "2026-12-26T02:04:26.676Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 61,
-    "price": 37.19,
-    "updatedAt": "2026-12-26T02:04:28.692Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 62,
-    "price": 37.12,
-    "updatedAt": "2026-12-26T02:04:30.705Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 63,
-    "price": 37.3,
-    "updatedAt": "2027-01-02T16:25:55.363Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 64,
-    "price": 37.35,
-    "updatedAt": "2027-01-02T16:26:13.197Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 65,
-    "price": 37.38,
-    "updatedAt": "2027-01-02T16:26:29.396Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 66,
-    "price": 37.24,
-    "updatedAt": "2027-01-02T16:26:45.334Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 67,
-    "price": 37.11,
-    "updatedAt": "2027-01-02T16:28:12.408Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 68,
-    "price": 36.98,
-    "updatedAt": "2027-01-02T16:28:48.924Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 69,
-    "price": 36.8,
-    "updatedAt": "2027-01-02T16:29:23.013Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 70,
-    "price": 36.91,
-    "updatedAt": "2027-01-02T16:29:58.314Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 71,
-    "price": 36.88,
-    "updatedAt": "2027-01-02T16:30:30.294Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 72,
-    "price": 36.65,
-    "updatedAt": "2027-01-02T16:31:04.344Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 73,
-    "price": 36.52,
-    "updatedAt": "2027-01-02T16:31:50.152Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 74,
-    "price": 36.51,
-    "updatedAt": "2027-01-02T16:32:35.913Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 75,
-    "price": 36.53,
-    "updatedAt": "2027-01-02T16:33:40.978Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 76,
-    "price": 36.69,
-    "updatedAt": "2027-01-02T16:35:02.527Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 77,
-    "price": 36.78,
-    "updatedAt": "2027-01-02T16:36:30.992Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 78,
-    "price": 36.92,
-    "updatedAt": "2027-01-02T16:36:38.485Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 79,
-    "price": 36.75,
-    "updatedAt": "2027-01-02T16:36:50.189Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 80,
-    "price": 37.04,
-    "updatedAt": "2027-01-02T16:37:02.378Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 81,
-    "price": 36.85,
-    "updatedAt": "2027-01-02T16:37:29.233Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 82,
-    "price": 36.72,
-    "updatedAt": "2027-01-02T16:37:44.073Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 83,
-    "price": 36.77,
-    "updatedAt": "2027-01-02T16:37:59.182Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 84,
-    "price": 36.56,
-    "updatedAt": "2027-01-02T16:38:18.347Z"
-  },
-  {
-    "assetId": "PETR4",
-    "sequence": 85,
-    "price": 36.73,
-    "updatedAt": "2027-01-02T16:38:40.751Z"
-  },
-  {
-    "assetId": "PETRA45",
+    "assetId": "TSLA",
     "sequence": 34,
-    "price": 2.01,
-    "updatedAt": "2026-12-26T02:03:34.472Z"
+    "price": 320.62,
+    "updatedAt": "2027-01-02T16:45:26.548Z"
   },
   {
-    "assetId": "PETRA45",
+    "assetId": "TSLA",
     "sequence": 35,
-    "price": 2.02,
-    "updatedAt": "2026-12-26T02:03:36.473Z"
+    "price": 319.15,
+    "updatedAt": "2027-01-02T16:49:17.804Z"
   },
   {
-    "assetId": "PETRA45",
+    "assetId": "TSLA",
     "sequence": 36,
-    "price": 2.04,
-    "updatedAt": "2026-12-26T02:03:38.485Z"
+    "price": 321.48,
+    "updatedAt": "2027-01-02T16:49:35.374Z"
   },
   {
-    "assetId": "PETRA45",
+    "assetId": "TSLA",
     "sequence": 37,
-    "price": 2.06,
-    "updatedAt": "2026-12-26T02:03:40.489Z"
+    "price": 322.28,
+    "updatedAt": "2027-01-02T16:53:19.839Z"
   },
   {
-    "assetId": "PETRA45",
+    "assetId": "TSLA",
     "sequence": 38,
-    "price": 2.06,
-    "updatedAt": "2026-12-26T02:03:42.500Z"
+    "price": 319.1,
+    "updatedAt": "2027-01-02T16:55:37.653Z"
   },
   {
-    "assetId": "PETRA45",
+    "assetId": "TSLA",
     "sequence": 39,
-    "price": 2.07,
-    "updatedAt": "2026-12-26T02:03:44.511Z"
+    "price": 322.88,
+    "updatedAt": "2027-01-02T16:55:59.039Z"
   },
   {
-    "assetId": "PETRA45",
+    "assetId": "TSLA",
     "sequence": 40,
-    "price": 2.06,
-    "updatedAt": "2026-12-26T02:03:46.527Z"
+    "price": 324.91,
+    "updatedAt": "2027-01-02T16:56:22.915Z"
   },
   {
-    "assetId": "PETRA45",
+    "assetId": "TSLA",
     "sequence": 41,
-    "price": 2.04,
-    "updatedAt": "2026-12-26T02:03:48.536Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 42,
-    "price": 2.05,
-    "updatedAt": "2026-12-26T02:03:50.545Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 43,
-    "price": 2.05,
-    "updatedAt": "2026-12-26T02:03:52.554Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 44,
-    "price": 2.05,
-    "updatedAt": "2026-12-26T02:03:54.564Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 45,
-    "price": 2.02,
-    "updatedAt": "2026-12-26T02:03:56.571Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 46,
-    "price": 2,
-    "updatedAt": "2026-12-26T02:03:58.572Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 47,
-    "price": 1.99,
-    "updatedAt": "2026-12-26T02:04:00.580Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 48,
-    "price": 2.02,
-    "updatedAt": "2026-12-26T02:04:02.593Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 49,
-    "price": 1.99,
-    "updatedAt": "2026-12-26T02:04:04.598Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 50,
-    "price": 1.99,
-    "updatedAt": "2026-12-26T02:04:06.601Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 51,
-    "price": 1.99,
-    "updatedAt": "2026-12-26T02:04:08.611Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 52,
-    "price": 1.99,
-    "updatedAt": "2026-12-26T02:04:10.625Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 53,
-    "price": 2,
-    "updatedAt": "2026-12-26T02:04:12.626Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 54,
-    "price": 2.02,
-    "updatedAt": "2026-12-26T02:04:14.633Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 55,
-    "price": 2.01,
-    "updatedAt": "2026-12-26T02:04:16.639Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 56,
-    "price": 1.99,
-    "updatedAt": "2026-12-26T02:04:18.644Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 57,
-    "price": 1.99,
-    "updatedAt": "2026-12-26T02:04:20.655Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 58,
-    "price": 2.02,
-    "updatedAt": "2026-12-26T02:04:22.661Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 59,
-    "price": 2.03,
-    "updatedAt": "2026-12-26T02:04:24.675Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 60,
-    "price": 2.03,
-    "updatedAt": "2026-12-26T02:04:26.676Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 61,
-    "price": 2.02,
-    "updatedAt": "2027-01-02T16:25:55.467Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 62,
-    "price": 2.03,
-    "updatedAt": "2027-01-02T16:26:14.373Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 63,
-    "price": 2.04,
-    "updatedAt": "2027-01-02T16:26:30.350Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 64,
-    "price": 2.05,
-    "updatedAt": "2027-01-02T16:26:46.195Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 65,
-    "price": 2.07,
-    "updatedAt": "2027-01-02T16:28:20.654Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 66,
-    "price": 2.06,
-    "updatedAt": "2027-01-02T16:28:52.849Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 67,
-    "price": 2.03,
-    "updatedAt": "2027-01-02T16:29:25.511Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 68,
-    "price": 2,
-    "updatedAt": "2027-01-02T16:29:59.266Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 69,
-    "price": 2.02,
-    "updatedAt": "2027-01-02T16:30:27.014Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 70,
-    "price": 1.99,
-    "updatedAt": "2027-01-02T16:30:53.937Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 71,
-    "price": 1.98,
-    "updatedAt": "2027-01-02T16:31:42.638Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 72,
-    "price": 1.97,
-    "updatedAt": "2027-01-02T16:32:33.741Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 73,
-    "price": 1.96,
-    "updatedAt": "2027-01-02T16:33:34.475Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 74,
-    "price": 1.95,
-    "updatedAt": "2027-01-02T16:34:43.591Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 75,
-    "price": 1.95,
-    "updatedAt": "2027-01-02T16:36:31.159Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 76,
-    "price": 1.94,
-    "updatedAt": "2027-01-02T16:36:39.167Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 77,
-    "price": 1.93,
-    "updatedAt": "2027-01-02T16:36:50.875Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 78,
-    "price": 1.93,
-    "updatedAt": "2027-01-02T16:37:03.292Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 79,
-    "price": 1.92,
-    "updatedAt": "2027-01-02T16:37:30.032Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 80,
-    "price": 1.95,
-    "updatedAt": "2027-01-02T16:37:45.016Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 81,
-    "price": 1.96,
-    "updatedAt": "2027-01-02T16:38:03.993Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 82,
-    "price": 1.94,
-    "updatedAt": "2027-01-02T16:38:20.631Z"
-  },
-  {
-    "assetId": "PETRA45",
-    "sequence": 83,
-    "price": 1.91,
-    "updatedAt": "2027-01-02T16:38:41.886Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 0,
-    "price": 225.35,
-    "updatedAt": "2026-12-30T19:15:10.508Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 1,
-    "price": 224.49,
-    "updatedAt": "2027-01-02T16:25:54.291Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 2,
-    "price": 223.46,
-    "updatedAt": "2027-01-02T16:25:56.309Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 3,
-    "price": 222.34,
-    "updatedAt": "2027-01-02T16:26:21.011Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 4,
-    "price": 222.14,
-    "updatedAt": "2027-01-02T16:26:36.591Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 5,
-    "price": 223.45,
-    "updatedAt": "2027-01-02T16:26:51.826Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 6,
-    "price": 223.63,
-    "updatedAt": "2027-01-02T16:28:22.781Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 7,
-    "price": 222.81,
-    "updatedAt": "2027-01-02T16:28:53.983Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 8,
-    "price": 222.98,
-    "updatedAt": "2027-01-02T16:29:26.337Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 9,
-    "price": 221.72,
-    "updatedAt": "2027-01-02T16:30:00.249Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 10,
-    "price": 221.63,
-    "updatedAt": "2027-01-02T16:30:33.841Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 11,
-    "price": 222,
-    "updatedAt": "2027-01-02T16:31:07.934Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 12,
-    "price": 222.23,
-    "updatedAt": "2027-01-02T16:32:02.232Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 13,
-    "price": 222.58,
-    "updatedAt": "2027-01-02T16:33:04.493Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 14,
-    "price": 223.95,
-    "updatedAt": "2027-01-02T16:33:59.060Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 15,
-    "price": 224.68,
-    "updatedAt": "2027-01-02T16:35:25.709Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 16,
-    "price": 225.56,
-    "updatedAt": "2027-01-02T16:36:29.203Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 17,
-    "price": 226.74,
-    "updatedAt": "2027-01-02T16:36:31.353Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 18,
-    "price": 227.95,
-    "updatedAt": "2027-01-02T16:36:39.680Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 19,
-    "price": 227.1,
-    "updatedAt": "2027-01-02T16:36:51.578Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 20,
-    "price": 226.21,
-    "updatedAt": "2027-01-02T16:37:03.994Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 21,
-    "price": 227.42,
-    "updatedAt": "2027-01-02T16:37:30.969Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 22,
-    "price": 226.77,
-    "updatedAt": "2027-01-02T16:37:45.792Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 23,
-    "price": 227.14,
-    "updatedAt": "2027-01-02T16:38:04.740Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 24,
-    "price": 226.54,
-    "updatedAt": "2027-01-02T16:38:21.847Z"
-  },
-  {
-    "assetId": "AAPL",
-    "sequence": 25,
-    "price": 225.47,
-    "updatedAt": "2027-01-02T16:38:42.623Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 0,
-    "price": 13.53,
-    "updatedAt": "2026-12-30T19:14:42.348Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 1,
-    "price": 13.66,
-    "updatedAt": "2027-01-02T16:25:55.596Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 2,
-    "price": 13.64,
-    "updatedAt": "2027-01-02T16:26:15.817Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 3,
-    "price": 13.76,
-    "updatedAt": "2027-01-02T16:26:31.220Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 4,
-    "price": 13.79,
-    "updatedAt": "2027-01-02T16:26:47.023Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 5,
-    "price": 13.84,
-    "updatedAt": "2027-01-02T16:28:19.919Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 6,
-    "price": 13.94,
-    "updatedAt": "2027-01-02T16:28:49.841Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 7,
-    "price": 13.97,
-    "updatedAt": "2027-01-02T16:29:21.961Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 8,
-    "price": 14,
-    "updatedAt": "2027-01-02T16:29:57.460Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 9,
-    "price": 14.02,
-    "updatedAt": "2027-01-02T16:30:29.449Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 10,
-    "price": 13.97,
-    "updatedAt": "2027-01-02T16:30:55.795Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 11,
-    "price": 13.9,
-    "updatedAt": "2027-01-02T16:31:48.742Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 12,
-    "price": 13.8,
-    "updatedAt": "2027-01-02T16:32:34.889Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 13,
-    "price": 13.71,
-    "updatedAt": "2027-01-02T16:33:35.887Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 14,
-    "price": 13.6,
-    "updatedAt": "2027-01-02T16:34:45.743Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 15,
-    "price": 13.55,
-    "updatedAt": "2027-01-02T16:36:31.353Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 16,
-    "price": 13.63,
-    "updatedAt": "2027-01-02T16:36:40.395Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 17,
-    "price": 13.55,
-    "updatedAt": "2027-01-02T16:36:52.439Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 18,
-    "price": 13.64,
-    "updatedAt": "2027-01-02T16:37:04.771Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 19,
-    "price": 13.76,
-    "updatedAt": "2027-01-02T16:37:31.574Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 20,
-    "price": 13.8,
-    "updatedAt": "2027-01-02T16:37:46.501Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 21,
-    "price": 13.75,
-    "updatedAt": "2027-01-02T16:38:05.300Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 22,
-    "price": 13.63,
-    "updatedAt": "2027-01-02T16:38:22.741Z"
-  },
-  {
-    "assetId": "ROXO34",
-    "sequence": 23,
-    "price": 13.59,
-    "updatedAt": "2027-01-02T16:38:43.379Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 0,
-    "price": 67.02,
-    "updatedAt": "2026-12-30T19:14:58.455Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 1,
-    "price": 67.45,
-    "updatedAt": "2027-01-02T16:25:54.407Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 2,
-    "price": 67.38,
-    "updatedAt": "2027-01-02T16:25:56.540Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 3,
-    "price": 67.43,
-    "updatedAt": "2027-01-02T16:26:21.845Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 4,
-    "price": 67.61,
-    "updatedAt": "2027-01-02T16:26:37.370Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 5,
-    "price": 67.21,
-    "updatedAt": "2027-01-02T16:26:52.548Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 6,
-    "price": 67.5,
-    "updatedAt": "2027-01-02T16:28:34.723Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 7,
-    "price": 67.63,
-    "updatedAt": "2027-01-02T16:29:02.354Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 8,
-    "price": 67.72,
-    "updatedAt": "2027-01-02T16:29:34.173Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 9,
-    "price": 67.52,
-    "updatedAt": "2027-01-02T16:30:13.363Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 10,
-    "price": 67.74,
-    "updatedAt": "2027-01-02T16:30:42.901Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 11,
-    "price": 67.83,
-    "updatedAt": "2027-01-02T16:31:16.924Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 12,
-    "price": 68.25,
-    "updatedAt": "2027-01-02T16:32:16.341Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 13,
-    "price": 67.91,
-    "updatedAt": "2027-01-02T16:33:19.563Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 14,
-    "price": 67.5,
-    "updatedAt": "2027-01-02T16:34:20.770Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 15,
-    "price": 67.34,
-    "updatedAt": "2027-01-02T16:35:47.782Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 16,
-    "price": 66.91,
-    "updatedAt": "2027-01-02T16:36:29.403Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 17,
-    "price": 66.95,
-    "updatedAt": "2027-01-02T16:36:31.519Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 18,
-    "price": 67.04,
-    "updatedAt": "2027-01-02T16:36:41.060Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 19,
-    "price": 66.81,
-    "updatedAt": "2027-01-02T16:36:53.143Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 20,
-    "price": 66.52,
-    "updatedAt": "2027-01-02T16:37:05.486Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 21,
-    "price": 66.2,
-    "updatedAt": "2027-01-02T16:37:32.382Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 22,
-    "price": 66.41,
-    "updatedAt": "2027-01-02T16:37:47.217Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 23,
-    "price": 66.58,
-    "updatedAt": "2027-01-02T16:38:05.869Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 24,
-    "price": 66.4,
-    "updatedAt": "2027-01-02T16:38:24.572Z"
-  },
-  {
-    "assetId": "AAPL34",
-    "sequence": 25,
-    "price": 66.57,
-    "updatedAt": "2027-01-02T16:38:44.128Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 0,
-    "price": 10.76,
-    "updatedAt": "2026-12-30T19:15:04.489Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 1,
-    "price": 10.76,
-    "updatedAt": "2027-01-02T16:25:54.521Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 2,
-    "price": 10.7,
-    "updatedAt": "2027-01-02T16:25:58.468Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 3,
-    "price": 10.75,
-    "updatedAt": "2027-01-02T16:26:22.544Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 4,
-    "price": 10.82,
-    "updatedAt": "2027-01-02T16:26:38.081Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 5,
-    "price": 10.87,
-    "updatedAt": "2027-01-02T16:26:53.157Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 6,
-    "price": 10.83,
-    "updatedAt": "2027-01-02T16:28:25.465Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 7,
-    "price": 10.91,
-    "updatedAt": "2027-01-02T16:28:59.352Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 8,
-    "price": 10.86,
-    "updatedAt": "2027-01-02T16:29:27.968Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 9,
-    "price": 10.79,
-    "updatedAt": "2027-01-02T16:30:03.318Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 10,
-    "price": 10.86,
-    "updatedAt": "2027-01-02T16:30:35.757Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 11,
-    "price": 10.87,
-    "updatedAt": "2027-01-02T16:31:12.604Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 12,
-    "price": 10.92,
-    "updatedAt": "2027-01-02T16:32:09.706Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 13,
-    "price": 10.89,
-    "updatedAt": "2027-01-02T16:33:12.513Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 14,
-    "price": 10.93,
-    "updatedAt": "2027-01-02T16:34:14.044Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 15,
-    "price": 10.93,
-    "updatedAt": "2027-01-02T16:35:45.564Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 16,
-    "price": 11,
-    "updatedAt": "2027-01-02T16:36:29.575Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 17,
-    "price": 10.95,
-    "updatedAt": "2027-01-02T16:36:32.243Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 18,
-    "price": 10.97,
-    "updatedAt": "2027-01-02T16:36:41.790Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 19,
-    "price": 10.91,
-    "updatedAt": "2027-01-02T16:36:53.687Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 20,
-    "price": 10.91,
-    "updatedAt": "2027-01-02T16:37:06.420Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 21,
-    "price": 10.99,
-    "updatedAt": "2027-01-02T16:37:33.387Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 22,
-    "price": 11.03,
-    "updatedAt": "2027-01-02T16:37:47.789Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 23,
-    "price": 11.06,
-    "updatedAt": "2027-01-02T16:38:06.599Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 24,
-    "price": 11.02,
-    "updatedAt": "2027-01-02T16:38:25.562Z"
-  },
-  {
-    "assetId": "B3SA3",
-    "sequence": 25,
-    "price": 11.07,
-    "updatedAt": "2027-01-02T16:38:45.464Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 0,
-    "price": 28.6,
-    "updatedAt": "2026-12-30T19:15:08.506Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 1,
-    "price": 28.69,
-    "updatedAt": "2027-01-02T16:25:55.605Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 2,
-    "price": 28.62,
-    "updatedAt": "2027-01-02T16:26:16.932Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 3,
-    "price": 28.69,
-    "updatedAt": "2027-01-02T16:26:31.989Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 4,
-    "price": 28.84,
-    "updatedAt": "2027-01-02T16:26:47.812Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 5,
-    "price": 28.73,
-    "updatedAt": "2027-01-02T16:28:31.546Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 6,
-    "price": 28.65,
-    "updatedAt": "2027-01-02T16:29:00.275Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 7,
-    "price": 28.5,
-    "updatedAt": "2027-01-02T16:29:30.477Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 8,
-    "price": 28.55,
-    "updatedAt": "2027-01-02T16:30:04.277Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 9,
-    "price": 28.43,
-    "updatedAt": "2027-01-02T16:30:34.735Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 10,
-    "price": 28.41,
-    "updatedAt": "2027-01-02T16:31:07.021Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 11,
-    "price": 28.53,
-    "updatedAt": "2027-01-02T16:31:51.849Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 12,
-    "price": 28.56,
-    "updatedAt": "2027-01-02T16:32:47.820Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 13,
-    "price": 28.67,
-    "updatedAt": "2027-01-02T16:33:50.167Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 14,
-    "price": 28.64,
-    "updatedAt": "2027-01-02T16:35:19.849Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 15,
-    "price": 28.49,
-    "updatedAt": "2027-01-02T16:36:32.567Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 16,
-    "price": 28.46,
-    "updatedAt": "2027-01-02T16:36:42.625Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 17,
-    "price": 28.53,
-    "updatedAt": "2027-01-02T16:36:54.396Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 18,
-    "price": 28.62,
-    "updatedAt": "2027-01-02T16:37:07.155Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 19,
-    "price": 28.73,
-    "updatedAt": "2027-01-02T16:37:34.231Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 20,
-    "price": 28.57,
-    "updatedAt": "2027-01-02T16:37:48.343Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 21,
-    "price": 28.53,
-    "updatedAt": "2027-01-02T16:38:07.304Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 22,
-    "price": 28.47,
-    "updatedAt": "2027-01-02T16:38:27.309Z"
-  },
-  {
-    "assetId": "SANB11",
-    "sequence": 23,
-    "price": 28.31,
-    "updatedAt": "2027-01-02T16:38:46.418Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 0,
-    "price": 128.46,
-    "updatedAt": "2026-12-30T19:14:48.413Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 1,
-    "price": 128.84,
-    "updatedAt": "2027-01-02T16:25:54.643Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 2,
-    "price": 128.66,
-    "updatedAt": "2027-01-02T16:25:59.972Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 3,
-    "price": 129.05,
-    "updatedAt": "2027-01-02T16:26:23.360Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 4,
-    "price": 129.46,
-    "updatedAt": "2027-01-02T16:26:38.825Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 5,
-    "price": 129.89,
-    "updatedAt": "2027-01-02T16:26:53.746Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 6,
-    "price": 129.71,
-    "updatedAt": "2027-01-02T16:28:42.573Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 7,
-    "price": 129.4,
-    "updatedAt": "2027-01-02T16:29:09.533Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 8,
-    "price": 129.18,
-    "updatedAt": "2027-01-02T16:29:40.300Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 9,
-    "price": 128.95,
-    "updatedAt": "2027-01-02T16:30:18.256Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 10,
-    "price": 129.12,
-    "updatedAt": "2027-01-02T16:30:49.163Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 11,
-    "price": 129.06,
-    "updatedAt": "2027-01-02T16:31:35.062Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 12,
-    "price": 128.73,
-    "updatedAt": "2027-01-02T16:32:20.519Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 13,
-    "price": 128.08,
-    "updatedAt": "2027-01-02T16:33:18.483Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 14,
-    "price": 127.82,
-    "updatedAt": "2027-01-02T16:34:22.235Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 15,
-    "price": 127.53,
-    "updatedAt": "2027-01-02T16:35:53.031Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 16,
-    "price": 127.86,
-    "updatedAt": "2027-01-02T16:36:29.755Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 17,
-    "price": 127.29,
-    "updatedAt": "2027-01-02T16:36:32.592Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 18,
-    "price": 127.47,
-    "updatedAt": "2027-01-02T16:36:43.364Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 19,
-    "price": 127.99,
-    "updatedAt": "2027-01-02T16:36:55.252Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 20,
-    "price": 127.37,
-    "updatedAt": "2027-01-02T16:37:08.049Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 21,
-    "price": 127.24,
-    "updatedAt": "2027-01-02T16:37:35.033Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 22,
-    "price": 127.5,
-    "updatedAt": "2027-01-02T16:37:49.076Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 23,
-    "price": 128.12,
-    "updatedAt": "2027-01-02T16:38:08.032Z"
-  },
-  {
-    "assetId": "BOVA11",
-    "sequence": 24,
-    "price": 128.37,
-    "updatedAt": "2027-01-02T16:38:28.118Z"
-  },
+    "price": 325.52,
+    "updatedAt": "2027-01-02T16:57:14.414Z"
+  }
+]

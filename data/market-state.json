@@ -1,20 +1,20 @@
 {
   "assetId": "SIM",
-  "currentPrice": 96.17,
-  "sequence": 8272,
+  "currentPrice": 95.91,
+  "sequence": 8276,
   "totalVolume": 22764160.06,
   "buyVolume": 11364327.16,
   "sellVolume": 11399832.9,
   "latestMarketEvent": {
-    "eventId": "6b718a6e-303a-4d25-a71e-e07544cbe070",
+    "eventId": "6df77477-3f80-4ec1-9669-fc468bec1a18",
     "assetId": "SIM",
-    "category": "Inflação",
-    "title": "Inflação desacelera",
-    "description": "Alívio inflacionário melhora o apetite por risco.",
-    "impactPercent": 0.6135,
-    "occurredAt": "2027-01-02T16:38:44.867Z"
+    "category": "Guerra",
+    "title": "Acordo de cessar-fogo",
+    "description": "Redução da tensão geopolítica favorece os ativos.",
+    "impactPercent": 1.0718,
+    "occurredAt": "2027-01-02T16:44:38.398Z"
   },
-  "nextMarketEventAt": "2027-01-02T16:40:32.698Z",
+  "nextMarketEventAt": "2027-01-02T16:45:41.780Z",
   "syncRevision": 7219,
-  "updatedAt": "2027-01-02T16:38:44.867Z"
+  "updatedAt": "2027-01-02T16:44:38.398Z"
 }

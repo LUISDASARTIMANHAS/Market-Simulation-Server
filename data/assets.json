@@ -6,19 +6,15 @@
     "description": "Ativo fictício operacional usado pelo simulador de mercado.",
     "categorySlug": "stocks",
     "assetType": "simulated",
-    "providerType": null,
     "market": "",
     "instrumentClass": "",
     "quoteCurrency": "USD",
     "referencePrice": 0,
-    "volatility": null,
-    "underlyingAsset": null,
-    "optionDetails": null,
     "dataSource": "simulated",
     "operationalStatus": "active",
-    "currentPrice": 95.58,
+    "currentPrice": 97.03,
     "createdAt": "2027-01-02T16:16:17.741Z",
-    "updatedAt": "2027-01-02T16:37:10.848Z",
+    "updatedAt": "2027-01-02T16:56:48.024Z",
     "ativo": true
   },
   {
@@ -38,9 +34,9 @@
     "optionDetails": null,
     "dataSource": "simulated",
     "operationalStatus": "active",
-    "currentPrice": 226.54,
+    "currentPrice": 226.62,
     "createdAt": "2026-12-25T23:31:08.475Z",
-    "updatedAt": "2027-01-02T16:38:21.847Z",
+    "updatedAt": "2027-01-02T16:56:34.177Z",
     "ativo": true
   },
   {
@@ -60,9 +56,9 @@
     "optionDetails": null,
     "dataSource": "simulated",
     "operationalStatus": "active",
-    "currentPrice": 66.4,
+    "currentPrice": 66.47,
     "createdAt": "2026-12-25T23:31:08.475Z",
-    "updatedAt": "2027-01-02T16:38:24.572Z",
+    "updatedAt": "2027-01-02T16:56:40.550Z",
     "ativo": true
   },
   {
@@ -82,9 +78,9 @@
     "optionDetails": null,
     "dataSource": "simulated",
     "operationalStatus": "active",
-    "currentPrice": 11.02,
+    "currentPrice": 11.07,
     "createdAt": "2026-12-25T23:31:08.475Z",
-    "updatedAt": "2027-01-02T16:38:25.562Z",
+    "updatedAt": "2027-01-02T16:56:44.456Z",
     "ativo": true
   },
   {
@@ -104,9 +100,9 @@
     "optionDetails": null,
     "dataSource": "simulated",
     "operationalStatus": "active",
-    "currentPrice": 128.37,
+    "currentPrice": 124.37,
     "createdAt": "2026-12-25T23:31:08.475Z",
-    "updatedAt": "2027-01-02T16:38:28.118Z",
+    "updatedAt": "2027-01-02T16:56:45.577Z",
     "ativo": true
   },
   {
@@ -126,9 +122,9 @@
     "optionDetails": null,
     "dataSource": "simulated",
     "operationalStatus": "active",
-    "currentPrice": 155.77,
+    "currentPrice": 155.63,
     "createdAt": "2026-12-25T23:31:08.475Z",
-    "updatedAt": "2027-01-02T16:38:29.310Z",
+    "updatedAt": "2027-01-02T16:56:48.593Z",
     "ativo": true
   },
   {
@@ -148,9 +144,9 @@
     "optionDetails": null,
     "dataSource": "simulated",
     "operationalStatus": "active",
-    "currentPrice": 34.45,
+    "currentPrice": 34.64,
     "createdAt": "2026-12-25T23:31:08.475Z",
-    "updatedAt": "2027-01-02T16:38:30.500Z",
+    "updatedAt": "2027-01-02T16:56:53.944Z",
     "ativo": true
   },
   {
@@ -170,9 +166,9 @@
     "optionDetails": null,
     "dataSource": "simulated",
     "operationalStatus": "active",
-    "currentPrice": 367.55,
+    "currentPrice": 362.68,
     "createdAt": "2026-12-25T23:31:08.475Z",
-    "updatedAt": "2027-01-02T16:38:31.456Z",
+    "updatedAt": "2027-01-02T16:57:08.709Z",
     "ativo": true
   },
   {
@@ -192,9 +188,9 @@
     "optionDetails": null,
     "dataSource": "simulated",
     "operationalStatus": "active",
-    "currentPrice": 145.46,
+    "currentPrice": 144.54,
     "createdAt": "2026-12-25T23:31:08.475Z",
-    "updatedAt": "2027-01-02T16:38:34.239Z",
+    "updatedAt": "2027-01-02T16:56:24.375Z",
     "ativo": true
   },
   {
@@ -214,9 +210,9 @@
     "optionDetails": null,
     "dataSource": "simulated",
     "operationalStatus": "active",
-    "currentPrice": 100.47,
+    "currentPrice": 101.63,
     "createdAt": "2026-12-25T23:31:08.475Z",
-    "updatedAt": "2027-01-02T16:38:37.050Z",
+    "updatedAt": "2027-01-02T16:56:28.567Z",
     "ativo": true
   },
   {
@@ -236,9 +232,9 @@
     "optionDetails": null,
     "dataSource": "simulated",
     "operationalStatus": "active",
-    "currentPrice": 13.25,
+    "currentPrice": 12.88,
     "createdAt": "2026-12-25T23:31:08.475Z",
-    "updatedAt": "2027-01-02T16:38:39.484Z",
+    "updatedAt": "2027-01-02T16:56:32.557Z",
     "ativo": true
   },
   {
@@ -258,9 +254,9 @@
     "optionDetails": null,
     "dataSource": "simulated",
     "operationalStatus": "active",
-    "currentPrice": 36.73,
+    "currentPrice": 37.76,
     "createdAt": "2026-12-25T23:31:08.475Z",
-    "updatedAt": "2027-01-02T16:38:40.751Z",
+    "updatedAt": "2027-01-02T16:56:42.371Z",
     "ativo": true
   },
   {
@@ -287,9 +283,9 @@
     },
     "dataSource": "simulated",
     "operationalStatus": "active",
-    "currentPrice": 1.94,
+    "currentPrice": 1.76,
     "createdAt": "2026-12-25T23:31:08.475Z",
-    "updatedAt": "2027-01-02T16:38:20.631Z",
+    "updatedAt": "2027-01-02T16:56:38.863Z",
     "ativo": true
   },
   {
@@ -309,9 +305,9 @@
     "optionDetails": null,
     "dataSource": "simulated",
     "operationalStatus": "active",
-    "currentPrice": 13.63,
+    "currentPrice": 13.46,
     "createdAt": "2026-12-25T23:31:08.475Z",
-    "updatedAt": "2027-01-02T16:38:22.741Z",
+    "updatedAt": "2027-01-02T16:56:29.744Z",
     "ativo": true
   },
   {
@@ -331,9 +327,9 @@
     "optionDetails": null,
     "dataSource": "simulated",
     "operationalStatus": "active",
-    "currentPrice": 28.47,
+    "currentPrice": 28.83,
     "createdAt": "2026-12-25T23:31:08.475Z",
-    "updatedAt": "2027-01-02T16:38:27.309Z",
+    "updatedAt": "2027-01-02T16:56:26.111Z",
     "ativo": true
   },
   {
@@ -353,9 +349,9 @@
     "optionDetails": null,
     "dataSource": "simulated",
     "operationalStatus": "active",
-    "currentPrice": 322.56,
+    "currentPrice": 325.52,
     "createdAt": "2026-12-25T23:31:08.475Z",
-    "updatedAt": "2027-01-02T16:38:38.346Z",
+    "updatedAt": "2027-01-02T16:57:14.414Z",
     "ativo": true
   },
   {
@@ -375,9 +371,9 @@
     "optionDetails": null,
     "dataSource": "simulated",
     "operationalStatus": "active",
-    "currentPrice": 61.07,
+    "currentPrice": 60.62,
     "createdAt": "2026-12-25T23:31:08.475Z",
-    "updatedAt": "2027-01-02T16:38:36.112Z",
+    "updatedAt": "2027-01-02T16:57:12.982Z",
     "ativo": true
   },
   {
@@ -397,9 +393,9 @@
     "optionDetails": null,
     "dataSource": "simulated",
     "operationalStatus": "active",
-    "currentPrice": 62.5,
+    "currentPrice": 62.92,
     "createdAt": "2026-12-25T23:31:08.475Z",
-    "updatedAt": "2027-01-02T16:38:35.179Z",
+    "updatedAt": "2027-01-02T16:56:56.545Z",
     "ativo": true
   },
   {
@@ -419,9 +415,9 @@
     "optionDetails": null,
     "dataSource": "simulated",
     "operationalStatus": "active",
-    "currentPrice": 51.98,
+    "currentPrice": 52.32,
     "createdAt": "2026-12-25T23:31:08.475Z",
-    "updatedAt": "2027-01-02T16:38:33.424Z",
+    "updatedAt": "2027-01-02T16:56:48.022Z",
     "ativo": true
   }
 ]

@@ -419,6 +419,8 @@ Retorna o perfil da conta associada à chave de API informada, incluindo saldo e
 - **Rota**: `/api/account`
 - **Autenticação**: `Bearer <API_KEY>`
 
+Os lotes são paginados para limitar o tamanho da resposta. Use `positionsLimit` (padrão 100, máximo 100) e `positionsOffset` (padrão 0); `assetId` filtra os lotes por ticker. A resposta inclui `positionsPagination` com `offset`, `limit`, `total`, `hasMore` e `assetId`. Avance o offset pelo tamanho da página enquanto `hasMore` for `true`.
+
 #### Resposta de Sucesso (`200 OK`)
 ```json
 {

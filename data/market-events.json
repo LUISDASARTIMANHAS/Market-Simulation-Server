@@ -1,5 +1,41 @@
 [
   {
+    "eventId": "6df77477-3f80-4ec1-9669-fc468bec1a18",
+    "assetId": "SIM",
+    "category": "Guerra",
+    "title": "Acordo de cessar-fogo",
+    "description": "Redução da tensão geopolítica favorece os ativos.",
+    "impactPercent": 1.0718,
+    "occurredAt": "2027-01-02T16:44:38.398Z"
+  },
+  {
+    "eventId": "85d137a1-61af-43b7-92c8-458e60760770",
+    "assetId": "SIM",
+    "category": "Guerra",
+    "title": "Escalada de conflito",
+    "description": "Aumento da tensão geopolítica pressiona os ativos.",
+    "impactPercent": -0.6539,
+    "occurredAt": "2027-01-02T16:43:16.875Z"
+  },
+  {
+    "eventId": "c9ec27b5-1261-4717-8de2-be43c7c413a4",
+    "assetId": "SIM",
+    "category": "Emprego",
+    "title": "Mercado de trabalho enfraquece",
+    "description": "Sinais de desaceleração aumentam a cautela dos investidores.",
+    "impactPercent": -0.3699,
+    "occurredAt": "2027-01-02T16:41:57.847Z"
+  },
+  {
+    "eventId": "752730c6-2976-4356-800e-c3b640a7fb74",
+    "assetId": "SIM",
+    "category": "Política",
+    "title": "Instabilidade política",
+    "description": "Incerteza política aumenta a aversão ao risco.",
+    "impactPercent": -0.3198,
+    "occurredAt": "2027-01-02T16:40:36.055Z"
+  },
+  {
     "eventId": "6b718a6e-303a-4d25-a71e-e07544cbe070",
     "assetId": "SIM",
     "category": "Inflação",

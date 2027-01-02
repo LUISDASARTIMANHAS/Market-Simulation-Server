@@ -29,6 +29,9 @@ const elements = {
   allocAssetsBar: document.querySelector('#alloc-assets-bar'),
   positionsAssetFilter: document.querySelector('#positions-asset-filter'),
   positionsCount: document.querySelector('#positions-count'),
+  positionsPrev: document.querySelector('#positions-prev'),
+  positionsNext: document.querySelector('#positions-next'),
+  positionsPage: document.querySelector('#positions-page'),
   positionsList: document.querySelector('#positions-list'),
   accountHistory: document.querySelector('#account-history'),
   filterAll: document.querySelector('#filter-all'),
@@ -43,6 +46,8 @@ let currentAccount = null;
 let portfolioSummary = null;
 let tickerList = [];
 let selectedAssetFilter = new URLSearchParams(window.location.search).get('assetId') || '';
+let positionsOffset = 0;
+const positionsPageSize = 100;
 let rawHistory = [];
 let activeHistoryFilter = 'ALL';
 let refreshInProgress = false;
@@ -146,8 +151,22 @@ function renderPositions(account) {
   const filteredLots = selectedAssetFilter
     ? allLots.filter((lot) => lot.assetId === selectedAssetFilter)
     : allLots;
+  const pagination = account.positionsPagination || {
+    offset: positionsOffset,
+    limit: positionsPageSize,
+    total: filteredLots.length,
+    hasMore: false,
+  };
+  positionsOffset = pagination.offset;
 
-  if (elements.positionsCount) elements.positionsCount.textContent = filteredLots.length;
+  if (elements.positionsCount) elements.positionsCount.textContent = pagination.total;
+  if (elements.positionsPage) {
+    const first = pagination.total === 0 ? 0 : pagination.offset + 1;
+    const last = Math.min(pagination.offset + filteredLots.length, pagination.total);
+    elements.positionsPage.textContent = `${first}-${last} de ${pagination.total}`;
+  }
+  if (elements.positionsPrev) elements.positionsPrev.disabled = pagination.offset === 0;
+  if (elements.positionsNext) elements.positionsNext.disabled = !pagination.hasMore;
   elements.positionsList.replaceChildren();
 
   if (!filteredLots.length) {
@@ -155,9 +174,11 @@ function renderPositions(account) {
     const cell = document.createElement('td');
     cell.colSpan = 8;
     cell.className = 'empty-cell';
-    cell.textContent = allLots.length === 0
+    cell.textContent = pagination.total === 0 && !selectedAssetFilter
       ? 'Nenhum lote de ativo em custódia. Suas compras aparecerão aqui separadas por preço.'
-      : 'Nenhum lote encontrado para o ativo selecionado.';
+      : pagination.total === 0
+        ? 'Nenhum lote encontrado para o ativo selecionado.'
+        : 'Nenhum lote nesta pagina.';
     row.append(cell);
     elements.positionsList.append(row);
     return;
@@ -309,10 +330,21 @@ elements.filterSell.addEventListener('click', () => setHistoryFilter('SELL'));
 if (elements.positionsAssetFilter) {
   elements.positionsAssetFilter.addEventListener('change', () => {
     selectedAssetFilter = elements.positionsAssetFilter.value || '';
+    positionsOffset = 0;
     syncWalletSubnavLinks(selectedAssetFilter || 'SIM');
-    if (currentAccount) renderPositions(currentAccount);
+    refreshAll();
   });
 }
+
+elements.positionsPrev?.addEventListener('click', () => {
+  positionsOffset = Math.max(0, positionsOffset - positionsPageSize);
+  refreshAll();
+});
+
+elements.positionsNext?.addEventListener('click', () => {
+  positionsOffset += positionsPageSize;
+  refreshAll();
+});
 
 async function loadHistory() {
   try {
@@ -379,8 +411,13 @@ async function refreshAll() {
 
   refreshInProgress = true;
   try {
+    const accountQuery = new URLSearchParams({
+      positionsLimit: String(positionsPageSize),
+      positionsOffset: String(positionsOffset),
+    });
+    if (selectedAssetFilter) accountQuery.set('assetId', selectedAssetFilter);
     const [accountData] = await Promise.all([
-      request('/account'),
+      request(`/account?${accountQuery.toString()}`),
       loadTickers(),
       loadHistory(),
       loadPortfolioSummary(),

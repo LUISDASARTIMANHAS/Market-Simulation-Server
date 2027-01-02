@@ -209,6 +209,34 @@ for (const driver of ['postgres', 'mongo']) {
     });
   });
 
+  test(`${driver} shares cached asset reads between repository instances`, async () => {
+    await withTemporaryRepository(async (dataDir) => {
+      const { database } = createFakeDatabase(driver, {
+        asset: [{
+          assetId: 'SIM',
+          symbol: 'SIM',
+          currentPrice: 100,
+          createdAt: '2026-01-01T00:00:00.000Z',
+          updatedAt: '2026-01-01T00:00:00.000Z',
+        }],
+      });
+      const firstRepository = new MarketRepository(dataDir);
+      const secondRepository = new MarketRepository(dataDir);
+      firstRepository.configureDatabase(database, driver);
+      secondRepository.configureDatabase(database, driver);
+
+      await firstRepository.getAssets();
+      database.asset.findFilters.length = 0;
+      assert.equal((await secondRepository.getAssets())[0].currentPrice, 100);
+      assert.deepEqual(database.asset.findFilters, []);
+
+      await firstRepository.updateAssetPrice('SIM', 123, '2026-01-02T00:00:00.000Z');
+      database.asset.findFilters.length = 0;
+      assert.equal((await secondRepository.getAssets())[0].currentPrice, 123);
+      assert.deepEqual(database.asset.findFilters, []);
+    });
+  });
+
   test(`${driver} serializes history changes across repository instances`, async () => {
     await withTemporaryRepository(async (dataDir) => {
       const { database, tables } = createFakeDatabase(driver, {

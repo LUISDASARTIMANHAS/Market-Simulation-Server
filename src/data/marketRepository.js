@@ -181,7 +181,9 @@ const DATABASE_COLLECTIONS = {
 
 const DATABASE_CACHE_MARKER = 'market-simulation-json-cache-imported-v1';
 const DATABASE_IMPORT_BATCH_SIZE = 500;
+const DATABASE_ASSET_CACHE_TTL_MS = 5000;
 const databaseCollectionWriteQueues = new WeakMap();
+const databaseAssetReadCaches = new WeakMap();
 
 function getDatabaseCollectionWriteQueues(database) {
   let queues = databaseCollectionWriteQueues.get(database);
@@ -190,6 +192,20 @@ function getDatabaseCollectionWriteQueues(database) {
     databaseCollectionWriteQueues.set(database, queues);
   }
   return queues;
+}
+
+function getDatabaseAssetReadCache(database, dataDir) {
+  let caches = databaseAssetReadCaches.get(database);
+  if (!caches) {
+    caches = new Map();
+    databaseAssetReadCaches.set(database, caches);
+  }
+
+  const cacheKey = path.resolve(dataDir);
+  if (!caches.has(cacheKey)) {
+    caches.set(cacheKey, { records: null, refreshedAt: 0 });
+  }
+  return caches.get(cacheKey);
 }
 
 const toPlainRecord = (record) => JSON.parse(JSON.stringify(record));
@@ -264,6 +280,7 @@ export class MarketRepository {
     this.database = null;
     this.databaseDriver = null;
     this.databaseInitialization = null;
+    this.databaseAssetReadCache = null;
     this.collectionWriteQueues = new Map();
     this.paths = {
       categories: path.join(dataDir, 'categories.json'),
@@ -286,6 +303,13 @@ export class MarketRepository {
     this.databaseDriver = databaseDriver;
     this.databaseInitialization = null;
     this.collectionWriteQueues = getDatabaseCollectionWriteQueues(database);
+    this.databaseAssetReadCache = getDatabaseAssetReadCache(database, this.dataDir);
+  }
+
+  rememberAssetReadCache(records, refreshedAt = Date.now()) {
+    if (!this.databaseAssetReadCache) return;
+    this.databaseAssetReadCache.records = records.map(toPlainRecord);
+    this.databaseAssetReadCache.refreshedAt = refreshedAt;
   }
 
   async ensureDatabaseInitialized() {
@@ -470,11 +494,18 @@ export class MarketRepository {
     await this.ensureDatabaseInitialized();
     const pendingWrite = this.collectionWriteQueues.get(collectionName);
     if (pendingWrite) await pendingWrite;
+    if (collectionName === 'assets'
+      && this.databaseAssetReadCache.records
+      && Date.now() - this.databaseAssetReadCache.refreshedAt < DATABASE_ASSET_CACHE_TTL_MS) {
+      return this.databaseAssetReadCache.records;
+    }
+
     const records = await this.getDatabaseRecords(collectionName);
     if (!validators[collectionName](records)) {
       throw new Error(`Invalid database data for ${collectionName}.`);
     }
     await this.writeCacheIfChanged(collectionName, records, validators[collectionName], fallback);
+    if (collectionName === 'assets') this.rememberAssetReadCache(records);
     return records;
   }
 
@@ -499,6 +530,7 @@ export class MarketRepository {
     await this.enqueueCollectionWrite(collectionName, async () => {
       await this.writeDatabaseCollection(collectionName, records);
       await this.writeCacheIfChanged(collectionName, records, validator);
+      if (collectionName === 'assets') this.rememberAssetReadCache(records);
     });
   }
 
@@ -826,11 +858,13 @@ export class MarketRepository {
 
         const cachedAssets = await readJson(this.paths.assets, null);
         if (cachedAssets === null) {
+          const databaseAssets = await this.getDatabaseRecords('assets');
           await this.writeCacheIfChanged(
             'assets',
-            await this.getDatabaseRecords('assets'),
+            databaseAssets,
             validators.assets,
           );
+          this.rememberAssetReadCache(databaseAssets);
           return new asset(updatedAsset);
         }
         if (!Array.isArray(cachedAssets)) {
@@ -842,6 +876,10 @@ export class MarketRepository {
         if (cachedIndex === -1) nextAssets.push(updatedAsset);
         else nextAssets[cachedIndex] = updatedAsset;
         await writeJson(this.paths.assets, nextAssets, validators.assets);
+        const refreshedAt = this.databaseAssetReadCache.records
+          ? this.databaseAssetReadCache.refreshedAt
+          : 0;
+        this.rememberAssetReadCache(nextAssets, refreshedAt);
         return new asset(updatedAsset);
       });
     }

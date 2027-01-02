@@ -3,11 +3,27 @@ import { marketSimulator } from '../services/marketSimulator.js';
 import { requireApiAccount } from './routeMiddleware.js';
 
 const router = Router();
+const ACCOUNT_POSITION_PAGE_SIZE = 100;
 
 router.get('/', requireApiAccount, (req, res) => {
+  const requestedLimit = Number(req.query.positionsLimit);
+  const positionsLimit = Number.isSafeInteger(requestedLimit) && requestedLimit > 0
+    ? Math.min(requestedLimit, ACCOUNT_POSITION_PAGE_SIZE)
+    : ACCOUNT_POSITION_PAGE_SIZE;
+  const requestedOffset = Number(req.query.positionsOffset);
+  const positionsOffset = Number.isSafeInteger(requestedOffset) && requestedOffset >= 0
+    ? requestedOffset
+    : 0;
+  const assetId = typeof req.query.assetId === 'string' ? req.query.assetId.trim() : null;
   return res.status(200).json({
     success: true,
-    data: { account: marketSimulator.getAccount(req.marketAccountId) },
+    data: {
+      account: marketSimulator.getAccount(req.marketAccountId, {
+        positionsLimit,
+        positionsOffset,
+        assetId,
+      }),
+    },
   });
 });
 

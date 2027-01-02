@@ -695,7 +695,11 @@ class MarketSimulator {
    * @param {string} accountId - ID único da conta.
    * @returns {object | null} Dados públicos da conta ou null caso ela não exista.
    */
-  getAccount(accountId) {
+  getAccount(accountId, {
+    positionsLimit = Infinity,
+    positionsOffset = 0,
+    assetId = null,
+  } = {}) {
     // Recupera a conta pelo identificador informado.
     const account = this.accounts.get(accountId);
 
@@ -706,13 +710,39 @@ class MarketSimulator {
     const currentPrice = this.history[this.history.length - 1].price;
 
     // Inicializa o objeto que armazenará as posições agrupadas por ativo.
+    const offset = Number.isSafeInteger(positionsOffset) && positionsOffset > 0
+      ? positionsOffset
+      : 0;
+    const limit = Number.isSafeInteger(positionsLimit) && positionsLimit >= 0
+      ? positionsLimit
+      : Infinity;
+    const assetFilter = typeof assetId === "string" && assetId
+      ? assetId
+      : null;
+    const assetPositionGroups = Object.entries(account.positionsByAsset || {})
+      .filter(([positionAssetId]) => !assetFilter || positionAssetId === assetFilter);
+    const totalPositionCount =
+      (!assetFilter || assetFilter === "SIM" ? (account.positions || []).length : 0)
+      + assetPositionGroups.reduce(
+        (total, [, position]) => total + (position.positions || []).length,
+        0,
+      );
+    let positionCursor = 0;
+    const selectPositionPage = (items) => {
+      const start = Math.max(0, offset - positionCursor);
+      const end = Math.min(items.length, offset + limit - positionCursor);
+      positionCursor += items.length;
+      return end > start ? items.slice(start, end) : [];
+    };
+
+    const accountPositions = !assetFilter || assetFilter === "SIM"
+      ? selectPositionPage(account.positions || [])
+      : [];
     const positionsByAsset = {};
 
     // Percorre todas as posições agrupadas por identificador de ativo.
-    for (const [assetId, position] of Object.entries(
-      account.positionsByAsset || {},
-    )) {
-      positionsByAsset[assetId] = {
+    for (const [positionAssetId, position] of assetPositionGroups) {
+      positionsByAsset[positionAssetId] = {
         // Quantidade total do ativo mantida na conta.
         quantity: position.quantity,
 
@@ -723,12 +753,12 @@ class MarketSimulator {
         realizedProfit: position.realizedProfit || 0,
 
         // Processa individualmente cada lote de aquisição do ativo.
-        positions: (position.positions || []).map((lot) => {
+        positions: selectPositionPage(position.positions || []).map((lot) => {
           // Calcula o valor atual do lote.
           // Para o ativo SIM, utiliza a cotação atual; para os demais,
           // mantém o preço de compra como referência de valorização.
           const value = roundMoney(
-            lot.quantity * (assetId === "SIM" ? currentPrice : lot.buyPrice),
+            lot.quantity * (positionAssetId === "SIM" ? currentPrice : lot.buyPrice),
           );
 
           // Calcula o custo total de aquisição do lote.
@@ -752,7 +782,7 @@ class MarketSimulator {
     }
 
     // Processa as posições individuais da conta.
-    const positions = (account.positions || []).map((pos) => {
+    const positions = accountPositions.map((pos) => {
       // Calcula o valor atual da posição com base na cotação vigente.
       const currentValue = roundMoney(pos.quantity * currentPrice);
 
@@ -853,6 +883,13 @@ class MarketSimulator {
 
       // Posições agrupadas por identificador de ativo.
       positionsByAsset,
+      positionsPagination: {
+        offset,
+        limit: Number.isFinite(limit) ? limit : totalPositionCount,
+        total: totalPositionCount,
+        hasMore: offset + limit < totalPositionCount,
+        assetId: assetFilter,
+      },
     };
   }
 
