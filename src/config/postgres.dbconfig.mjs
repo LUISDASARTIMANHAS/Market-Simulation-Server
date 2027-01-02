@@ -1,5 +1,5 @@
 // modules\dbconfig.js
-const { createPostgresRepository } = require("npm-package-nodejs-utils-lda");
+import { createPostgresRepository } from "npm-package-nodejs-utils-lda";
 const DATABASE = "market-simulation-server";
 
 /**
@@ -14,7 +14,7 @@ const DATABASE = "market-simulation-server";
  */
 // function createPostgresRepository({ database, table, schema, idColumn })
 
-module.exports = {
+export default {
   account: createPostgresRepository({
     database: DATABASE,
     table: "account",

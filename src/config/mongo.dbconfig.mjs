@@ -1,5 +1,5 @@
 // modules\dbconfig.js
-const { createRepository } = require("npm-package-nodejs-utils-lda");
+import { createRepository } from "npm-package-nodejs-utils-lda";
 const DATABASE = "market-simulation-server";
 
 /**
@@ -14,7 +14,7 @@ const DATABASE = "market-simulation-server";
 // function createRepository({ database, collection })
 
 
-module.exports = {
+export default {
   account: createRepository({
     database: DATABASE,
     collection: "account",
