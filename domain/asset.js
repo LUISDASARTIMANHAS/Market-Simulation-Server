@@ -1,18 +1,44 @@
 export class asset {
-  constructor() {
-    this.assetId = "";
-    this.symbol = "";
-    this.name = "";
-    this.description = "";
-    this.categorySlug = "";
-    this.assetType = "";
-    this.quoteCurrency = "";
-    this.dataSource = "";
-    this.operationalStatus = "";
-    this.currentPrice = 0;
-    this.createdAt = new Date();
-    this.updatedAt = new Date();
-    this.ativo = true;
+  constructor({
+    assetId = "",
+    symbol = "",
+    name = "",
+    description = "",
+    categorySlug = "",
+    assetType = "",
+    market = "",
+    instrumentClass = "",
+    quoteCurrency = "",
+    referencePrice = 0,
+    volatility = undefined,
+    underlyingAsset = undefined,
+    optionDetails = undefined,
+    dataSource = "",
+    operationalStatus = "",
+    currentPrice = 0,
+    createdAt = new Date(),
+    updatedAt = new Date(),
+    ativo = true,
+  } = {}) {
+    this.assetId = assetId;
+    this.symbol = symbol;
+    this.name = name;
+    this.description = description;
+    this.categorySlug = categorySlug;
+    this.assetType = assetType;
+    this.market = market;
+    this.instrumentClass = instrumentClass;
+    this.quoteCurrency = quoteCurrency;
+    this.referencePrice = referencePrice;
+    this.volatility = volatility;
+    this.underlyingAsset = underlyingAsset;
+    this.optionDetails = optionDetails;
+    this.dataSource = dataSource;
+    this.operationalStatus = operationalStatus;
+    this.currentPrice = currentPrice;
+    this.createdAt = createdAt;
+    this.updatedAt = updatedAt;
+    this.ativo = ativo;
   }
 }
 

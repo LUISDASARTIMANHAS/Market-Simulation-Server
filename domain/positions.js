@@ -1,12 +1,20 @@
 export class position {
-  constructor() {
-    this.positionId = "";
-    this.orderId = "";
-    this.buyPrice = 0;
-    this.quantity = 0;
-    this.initialQuantity = 0;
-    this.totalCost = 0;
-    this.createdAt = new Date();
+  constructor({
+    positionId = "",
+    orderId = "",
+    buyPrice = 0,
+    quantity = 0,
+    initialQuantity = 0,
+    totalCost = 0,
+    createdAt = new Date(),
+  } = {}) {
+    this.positionId = positionId;
+    this.orderId = orderId;
+    this.buyPrice = buyPrice;
+    this.quantity = quantity;
+    this.initialQuantity = initialQuantity;
+    this.totalCost = totalCost;
+    this.createdAt = createdAt;
   }
 }
 

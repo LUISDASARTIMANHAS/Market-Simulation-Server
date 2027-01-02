@@ -1,18 +1,31 @@
 export class order {
-    constructor() {
-        this.orderId = "";
-        this.accountId = "";
-        this.assetId = "";
-        this.side = "";
-        this.quantity = 0;
-        this.price = 0;
-        this.limitPrice = null;
-        this.total = 0;
-        this.impactPercent = 0;
-        this.status = "FILLED";
-        this.createdAt = new Date();
-        this.updatedAt = new Date();
-    }
+  constructor({
+    orderId = "",
+    accountId = "",
+    assetId = "",
+    side = "",
+    quantity = 0,
+    price = 0,
+    limitPrice = null,
+    total = 0,
+    impactPercent = 0,
+    status = "FILLED",
+    createdAt = new Date(),
+    updatedAt = new Date(),
+  } = {}) {
+    this.orderId = orderId;
+    this.accountId = accountId;
+    this.assetId = assetId;
+    this.side = side;
+    this.quantity = quantity;
+    this.price = price;
+    this.limitPrice = limitPrice;
+    this.total = total;
+    this.impactPercent = impactPercent;
+    this.status = status;
+    this.createdAt = createdAt;
+    this.updatedAt = updatedAt;
+  }
 }
 
 // {

@@ -1,10 +1,15 @@
 export class history {
-    constructor() {
-        this.assetId = "";
-        this.sequence = 0;
-        this.price = 0;
-        this.updatedAt = new Date();
-    }
+  constructor({
+    assetId = "",
+    sequence = 0,
+    price = 0,
+    updatedAt = new Date(),
+  } = {}) {
+    this.assetId = assetId;
+    this.sequence = sequence;
+    this.price = price;
+    this.updatedAt = updatedAt;
+  }
 }
 
 // {

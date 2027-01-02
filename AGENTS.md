@@ -45,6 +45,7 @@ curl http://localhost:3001/api/market/status
 - `src/data/atomicJsonStore.js` validates payloads, serializes writes per file, writes temporary JSON files, and atomically renames them into place with Windows retry/copy fallback.
 - `src/services/marketSyncService.js` implements standalone/master/node reconciliation with optimistic `syncRevision` concurrency control.
 - `src/middleware/apiResponse.js` adds server metadata to JSON responses. `rotas-manager.js` sends the library's HTML 404 page for unmatched routes.
+- Domain classes in `domain/*.js` must use explicit constructors that receive all parameters used to initialize the class. Initialize every field directly inside the constructor and do not use `Object.assign()` to construct or update domain instances.
 
 ## Persistence
 

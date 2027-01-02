@@ -47,6 +47,7 @@ There is no configured lint script.
 ## Repository conventions
 
 - Keep feature routes thin; place domain behavior in `src/services/` and persistence in `src/data/`.
+- Domain classes in `domain/*.js` must use explicit constructors that receive all parameters used to initialize the class. Initialize every field directly inside the constructor and do not use `Object.assign()` to construct or update domain instances.
 - Preserve `/api` response shapes, status codes, and public/administrative authentication boundaries.
 - Preserve API-key security: store only SHA-256 hashes and never log or expose plaintext keys.
 - Use `roundMoney()` and `roundAsset()` for monetary and asset calculations.

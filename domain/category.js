@@ -1,12 +1,20 @@
 export class category {
-  constructor() {
-    this.categoryId = "";
-    this.name = "";
-    this.description = "";
-    this.slug = "";
-    this.active = true;
-    this.createdAt = new Date();
-    this.updatedAt = new Date();
+  constructor({
+    categoryId = "",
+    name = "",
+    description = "",
+    slug = "",
+    active = true,
+    createdAt = new Date(),
+    updatedAt = new Date(),
+  } = {}) {
+    this.categoryId = categoryId;
+    this.name = name;
+    this.description = description;
+    this.slug = slug;
+    this.active = active;
+    this.createdAt = createdAt;
+    this.updatedAt = updatedAt;
   }
 }
 
